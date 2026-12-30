@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import problems from './data/problems.json'
 import { ROADMAP_GROUPS, allSections, uniqueProblemIds } from './data/roadmap.js'
 import { LANGUAGES } from './languages.js'
@@ -43,7 +43,8 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [language, setLanguage] = useState('python')
   const [copied, setCopied] = useState(false)
-  const [openSections, setOpenSections] = useState(() => ({ 'singly-linked-lists': true }))
+  const [expandedSectionId, setExpandedSectionId] = useState('singly-linked-lists')
+  const [navOpen, setNavOpen] = useState(false)
   const [done, setDone] = useState(() => {
     const current = loadJson('leetcode-done', null)
     if (current) return current
@@ -106,27 +107,42 @@ export default function App() {
     setSelectedId(String(id))
     if (nextSectionId) {
       setSectionId(nextSectionId)
-      setOpenSections((current) => ({ ...current, [nextSectionId]: true }))
+      setExpandedSectionId(nextSectionId)
     }
     setView('problem')
+    setNavOpen(false)
   }
 
   function openSection(id) {
     const next = SECTIONS.find((item) => item.id === id)
     if (!next) return
     setSectionId(id)
-    setOpenSections((current) => ({ ...current, [id]: true }))
+    setExpandedSectionId(next.kind ? null : id)
     if (next.kind) {
       setView(next.kind)
+      setNavOpen(false)
       return
     }
     const first = next.problems && next.problems[0] && next.problems[0][0]
-    if (first) openProblem(first, id)
+    if (first) {
+      setSelectedId(String(first))
+      setView('problem')
+    }
   }
 
-  function toggleSection(id) {
-    setOpenSections((current) => ({ ...current, [id]: !current[id] }))
-  }
+  useEffect(() => {
+    if (!navOpen) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') setNavOpen(false)
+    }
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [navOpen])
 
   async function copySolution() {
     try {
@@ -146,11 +162,50 @@ export default function App() {
     })
   }
 
+  const mobileTitle = view === 'practice-test'
+    ? 'Practice Test'
+    : view === 'study-order'
+      ? 'Study Order'
+      : view === 'study-habits'
+        ? 'Study Habits'
+        : `${selected.id}. ${selected.shortTitle || selected.title}`
+
   return (
-    <div className="app">
-      <nav aria-label="Roadmap">
+    <div className={navOpen ? 'app nav-open' : 'app'}>
+      <header className="mobile-bar">
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={navOpen}
+          aria-controls="roadmap-nav"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          <span className="menu-toggle-bars" aria-hidden="true" />
+          <span className="sr-only">{navOpen ? 'Close roadmap' : 'Open roadmap'}</span>
+        </button>
+        <div className="mobile-bar-copy">
+          <strong>json2exam</strong>
+          <span>{mobileTitle}</span>
+        </div>
+      </header>
+
+      <button
+        type="button"
+        className="nav-backdrop"
+        aria-label="Close roadmap"
+        tabIndex={navOpen ? 0 : -1}
+        aria-hidden={!navOpen}
+        onClick={() => setNavOpen(false)}
+      />
+
+      <nav id="roadmap-nav" aria-label="Roadmap">
         <div className="brand">
-          <h1>LeetCode</h1>
+          <div className="brand-row">
+            <h1>json2exam</h1>
+            <button type="button" className="nav-close" onClick={() => setNavOpen(false)}>
+              Close
+            </button>
+          </div>
           <p className="progress">Study roadmap</p>
           <p className="progress">
             {completedCount} of {UNIQUE_IDS.length} complete
@@ -170,28 +225,35 @@ export default function App() {
           <section key={group.id} className="roadmap-group">
             <h2>{group.title}</h2>
             {group.sections.map((item) => {
-              const open = needle || openSections[item.id] || item.id === sectionId
+              const open = Boolean(needle) || expandedSectionId === item.id
               const sectionDone = (item.problems || []).filter(([id]) => done[id]).length
+              const panelId = `section-panel-${item.id}`
               return (
-                <div key={item.id} className="group">
+                <div key={item.id} className={open && !item.kind ? 'group is-open' : 'group'}>
                   <button
                     type="button"
                     className={item.id === sectionId ? 'section-toggle active' : 'section-toggle'}
+                    aria-expanded={item.kind ? undefined : open}
+                    aria-controls={item.kind ? undefined : panelId}
                     onClick={() => {
-                      if (item.id === sectionId && openSections[item.id] && !item.kind) {
-                        toggleSection(item.id)
+                      if (!item.kind && expandedSectionId === item.id && !needle) {
+                        setExpandedSectionId(null)
                         return
                       }
                       openSection(item.id)
                     }}
                   >
-                    <span>{item.title}</span>
+                    <span className="section-label">
+                      {item.kind ? null : <span className="section-caret" aria-hidden="true" />}
+                      <span>{item.title}</span>
+                    </span>
                     <span className="section-count">
                       {item.kind ? '' : `${sectionDone}/${(item.problems || []).length}`}
                     </span>
                   </button>
-                  {open && !item.kind
-                    ? item.rows.map((problem) => (
+                  {open && !item.kind ? (
+                    <div id={panelId} className="section-panel">
+                      {item.rows.map((problem) => (
                         <button
                           key={`${item.id}-${problem.id}`}
                           type="button"
@@ -210,8 +272,9 @@ export default function App() {
                             {difficultyMark(problem.difficulty)}
                           </span>
                         </button>
-                      ))
-                    : null}
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               )
             })}

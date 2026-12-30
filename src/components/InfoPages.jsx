@@ -50,7 +50,39 @@ export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem,
         <p className="progress">Score {total} / 200</p>
       </header>
 
-      <div className="info-table-wrap">
+      <div className="practice-cards">
+        {PRACTICE_TEST.map(([id, title, variant], index) => {
+          const problem = problemsById[id]
+          return (
+            <article key={`${id}-${variant || index}`} className="practice-card">
+              <div className="practice-card-top">
+                <span>Q{index + 1}</span>
+                <span>{id}</span>
+                <span>{problem ? problem.difficulty[0] : ''}</span>
+                <span>{done[id] ? 'Done' : 'Open'}</span>
+              </div>
+              <button type="button" className="text-link" onClick={() => onOpenProblem(id, variant)}>
+                {title}
+              </button>
+              <label className="practice-card-score">
+                Score
+                <select
+                  value={scores[index] ?? ''}
+                  onChange={(event) => onScore(index, event.target.value)}
+                  aria-label={`Score for question ${index + 1}`}
+                >
+                  <option value="">–</option>
+                  {[0, 1, 2, 3, 4, 5].map((value) => (
+                    <option key={value} value={value}>{value}</option>
+                  ))}
+                </select>
+              </label>
+            </article>
+          )
+        })}
+      </div>
+
+      <div className="info-table-wrap practice-table">
         <table className="info-table">
           <thead>
             <tr>

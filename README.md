@@ -1,4 +1,4 @@
-# LeetCode Practice
+# json2exam
 
 Live site: [Json2Exam.com](https://Json2Exam.com)
 

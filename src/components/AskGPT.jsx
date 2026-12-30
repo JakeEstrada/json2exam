@@ -130,7 +130,7 @@ export default function AskGPT({ problem, language, solution }) {
         onClick={() => setOpen(!open)}
       >
         <span className="askgpt-logo" aria-hidden="true" />
-        <span>{open ? 'Hide AskGPT' : 'AskGPT'}</span>
+        <span className="askgpt-fab-label">{open ? 'Hide AskGPT' : 'AskGPT'}</span>
       </button>
     </div>
   );
