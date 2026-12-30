@@ -34,14 +34,16 @@ nav {
 .brand-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 12px;
 }
 
 .brand h1 {
   margin: 0;
+  width: 100%;
   font-size: 20px;
   font-weight: 600;
+  text-align: center;
 }
 
 .progress {
@@ -184,10 +186,6 @@ nav {
   font-weight: 500;
 }
 
-.problem-row.done .problem-title {
-  color: var(--muted);
-}
-
 .problem-id {
   width: 32px;
   flex-shrink: 0;
@@ -243,20 +241,6 @@ main {
 
 .problem-header a {
   font-size: 15px;
-}
-
-.complete-toggle {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  color: var(--muted);
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.complete-toggle:hover,
-.complete-toggle.done {
-  color: var(--ok);
 }
 
 .workspace {
@@ -844,7 +828,8 @@ main {
   }
 
   .mobile-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
     align-items: center;
     gap: 12px;
     position: sticky;
@@ -898,6 +883,8 @@ main {
     min-width: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .mobile-bar-copy strong {
@@ -953,9 +940,19 @@ main {
     transition: transform 0.2s ease, visibility 0s;
   }
 
+  .brand-row {
+    position: relative;
+  }
+
+  .brand h1 {
+    padding: 0 72px;
+  }
+
   .nav-close {
     display: inline-flex;
     align-items: center;
+    position: absolute;
+    right: 0;
     min-height: 44px;
     padding: 0 12px;
     border: 1px solid var(--panel-line);
@@ -970,8 +967,7 @@ main {
     font-size: 16px;
   }
 
-  .header-actions a,
-  .complete-toggle {
+  .header-actions a {
     min-height: 44px;
     display: inline-flex;
     align-items: center;

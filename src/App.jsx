@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import problems from './data/problems.json'
-import { ROADMAP_GROUPS, allSections, uniqueProblemIds } from './data/roadmap.js'
+import { ROADMAP_GROUPS, allSections } from './data/roadmap.js'
 import { LANGUAGES } from './languages.js'
 import AskGPT from './components/AskGPT.jsx'
 import ArrayView from './components/ArrayView.jsx'
@@ -11,7 +11,6 @@ import { PracticeTestPage, SortTable, StudyHabitsPage, StudyOrderPage } from './
 import './App.css'
 
 const PROBLEMS_BY_ID = Object.fromEntries(problems.map((problem) => [problem.id, problem]))
-const UNIQUE_IDS = uniqueProblemIds()
 const SECTIONS = allSections()
 
 function outputTone(output) {
@@ -45,11 +44,6 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [expandedSectionId, setExpandedSectionId] = useState('singly-linked-lists')
   const [navOpen, setNavOpen] = useState(false)
-  const [done, setDone] = useState(() => {
-    const current = loadJson('leetcode-done', null)
-    if (current) return current
-    return loadJson('binary-tree-done', {})
-  })
   const [scores, setScores] = useState(() => loadJson('leetcode-practice-scores', {}))
 
   const selectedBase = PROBLEMS_BY_ID[selectedId] ?? PROBLEMS_BY_ID['206'] ?? problems[0]
@@ -59,7 +53,6 @@ export default function App() {
     ? { ...selectedBase, ...variant, solutions: variant.solutions || selectedBase.solutions }
     : selectedBase
   const sectionConcept = (section.problems || []).find(([id]) => String(id) === selected.id)?.[1]
-  const completedCount = UNIQUE_IDS.filter((id) => done[id]).length
   const currentLang = LANGUAGES.find((item) => item.id === language) ?? LANGUAGES[0]
   const defs = (selected.defs && selected.defs[language]) || (selected.treeNodes && selected.treeNodes[language]) || ''
   const solutionCode = `${defs}${defs ? '\n' : ''}${selected.solutions[language]}`
@@ -90,18 +83,6 @@ export default function App() {
         .filter((item) => item.kind || item.rows.length || !needle),
     })).filter((group) => group.sections.length)
   }, [needle])
-
-  function persistDone(next) {
-    localStorage.setItem('leetcode-done', JSON.stringify(next))
-  }
-
-  function toggleDone(id) {
-    setDone((current) => {
-      const next = { ...current, [id]: !current[id] }
-      persistDone(next)
-      return next
-    })
-  }
 
   function openProblem(id, nextSectionId) {
     setSelectedId(String(id))
@@ -206,10 +187,6 @@ export default function App() {
               Close
             </button>
           </div>
-          <p className="progress">Study roadmap</p>
-          <p className="progress">
-            {completedCount} of {UNIQUE_IDS.length} complete
-          </p>
         </div>
 
         <label className="search">
@@ -226,7 +203,6 @@ export default function App() {
             <h2>{group.title}</h2>
             {group.sections.map((item) => {
               const open = Boolean(needle) || expandedSectionId === item.id
-              const sectionDone = (item.problems || []).filter(([id]) => done[id]).length
               const panelId = `section-panel-${item.id}`
               return (
                 <div key={item.id} className={open && !item.kind ? 'group is-open' : 'group'}>
@@ -247,9 +223,9 @@ export default function App() {
                       {item.kind ? null : <span className="section-caret" aria-hidden="true" />}
                       <span>{item.title}</span>
                     </span>
-                    <span className="section-count">
-                      {item.kind ? '' : `${sectionDone}/${(item.problems || []).length}`}
-                    </span>
+                    {item.kind ? null : (
+                      <span className="section-count">{(item.problems || []).length}</span>
+                    )}
                   </button>
                   {open && !item.kind ? (
                     <div id={panelId} className="section-panel">
@@ -260,7 +236,6 @@ export default function App() {
                           className={[
                             'problem-row',
                             view === 'problem' && problem.id === selected.id && item.id === sectionId ? 'active' : '',
-                            done[problem.id] ? 'done' : '',
                           ]
                             .filter(Boolean)
                             .join(' ')}
@@ -293,7 +268,6 @@ export default function App() {
               else if (sortVariant === 'quick') openProblem(id, 'quick-sort')
               else openProblem(id)
             }}
-            done={done}
           />
         ) : null}
 
@@ -315,13 +289,6 @@ export default function App() {
                 <a href={selected.url} target="_blank" rel="noreferrer">
                   View on LeetCode ↗
                 </a>
-                <button
-                  type="button"
-                  className={done[selected.id] ? 'complete-toggle done' : 'complete-toggle'}
-                  onClick={() => toggleDone(selected.id)}
-                >
-                  {done[selected.id] ? 'Completed' : 'Mark complete'}
-                </button>
               </div>
             </header>
 

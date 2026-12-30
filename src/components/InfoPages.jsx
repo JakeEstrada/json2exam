@@ -36,7 +36,7 @@ export function SortTable() {
   )
 }
 
-export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem, done }) {
+export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem }) {
   const total = PRACTICE_TEST.reduce((sum, row, index) => sum + (Number(scores[index]) || 0), 0)
 
   return (
@@ -59,7 +59,6 @@ export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem,
                 <span>Q{index + 1}</span>
                 <span>{id}</span>
                 <span>{problem ? problem.difficulty[0] : ''}</span>
-                <span>{done[id] ? 'Done' : 'Open'}</span>
               </div>
               <button type="button" className="text-link" onClick={() => onOpenProblem(id, variant)}>
                 {title}
@@ -90,7 +89,6 @@ export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem,
               <th>LeetCode</th>
               <th>Problem</th>
               <th>Difficulty</th>
-              <th>Done</th>
               <th>Score</th>
             </tr>
           </thead>
@@ -107,7 +105,6 @@ export function PracticeTestPage({ problemsById, scores, onScore, onOpenProblem,
                     </button>
                   </td>
                   <td>{problem ? problem.difficulty[0] : ''}</td>
-                  <td>{done[id] ? '☑' : '☐'}</td>
                   <td>
                     <select
                       value={scores[index] ?? ''}
