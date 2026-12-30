@@ -1,22 +1,21 @@
 {
-  "name": "cardbox",
+  "name": "json2exam",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Leitner-system quiz runner that reads a JSON question bank",
+  "description": "LeetCode-style binary tree practice with OpenAI questions",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test src/lib/*.test.js"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.56",
     "ai": "^7.0.90",
-    "mongodb": "^7.7.0",
-    "pdfjs-dist": "^4.10.38",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "shiki": "^4.8.3"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",

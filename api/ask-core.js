@@ -4,10 +4,7 @@ import { ASK_INSTRUCTIONS, buildAskPrompt, historyText } from '../src/lib/askCon
 
 const DEFAULT_MODEL = 'gpt-4o-mini';
 
-export async function runAsk(body, token) {
-  // Token optional: AskGPT is open for study. Progress APIs stay owner-gated.
-  void token;
-
+export async function runAsk(body) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
     return { status: 501, json: { error: 'missing_key', detail: 'Add OPENAI_API_KEY to .env and restart the dev server.' } };
@@ -22,9 +19,9 @@ export async function runAsk(body, token) {
     historyText(body && body.history),
     buildAskPrompt({
       message,
-      phase: body && body.phase,
-      card: body && body.card,
-      notes: body && body.notes,
+      problem: body && body.problem,
+      language: body && body.language,
+      solution: body && body.solution,
     }),
   ].filter(Boolean).join('\n\n');
 

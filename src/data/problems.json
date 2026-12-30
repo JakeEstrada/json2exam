@@ -1,0 +1,1034 @@
+[
+  {
+    "id": "94",
+    "title": "Binary Tree Inorder Traversal",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p094_inorder_traversal.py",
+    "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+    "summary": "Return the node values in inorder: left subtree, then the node, then the right subtree.",
+    "approach": "Walk the tree with DFS. Recurse left, record the current value, then recurse right. An empty node is the base case.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ]
+          }
+        ],
+        "output": "[3, 2, 4, 1, 5]"
+      }
+    ],
+    "shortTitle": "Inorder Traversal",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def inorderTraversal(self, root):\n        result = []\n\n        def dfs(node):\n            if not node:\n                return\n            dfs(node.left)\n            result.append(node.val)\n            dfs(node.right)\n\n        dfs(root)\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> inorderTraversal(TreeNode* root) {\n        vector<int> result;\n        function<void(TreeNode*)> dfs = [&](TreeNode* node) {\n            if (!node) return;\n            dfs(node->left);\n            result.push_back(node->val);\n            dfs(node->right);\n        };\n        dfs(root);\n        return result;\n    }\n};\n",
+      "javascript": "var inorderTraversal = function(root) {\n    const result = [];\n\n    const dfs = (node) => {\n        if (!node) return;\n        dfs(node.left);\n        result.push(node.val);\n        dfs(node.right);\n    };\n\n    dfs(root);\n    return result;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "144",
+    "title": "Binary Tree Preorder Traversal",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p144_preorder_traversal.py",
+    "url": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+    "summary": "Return the node values in preorder: the node, then the left subtree, then the right subtree.",
+    "approach": "Walk the tree with DFS. Record the current value first, then recurse left, then recurse right.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ]
+          }
+        ],
+        "output": "[1, 2, 3, 4, 5]"
+      }
+    ],
+    "shortTitle": "Preorder Traversal",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def preorderTraversal(self, root):\n        result = []\n\n        def dfs(node):\n            if not node:\n                return\n            result.append(node.val)\n            dfs(node.left)\n            dfs(node.right)\n\n        dfs(root)\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> preorderTraversal(TreeNode* root) {\n        vector<int> result;\n        function<void(TreeNode*)> dfs = [&](TreeNode* node) {\n            if (!node) return;\n            result.push_back(node->val);\n            dfs(node->left);\n            dfs(node->right);\n        };\n        dfs(root);\n        return result;\n    }\n};\n",
+      "javascript": "var preorderTraversal = function(root) {\n    const result = [];\n\n    const dfs = (node) => {\n        if (!node) return;\n        result.push(node.val);\n        dfs(node.left);\n        dfs(node.right);\n    };\n\n    dfs(root);\n    return result;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "145",
+    "title": "Binary Tree Postorder Traversal",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p145_postorder_traversal.py",
+    "url": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+    "summary": "Return the node values in postorder: left subtree, then the right subtree, then the node.",
+    "approach": "Walk the tree with DFS. Recurse left, recurse right, then record the current value.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              5,
+              3,
+              4
+            ]
+          }
+        ],
+        "output": "[3, 4, 2, 5, 1]"
+      }
+    ],
+    "shortTitle": "Postorder Traversal",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def postorderTraversal(self, root):\n        result = []\n\n        def dfs(node):\n            if not node:\n                return\n            dfs(node.left)\n            dfs(node.right)\n            result.append(node.val)\n\n        dfs(root)\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> postorderTraversal(TreeNode* root) {\n        vector<int> result;\n        function<void(TreeNode*)> dfs = [&](TreeNode* node) {\n            if (!node) return;\n            dfs(node->left);\n            dfs(node->right);\n            result.push_back(node->val);\n        };\n        dfs(root);\n        return result;\n    }\n};\n",
+      "javascript": "var postorderTraversal = function(root) {\n    const result = [];\n\n    const dfs = (node) => {\n        if (!node) return;\n        dfs(node.left);\n        dfs(node.right);\n        result.push(node.val);\n    };\n\n    dfs(root);\n    return result;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "104",
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p104_maximum_depth.py",
+    "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+    "summary": "Return the number of nodes on the longest path from the root down to a leaf.",
+    "approach": "The depth of a node is 1 plus the larger depth of its two children. An empty tree has depth 0.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              3,
+              9,
+              20,
+              null,
+              null,
+              15,
+              7
+            ]
+          }
+        ],
+        "output": "3"
+      }
+    ],
+    "shortTitle": "Maximum Depth",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def maxDepth(self, root):\n        if not root:\n            return 0\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))\n",
+      "cpp": "class Solution {\npublic:\n    int maxDepth(TreeNode* root) {\n        if (!root) return 0;\n        return 1 + max(maxDepth(root->left), maxDepth(root->right));\n    }\n};\n",
+      "javascript": "var maxDepth = function(root) {\n    if (!root) return 0;\n    return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "100",
+    "title": "Same Tree",
+    "difficulty": "Easy",
+    "concept": "Comparing trees",
+    "file": "p100_same_tree.py",
+    "url": "https://leetcode.com/problems/same-tree/",
+    "summary": "Return true if two binary trees have the same shape and the same values.",
+    "approach": "Compare the two roots. If both are empty they match. If one is missing or the values differ they do not. Otherwise compare left with left and right with right.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "p",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "q",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "trees": [
+          {
+            "name": "p",
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "name": "q",
+            "values": [
+              1,
+              null,
+              2
+            ]
+          }
+        ],
+        "output": "false"
+      }
+    ],
+    "shortTitle": "Same Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def isSameTree(self, p, q):\n        if not p and not q:\n            return True\n        if not p or not q or p.val != q.val:\n            return False\n        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)\n",
+      "cpp": "class Solution {\npublic:\n    bool isSameTree(TreeNode* p, TreeNode* q) {\n        if (!p && !q) return true;\n        if (!p || !q || p->val != q->val) return false;\n        return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);\n    }\n};\n",
+      "javascript": "var isSameTree = function(p, q) {\n    if (!p && !q) return true;\n    if (!p || !q || p.val !== q.val) return false;\n    return isSameTree(p.left, q.left) && isSameTree(p.right, q.right);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "226",
+    "title": "Invert Binary Tree",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p226_invert_binary_tree.py",
+    "url": "https://leetcode.com/problems/invert-binary-tree/",
+    "summary": "Swap every left child with its right child and return the inverted tree.",
+    "approach": "Invert the left and right subtrees, then swap those two children on the current node.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "input",
+            "values": [
+              4,
+              2,
+              7,
+              1,
+              3,
+              6,
+              9
+            ]
+          },
+          {
+            "name": "output",
+            "values": [
+              4,
+              7,
+              2,
+              9,
+              6,
+              3,
+              1
+            ]
+          }
+        ],
+        "output": "[4, 7, 2, 9, 6, 3, 1]"
+      }
+    ],
+    "shortTitle": "Invert Binary Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def invertTree(self, root):\n        if not root:\n            return None\n        root.left, root.right = self.invertTree(root.right), self.invertTree(root.left)\n        return root\n",
+      "cpp": "class Solution {\npublic:\n    TreeNode* invertTree(TreeNode* root) {\n        if (!root) return nullptr;\n        TreeNode* left = invertTree(root->left);\n        TreeNode* right = invertTree(root->right);\n        root->left = right;\n        root->right = left;\n        return root;\n    }\n};\n",
+      "javascript": "var invertTree = function(root) {\n    if (!root) return null;\n    const left = invertTree(root.left);\n    const right = invertTree(root.right);\n    root.left = right;\n    root.right = left;\n    return root;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "101",
+    "title": "Symmetric Tree",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p101_symmetric_tree.py",
+    "url": "https://leetcode.com/problems/symmetric-tree/",
+    "summary": "Return true if the tree is a mirror of itself around the center.",
+    "approach": "Compare the left and right subtrees as mirrors: outer children together, then inner children together.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              2,
+              3,
+              4,
+              4,
+              3
+            ]
+          }
+        ],
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              2,
+              null,
+              3,
+              null,
+              3
+            ]
+          }
+        ],
+        "output": "false"
+      }
+    ],
+    "shortTitle": "Symmetric Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def isSymmetric(self, root):\n        def is_mirror(left, right):\n            if not left and not right:\n                return True\n            if not left or not right or left.val != right.val:\n                return False\n            return is_mirror(left.left, right.right) and is_mirror(left.right, right.left)\n\n        return is_mirror(root.left, root.right) if root else True\n",
+      "cpp": "class Solution {\npublic:\n    bool isSymmetric(TreeNode* root) {\n        return isMirror(root->left, root->right);\n    }\n\nprivate:\n    bool isMirror(TreeNode* left, TreeNode* right) {\n        if (!left && !right) return true;\n        if (!left || !right || left->val != right->val) return false;\n        return isMirror(left->left, right->right) && isMirror(left->right, right->left);\n    }\n};\n",
+      "javascript": "var isSymmetric = function(root) {\n    const isMirror = (left, right) => {\n        if (!left && !right) return true;\n        if (!left || !right || left.val !== right.val) return false;\n        return isMirror(left.left, right.right) && isMirror(left.right, right.left);\n    };\n\n    return isMirror(root.left, root.right);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "112",
+    "title": "Path Sum",
+    "difficulty": "Easy",
+    "concept": "DFS, Recursion",
+    "file": "p112_path_sum.py",
+    "url": "https://leetcode.com/problems/path-sum/",
+    "summary": "Return true if some root-to-leaf path adds up to the target sum.",
+    "approach": "Subtract the current node value as you walk down. At a leaf, check whether the remaining sum equals that leaf's value.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              5,
+              4,
+              8,
+              11,
+              null,
+              13,
+              4,
+              7,
+              2,
+              null,
+              null,
+              null,
+              1
+            ]
+          }
+        ],
+        "notes": "targetSum = 22",
+        "output": "true, path 5 -> 4 -> 11 -> 2"
+      }
+    ],
+    "shortTitle": "Path Sum",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def hasPathSum(self, root, targetSum):\n        if not root:\n            return False\n        if not root.left and not root.right:\n            return root.val == targetSum\n        remaining = targetSum - root.val\n        return self.hasPathSum(root.left, remaining) or self.hasPathSum(root.right, remaining)\n",
+      "cpp": "class Solution {\npublic:\n    bool hasPathSum(TreeNode* root, int targetSum) {\n        if (!root) return false;\n        if (!root->left && !root->right) return root->val == targetSum;\n        int remaining = targetSum - root->val;\n        return hasPathSum(root->left, remaining) || hasPathSum(root->right, remaining);\n    }\n};\n",
+      "javascript": "var hasPathSum = function(root, targetSum) {\n    if (!root) return false;\n    if (!root.left && !root.right) return root.val === targetSum;\n    const remaining = targetSum - root.val;\n    return hasPathSum(root.left, remaining) || hasPathSum(root.right, remaining);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "110",
+    "title": "Balanced Binary Tree",
+    "difficulty": "Easy",
+    "concept": "Tree Height",
+    "file": "p110_balanced_binary_tree.py",
+    "url": "https://leetcode.com/problems/balanced-binary-tree/",
+    "summary": "Return true if every node's left and right subtree heights differ by at most 1.",
+    "approach": "Compute height bottom-up. If any subtree is unbalanced, return -1 immediately and treat the whole tree as unbalanced.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              3,
+              9,
+              20,
+              null,
+              null,
+              15,
+              7
+            ]
+          }
+        ],
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              2,
+              3,
+              3,
+              null,
+              null,
+              4,
+              4
+            ]
+          }
+        ],
+        "output": "false"
+      }
+    ],
+    "shortTitle": "Balanced Binary Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def isBalanced(self, root):\n        def height(node):\n            if not node:\n                return 0\n\n            left = height(node.left)\n            if left == -1:\n                return -1\n\n            right = height(node.right)\n            if right == -1:\n                return -1\n\n            if abs(left - right) > 1:\n                return -1\n\n            return 1 + max(left, right)\n\n        return height(root) != -1\n",
+      "cpp": "class Solution {\npublic:\n    bool isBalanced(TreeNode* root) {\n        return height(root) != -1;\n    }\n\nprivate:\n    int height(TreeNode* node) {\n        if (!node) return 0;\n\n        int left = height(node->left);\n        if (left == -1) return -1;\n\n        int right = height(node->right);\n        if (right == -1) return -1;\n\n        if (abs(left - right) > 1) return -1;\n        return 1 + max(left, right);\n    }\n};\n",
+      "javascript": "var isBalanced = function(root) {\n    const height = (node) => {\n        if (!node) return 0;\n\n        const left = height(node.left);\n        if (left === -1) return -1;\n\n        const right = height(node.right);\n        if (right === -1) return -1;\n\n        if (Math.abs(left - right) > 1) return -1;\n        return 1 + Math.max(left, right);\n    };\n\n    return height(root) !== -1;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "543",
+    "title": "Diameter of Binary Tree",
+    "difficulty": "Easy",
+    "concept": "DFS, Tree Height",
+    "file": "p543_diameter_of_binary_tree.py",
+    "url": "https://leetcode.com/problems/diameter-of-binary-tree/",
+    "summary": "Return the longest path between any two nodes, counted in edges.",
+    "approach": "At each node, the path through that node is left height plus right height. Track the maximum while computing heights.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "output": "3, path 4 -> 2 -> 1 -> 3 or 5 -> 2 -> 1 -> 3"
+      }
+    ],
+    "shortTitle": "Diameter of Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def diameterOfBinaryTree(self, root):\n        diameter = 0\n\n        def height(node):\n            nonlocal diameter\n            if not node:\n                return 0\n            left = height(node.left)\n            right = height(node.right)\n            diameter = max(diameter, left + right)\n            return 1 + max(left, right)\n\n        height(root)\n        return diameter\n",
+      "cpp": "class Solution {\npublic:\n    int diameterOfBinaryTree(TreeNode* root) {\n        diameter = 0;\n        height(root);\n        return diameter;\n    }\n\nprivate:\n    int diameter = 0;\n\n    int height(TreeNode* node) {\n        if (!node) return 0;\n        int left = height(node->left);\n        int right = height(node->right);\n        diameter = max(diameter, left + right);\n        return 1 + max(left, right);\n    }\n};\n",
+      "javascript": "var diameterOfBinaryTree = function(root) {\n    let diameter = 0;\n\n    const height = (node) => {\n        if (!node) return 0;\n        const left = height(node.left);\n        const right = height(node.right);\n        diameter = Math.max(diameter, left + right);\n        return 1 + Math.max(left, right);\n    };\n\n    height(root);\n    return diameter;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "102",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "concept": "BFS, Queue",
+    "file": "p102_level_order_traversal.py",
+    "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+    "summary": "Return node values level by level, from left to right.",
+    "approach": "Use a queue. Process one full level at a time, recording values and enqueueing children for the next level.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              3,
+              9,
+              20,
+              null,
+              null,
+              15,
+              7
+            ]
+          }
+        ],
+        "output": "[[3], [9, 20], [15, 7]]"
+      }
+    ],
+    "shortTitle": "Level Order Traversal",
+    "complexity": "Time O(n) \u00b7 Space O(n)",
+    "solutions": {
+      "python": "class Solution:\n    def levelOrder(self, root):\n        if not root:\n            return []\n\n        result = []\n        queue = deque([root])\n\n        while queue:\n            level = []\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                level.append(node.val)\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            result.append(level)\n\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        if (!root) return {};\n\n        vector<vector<int>> result;\n        queue<TreeNode*> q;\n        q.push(root);\n\n        while (!q.empty()) {\n            int size = q.size();\n            vector<int> level;\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                level.push_back(node->val);\n                if (node->left) q.push(node->left);\n                if (node->right) q.push(node->right);\n            }\n            result.push_back(level);\n        }\n\n        return result;\n    }\n};\n",
+      "javascript": "var levelOrder = function(root) {\n    if (!root) return [];\n\n    const result = [];\n    const queue = [root];\n\n    while (queue.length) {\n        const size = queue.length;\n        const level = [];\n        for (let i = 0; i < size; i++) {\n            const node = queue.shift();\n            level.push(node.val);\n            if (node.left) queue.push(node.left);\n            if (node.right) queue.push(node.right);\n        }\n        result.push(level);\n    }\n\n    return result;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "199",
+    "title": "Binary Tree Right Side View",
+    "difficulty": "Medium",
+    "concept": "BFS, DFS",
+    "file": "p199_right_side_view.py",
+    "url": "https://leetcode.com/problems/binary-tree-right-side-view/",
+    "summary": "Return the nodes visible from the right side, top to bottom.",
+    "approach": "Do a level-order walk and keep the last node of each level. That node is the one visible from the right.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              3,
+              null,
+              5,
+              null,
+              4
+            ]
+          }
+        ],
+        "output": "[1, 3, 4]"
+      }
+    ],
+    "shortTitle": "Right Side View",
+    "complexity": "Time O(n) \u00b7 Space O(n)",
+    "solutions": {
+      "python": "class Solution:\n    def rightSideView(self, root):\n        if not root:\n            return []\n\n        result = []\n        queue = deque([root])\n\n        while queue:\n            rightmost = None\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                rightmost = node.val\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            result.append(rightmost)\n\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> rightSideView(TreeNode* root) {\n        if (!root) return {};\n\n        vector<int> result;\n        queue<TreeNode*> q;\n        q.push(root);\n\n        while (!q.empty()) {\n            int size = q.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode* node = q.front();\n                q.pop();\n                if (i == size - 1) result.push_back(node->val);\n                if (node->left) q.push(node->left);\n                if (node->right) q.push(node->right);\n            }\n        }\n\n        return result;\n    }\n};\n",
+      "javascript": "var rightSideView = function(root) {\n    if (!root) return [];\n\n    const result = [];\n    const queue = [root];\n\n    while (queue.length) {\n        const size = queue.length;\n        for (let i = 0; i < size; i++) {\n            const node = queue.shift();\n            if (i === size - 1) result.push(node.val);\n            if (node.left) queue.push(node.left);\n            if (node.right) queue.push(node.right);\n        }\n    }\n\n    return result;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "98",
+    "title": "Validate Binary Search Tree",
+    "difficulty": "Medium",
+    "concept": "DFS, BST",
+    "file": "p098_validate_bst.py",
+    "url": "https://leetcode.com/problems/validate-binary-search-tree/",
+    "summary": "Return true if the tree is a valid BST with strictly increasing left-to-right order.",
+    "approach": "Carry a valid range down the tree. A left child must stay below the parent, and a right child must stay above it.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              2,
+              1,
+              3
+            ]
+          }
+        ],
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              5,
+              1,
+              4,
+              null,
+              null,
+              3,
+              6
+            ]
+          }
+        ],
+        "output": "false"
+      }
+    ],
+    "shortTitle": "Validate BST",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def isValidBST(self, root):\n        def valid(node, low, high):\n            if not node:\n                return True\n            if not (low < node.val < high):\n                return False\n            return valid(node.left, low, node.val) and valid(node.right, node.val, high)\n\n        return valid(root, float(\"-inf\"), float(\"inf\"))\n",
+      "cpp": "class Solution {\npublic:\n    bool isValidBST(TreeNode* root) {\n        return valid(root, LONG_MIN, LONG_MAX);\n    }\n\nprivate:\n    bool valid(TreeNode* node, long low, long high) {\n        if (!node) return true;\n        if (node->val <= low || node->val >= high) return false;\n        return valid(node->left, low, node->val) && valid(node->right, node->val, high);\n    }\n};\n",
+      "javascript": "var isValidBST = function(root) {\n    const valid = (node, low, high) => {\n        if (!node) return true;\n        if (node.val <= low || node.val >= high) return false;\n        return valid(node.left, low, node.val) && valid(node.right, node.val, high);\n    };\n\n    return valid(root, -Infinity, Infinity);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "230",
+    "title": "Kth Smallest Element in a BST",
+    "difficulty": "Medium",
+    "concept": "Inorder Traversal",
+    "file": "p230_kth_smallest_bst.py",
+    "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+    "summary": "Return the kth smallest value in a BST. k starts at 1.",
+    "approach": "Inorder traversal of a BST visits values in sorted order. Walk inorder and stop at the kth node.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              3,
+              1,
+              4,
+              null,
+              2
+            ]
+          }
+        ],
+        "notes": "k = 1",
+        "output": "1"
+      }
+    ],
+    "shortTitle": "Kth Smallest in BST",
+    "complexity": "Time O(h + k) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def kthSmallest(self, root, k):\n        stack = []\n\n        while True:\n            while root:\n                stack.append(root)\n                root = root.left\n\n            root = stack.pop()\n            k -= 1\n            if k == 0:\n                return root.val\n            root = root.right\n",
+      "cpp": "class Solution {\npublic:\n    int kthSmallest(TreeNode* root, int k) {\n        stack<TreeNode*> st;\n\n        while (true) {\n            while (root) {\n                st.push(root);\n                root = root->left;\n            }\n\n            root = st.top();\n            st.pop();\n            k--;\n            if (k == 0) return root->val;\n            root = root->right;\n        }\n    }\n};\n",
+      "javascript": "var kthSmallest = function(root, k) {\n    const stack = [];\n\n    while (true) {\n        while (root) {\n            stack.push(root);\n            root = root.left;\n        }\n\n        root = stack.pop();\n        k--;\n        if (k === 0) return root.val;\n        root = root.right;\n    }\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "235",
+    "title": "Lowest Common Ancestor of a BST",
+    "difficulty": "Medium",
+    "concept": "BST Properties",
+    "file": "p235_lca_bst.py",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+    "summary": "Return the lowest node that has both given BST nodes as descendants.",
+    "approach": "If both values are smaller, go left. If both are larger, go right. Otherwise the current node is the split point.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              6,
+              2,
+              8,
+              0,
+              4,
+              7,
+              9,
+              null,
+              null,
+              3,
+              5
+            ],
+            "highlight": {
+              "2": "p",
+              "8": "q",
+              "6": "LCA"
+            }
+          }
+        ],
+        "notes": "p = 2, q = 8",
+        "output": "6"
+      }
+    ],
+    "shortTitle": "LCA of a BST",
+    "complexity": "Time O(h) \u00b7 Space O(1), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def lowestCommonAncestor(self, root, p, q):\n        while root:\n            if p.val < root.val and q.val < root.val:\n                root = root.left\n            elif p.val > root.val and q.val > root.val:\n                root = root.right\n            else:\n                return root\n        return None\n",
+      "cpp": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        while (root) {\n            if (p->val < root->val && q->val < root->val) {\n                root = root->left;\n            } else if (p->val > root->val && q->val > root->val) {\n                root = root->right;\n            } else {\n                return root;\n            }\n        }\n        return nullptr;\n    }\n};\n",
+      "javascript": "var lowestCommonAncestor = function(root, p, q) {\n    while (root) {\n        if (p.val < root.val && q.val < root.val) {\n            root = root.left;\n        } else if (p.val > root.val && q.val > root.val) {\n            root = root.right;\n        } else {\n            return root;\n        }\n    }\n    return null;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "236",
+    "title": "Lowest Common Ancestor of a Binary Tree",
+    "difficulty": "Medium",
+    "concept": "DFS, Recursion",
+    "file": "p236_lca_binary_tree.py",
+    "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "summary": "Return the lowest node that has both given nodes as descendants in a normal binary tree.",
+    "approach": "Search left and right. If both sides find a target, the current node is the ancestor. If only one side finds a target, pass that result up.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              3,
+              5,
+              1,
+              6,
+              2,
+              0,
+              8,
+              null,
+              null,
+              7,
+              4
+            ],
+            "highlight": {
+              "5": "p",
+              "1": "q",
+              "3": "LCA"
+            }
+          }
+        ],
+        "notes": "p = 5, q = 1",
+        "output": "3"
+      }
+    ],
+    "shortTitle": "LCA of Binary Tree",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def lowestCommonAncestor(self, root, p, q):\n        if not root or root == p or root == q:\n            return root\n\n        left = self.lowestCommonAncestor(root.left, p, q)\n        right = self.lowestCommonAncestor(root.right, p, q)\n\n        if left and right:\n            return root\n        return left or right\n",
+      "cpp": "class Solution {\npublic:\n    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {\n        if (!root || root == p || root == q) return root;\n\n        TreeNode* left = lowestCommonAncestor(root->left, p, q);\n        TreeNode* right = lowestCommonAncestor(root->right, p, q);\n\n        if (left && right) return root;\n        return left ? left : right;\n    }\n};\n",
+      "javascript": "var lowestCommonAncestor = function(root, p, q) {\n    if (!root || root === p || root === q) return root;\n\n    const left = lowestCommonAncestor(root.left, p, q);\n    const right = lowestCommonAncestor(root.right, p, q);\n\n    if (left && right) return root;\n    return left || right;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "105",
+    "title": "Construct Binary Tree from Preorder and Inorder",
+    "difficulty": "Medium",
+    "concept": "Recursion",
+    "file": "p105_construct_from_preorder_inorder.py",
+    "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+    "summary": "Rebuild a binary tree from its preorder and inorder traversals. Values are unique.",
+    "approach": "Preorder gives the next root. Inorder splits that root's left and right subtrees. Recurse on each side.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "constructed tree",
+            "values": [
+              3,
+              9,
+              20,
+              null,
+              null,
+              15,
+              7
+            ]
+          }
+        ],
+        "notes": "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]",
+        "output": "[3, 9, 20, null, null, 15, 7]"
+      }
+    ],
+    "shortTitle": "Construct from Traversals",
+    "complexity": "Time O(n) \u00b7 Space O(n)",
+    "solutions": {
+      "python": "class Solution:\n    def buildTree(self, preorder, inorder):\n        index = {val: i for i, val in enumerate(inorder)}\n        self.pre_i = 0\n\n        def build(left, right):\n            if left > right:\n                return None\n\n            val = preorder[self.pre_i]\n            self.pre_i += 1\n            root = TreeNode(val)\n            mid = index[val]\n            root.left = build(left, mid - 1)\n            root.right = build(mid + 1, right)\n            return root\n\n        return build(0, len(inorder) - 1)\n",
+      "cpp": "class Solution {\npublic:\n    TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {\n        for (int i = 0; i < inorder.size(); i++) {\n            index[inorder[i]] = i;\n        }\n        preIndex = 0;\n        return build(preorder, 0, inorder.size() - 1);\n    }\n\nprivate:\n    unordered_map<int, int> index;\n    int preIndex = 0;\n\n    TreeNode* build(vector<int>& preorder, int left, int right) {\n        if (left > right) return nullptr;\n\n        int val = preorder[preIndex++];\n        TreeNode* root = new TreeNode(val);\n        int mid = index[val];\n        root->left = build(preorder, left, mid - 1);\n        root->right = build(preorder, mid + 1, right);\n        return root;\n    }\n};\n",
+      "javascript": "var buildTree = function(preorder, inorder) {\n    const index = new Map();\n    inorder.forEach((val, i) => index.set(val, i));\n    let preIndex = 0;\n\n    const build = (left, right) => {\n        if (left > right) return null;\n\n        const val = preorder[preIndex++];\n        const root = new TreeNode(val);\n        const mid = index.get(val);\n        root.left = build(left, mid - 1);\n        root.right = build(mid + 1, right);\n        return root;\n    };\n\n    return build(0, inorder.length - 1);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "114",
+    "title": "Flatten Binary Tree to Linked List",
+    "difficulty": "Medium",
+    "concept": "DFS, Pointers",
+    "file": "p114_flatten_binary_tree.py",
+    "url": "https://leetcode.com/problems/flatten-binary-tree-to-linked-list/",
+    "summary": "Flatten the tree in place into a right-pointer linked list that follows preorder.",
+    "approach": "Flatten both subtrees first. Then splice the flattened left list between the node and the flattened right list.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "input",
+            "values": [
+              1,
+              2,
+              5,
+              3,
+              4,
+              null,
+              6
+            ]
+          },
+          {
+            "name": "flattened",
+            "values": [
+              1,
+              null,
+              2,
+              null,
+              3,
+              null,
+              4,
+              null,
+              5,
+              null,
+              6
+            ]
+          }
+        ],
+        "output": "[1, null, 2, null, 3, null, 4, null, 5, null, 6]"
+      }
+    ],
+    "shortTitle": "Flatten to Linked List",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def flatten(self, root):\n        def dfs(node):\n            if not node:\n                return None\n\n            left_tail = dfs(node.left)\n            right_tail = dfs(node.right)\n\n            if left_tail:\n                left_tail.right = node.right\n                node.right = node.left\n                node.left = None\n\n            return right_tail or left_tail or node\n\n        dfs(root)\n\n\ndef flatten_to_list(root):\n    values = []\n    while root:\n        values.append(root.val)\n        if root.left is not None:\n            return None\n        root = root.right\n    return values\n",
+      "cpp": "class Solution {\npublic:\n    void flatten(TreeNode* root) {\n        dfs(root);\n    }\n\nprivate:\n    TreeNode* dfs(TreeNode* node) {\n        if (!node) return nullptr;\n\n        TreeNode* leftTail = dfs(node->left);\n        TreeNode* rightTail = dfs(node->right);\n\n        if (leftTail) {\n            leftTail->right = node->right;\n            node->right = node->left;\n            node->left = nullptr;\n        }\n\n        return rightTail ? rightTail : (leftTail ? leftTail : node);\n    }\n};\n",
+      "javascript": "var flatten = function(root) {\n    const dfs = (node) => {\n        if (!node) return null;\n\n        const leftTail = dfs(node.left);\n        const rightTail = dfs(node.right);\n\n        if (leftTail) {\n            leftTail.right = node.right;\n            node.right = node.left;\n            node.left = null;\n        }\n\n        return rightTail || leftTail || node;\n    };\n\n    dfs(root);\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "124",
+    "title": "Binary Tree Maximum Path Sum",
+    "difficulty": "Hard",
+    "concept": "DFS, Recursion",
+    "file": "p124_max_path_sum.py",
+    "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+    "summary": "Return the maximum sum of any path in the tree. The path does not need to include the root.",
+    "approach": "At each node, compute the best downward gain from each child, ignoring negative gains. Update the global best with left + node + right, then return the better single branch to the parent.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "output": "6, path 2 -> 1 -> 3"
+      },
+      {
+        "label": "Example 2",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              -10,
+              9,
+              20,
+              null,
+              null,
+              15,
+              7
+            ]
+          }
+        ],
+        "output": "42, path 15 -> 20 -> 7"
+      }
+    ],
+    "shortTitle": "Max Path Sum",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def maxPathSum(self, root):\n        best = float(\"-inf\")\n\n        def gain(node):\n            nonlocal best\n            if not node:\n                return 0\n\n            left = max(gain(node.left), 0)\n            right = max(gain(node.right), 0)\n            best = max(best, node.val + left + right)\n            return node.val + max(left, right)\n\n        gain(root)\n        return best\n",
+      "cpp": "class Solution {\npublic:\n    int maxPathSum(TreeNode* root) {\n        best = INT_MIN;\n        gain(root);\n        return best;\n    }\n\nprivate:\n    int best = INT_MIN;\n\n    int gain(TreeNode* node) {\n        if (!node) return 0;\n\n        int left = max(gain(node->left), 0);\n        int right = max(gain(node->right), 0);\n        best = max(best, node->val + left + right);\n        return node->val + max(left, right);\n    }\n};\n",
+      "javascript": "var maxPathSum = function(root) {\n    let best = -Infinity;\n\n    const gain = (node) => {\n        if (!node) return 0;\n\n        const left = Math.max(gain(node.left), 0);\n        const right = Math.max(gain(node.right), 0);\n        best = Math.max(best, node.val + left + right);\n        return node.val + Math.max(left, right);\n    };\n\n    gain(root);\n    return best;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "297",
+    "title": "Serialize and Deserialize Binary Tree",
+    "difficulty": "Hard",
+    "concept": "DFS, BFS",
+    "file": "p297_serialize_deserialize.py",
+    "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+    "summary": "Convert a binary tree to a string and rebuild the same tree from that string.",
+    "approach": "Serialize with preorder DFS and write null for missing children. Deserialize by reading the same preorder sequence and rebuilding nodes in that order.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "root",
+            "values": [
+              1,
+              2,
+              3,
+              null,
+              null,
+              4,
+              5
+            ]
+          }
+        ],
+        "output": "the same tree after serialize then deserialize"
+      }
+    ],
+    "shortTitle": "Serialize / Deserialize",
+    "complexity": "Time O(n) \u00b7 Space O(n)",
+    "solutions": {
+      "python": "class Codec:\n    def serialize(self, root):\n        values = []\n\n        def dfs(node):\n            if not node:\n                values.append(\"null\")\n                return\n            values.append(str(node.val))\n            dfs(node.left)\n            dfs(node.right)\n\n        dfs(root)\n        return \",\".join(values)\n\n    def deserialize(self, data):\n        values = iter(data.split(\",\"))\n\n        def dfs():\n            val = next(values)\n            if val == \"null\":\n                return None\n            node = TreeNode(int(val))\n            node.left = dfs()\n            node.right = dfs()\n            return node\n\n        return dfs()\n",
+      "cpp": "class Codec {\npublic:\n    string serialize(TreeNode* root) {\n        string data;\n        dfsSerialize(root, data);\n        return data;\n    }\n\n    TreeNode* deserialize(string data) {\n        stringstream ss(data);\n        return dfsDeserialize(ss);\n    }\n\nprivate:\n    void dfsSerialize(TreeNode* node, string& data) {\n        if (!node) {\n            data += \"null,\";\n            return;\n        }\n        data += to_string(node->val) + \",\";\n        dfsSerialize(node->left, data);\n        dfsSerialize(node->right, data);\n    }\n\n    TreeNode* dfsDeserialize(stringstream& ss) {\n        string val;\n        getline(ss, val, ',');\n        if (val == \"null\" || val.empty()) return nullptr;\n\n        TreeNode* node = new TreeNode(stoi(val));\n        node->left = dfsDeserialize(ss);\n        node->right = dfsDeserialize(ss);\n        return node;\n    }\n};\n",
+      "javascript": "var serialize = function(root) {\n    const values = [];\n\n    const dfs = (node) => {\n        if (!node) {\n            values.push(\"null\");\n            return;\n        }\n        values.push(String(node.val));\n        dfs(node.left);\n        dfs(node.right);\n    };\n\n    dfs(root);\n    return values.join(\",\");\n};\n\nvar deserialize = function(data) {\n    const values = data.split(\",\");\n    let i = 0;\n\n    const dfs = () => {\n        const val = values[i++];\n        if (val === \"null\") return null;\n        const node = new TreeNode(Number(val));\n        node.left = dfs();\n        node.right = dfs();\n        return node;\n    };\n\n    return dfs();\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "99",
+    "title": "Recover Binary Search Tree",
+    "difficulty": "Hard",
+    "concept": "Inorder Traversal",
+    "file": "p099_recover_bst.py",
+    "url": "https://leetcode.com/problems/recover-binary-search-tree/",
+    "summary": "Two BST nodes were swapped. Restore the tree without changing its structure.",
+    "approach": "Inorder traversal of a BST should be sorted. Find the two out-of-order nodes and swap their values.",
+    "examples": [
+      {
+        "label": "Example 1",
+        "trees": [
+          {
+            "name": "swapped",
+            "values": [
+              1,
+              3,
+              null,
+              null,
+              2
+            ],
+            "highlight": {
+              "1": "swapped",
+              "3": "swapped"
+            }
+          },
+          {
+            "name": "recovered",
+            "values": [
+              3,
+              1,
+              null,
+              null,
+              2
+            ]
+          }
+        ],
+        "output": "[3, 1, null, null, 2]"
+      }
+    ],
+    "shortTitle": "Recover BST",
+    "complexity": "Time O(n) \u00b7 Space O(h), where h is tree height",
+    "solutions": {
+      "python": "class Solution:\n    def recoverTree(self, root):\n        first = second = prev = None\n\n        def inorder(node):\n            nonlocal first, second, prev\n            if not node:\n                return\n\n            inorder(node.left)\n\n            if prev and prev.val > node.val:\n                if not first:\n                    first = prev\n                second = node\n            prev = node\n\n            inorder(node.right)\n\n        inorder(root)\n        first.val, second.val = second.val, first.val\n",
+      "cpp": "class Solution {\npublic:\n    void recoverTree(TreeNode* root) {\n        first = second = prev = nullptr;\n        inorder(root);\n        swap(first->val, second->val);\n    }\n\nprivate:\n    TreeNode* first = nullptr;\n    TreeNode* second = nullptr;\n    TreeNode* prev = nullptr;\n\n    void inorder(TreeNode* node) {\n        if (!node) return;\n\n        inorder(node->left);\n\n        if (prev && prev->val > node->val) {\n            if (!first) first = prev;\n            second = node;\n        }\n        prev = node;\n\n        inorder(node->right);\n    }\n};\n",
+      "javascript": "var recoverTree = function(root) {\n    let first = null;\n    let second = null;\n    let prev = null;\n\n    const inorder = (node) => {\n        if (!node) return;\n\n        inorder(node.left);\n\n        if (prev && prev.val > node.val) {\n            if (!first) first = prev;\n            second = node;\n        }\n        prev = node;\n\n        inorder(node.right);\n    };\n\n    inorder(root);\n    const temp = first.val;\n    first.val = second.val;\n    second.val = temp;\n};\n"
+    },
+    "treeNodes": {
+      "python": "# Definition for a binary tree node.\nclass TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n",
+      "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for a binary tree node.\n * function TreeNode(val, left, right) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.left = (left===undefined ? null : left)\n *     this.right = (right===undefined ? null : right)\n * }\n */\n"
+    }
+  }
+]

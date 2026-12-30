@@ -1,0 +1,25 @@
+{
+  "name": "cardbox",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Leitner-system quiz runner that reads a JSON question bank",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^4.0.56",
+    "ai": "^7.0.90",
+    "mongodb": "^7.7.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}
