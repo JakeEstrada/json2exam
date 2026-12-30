@@ -1,0 +1,1456 @@
+[
+  {
+    "id": "20",
+    "title": "Valid Parentheses",
+    "shortTitle": "Valid Parentheses",
+    "difficulty": "Easy",
+    "concept": "Matching brackets",
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "summary": "Decide whether every opening bracket is closed by the same type in the correct order.",
+    "approach": "Scan left to right and push opening brackets onto a stack. For a closing bracket, the stack must be non-empty and its top must be the matching opener. The string is valid only if the stack is empty at the end.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"()\"",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"()[]{}\"",
+        "output": "true"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n        stack = []\n        for ch in s:\n            if ch in pairs:\n                if not stack or stack[-1] != pairs[ch]:\n                    return False\n                stack.pop()\n            else:\n                stack.append(ch)\n        return not stack\n",
+      "cpp": "class Solution {\npublic:\n    bool isValid(string s) {\n        unordered_map<char, char> pairs = {{')', '('}, {']', '['}, {'}', '{'}};\n        stack<char> st;\n        for (char ch : s) {\n            if (pairs.count(ch)) {\n                if (st.empty() || st.top() != pairs[ch]) return false;\n                st.pop();\n            } else {\n                st.push(ch);\n            }\n        }\n        return st.empty();\n    }\n};\n",
+      "javascript": "var isValid = function(s) {\n    const pairs = { \")\": \"(\", \"]\": \"[\", \"}\": \"{\" };\n    const stack = [];\n    for (const ch of s) {\n        if (pairs[ch]) {\n            if (!stack.length || stack[stack.length - 1] !== pairs[ch]) return false;\n            stack.pop();\n        } else {\n            stack.push(ch);\n        }\n    }\n    return stack.length === 0;\n};\n"
+    }
+  },
+  {
+    "id": "844",
+    "title": "Backspace String Compare",
+    "shortTitle": "Backspace Compare",
+    "difficulty": "Easy",
+    "concept": "Stack simulation",
+    "url": "https://leetcode.com/problems/backspace-string-compare/",
+    "summary": "Return whether two strings are equal after treating # as a backspace that deletes the previous character.",
+    "approach": "Build each typed string with a stack: letters are pushed, and # pops if the stack is not empty. Compare the two resulting stacks.",
+    "complexity": "Time O(n + m) · Space O(n + m)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"ab#c\", t = \"ad#c\"",
+        "output": "true",
+        "notes": "Both strings become \"ac\"."
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"ab##\", t = \"c#d#\"",
+        "output": "true",
+        "notes": "Both strings become \"\"."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        def typed(text):\n            stack = []\n            for ch in text:\n                if ch == \"#\":\n                    if stack:\n                        stack.pop()\n                else:\n                    stack.append(ch)\n            return stack\n\n        return typed(s) == typed(t)\n",
+      "cpp": "class Solution {\npublic:\n    bool backspaceCompare(string s, string t) {\n        return typed(s) == typed(t);\n    }\n\nprivate:\n    string typed(const string& text) {\n        string stack;\n        for (char ch : text) {\n            if (ch == '#') {\n                if (!stack.empty()) stack.pop_back();\n            } else {\n                stack.push_back(ch);\n            }\n        }\n        return stack;\n    }\n};\n",
+      "javascript": "var backspaceCompare = function(s, t) {\n    const typed = (text) => {\n        const stack = [];\n        for (const ch of text) {\n            if (ch === \"#\") {\n                if (stack.length) stack.pop();\n            } else {\n                stack.push(ch);\n            }\n        }\n        return stack.join(\"\");\n    };\n    return typed(s) === typed(t);\n};\n"
+    }
+  },
+  {
+    "id": "1047",
+    "title": "Remove All Adjacent Duplicates In String",
+    "shortTitle": "Remove Adjacent Duplicates",
+    "difficulty": "Easy",
+    "concept": "Push and pop",
+    "url": "https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/",
+    "summary": "Repeatedly delete adjacent equal letters until none remain, then return the final string.",
+    "approach": "Use a stack as the built string. If the next letter equals the top, pop it; otherwise push the letter. The stack is the unique leftover string.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"abbaca\"",
+        "output": "\"ca\"",
+        "notes": "Remove \"bb\", then \"aa\"."
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"azxxzy\"",
+        "output": "\"ay\""
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def removeDuplicates(self, s: str) -> str:\n        stack = []\n        for ch in s:\n            if stack and stack[-1] == ch:\n                stack.pop()\n            else:\n                stack.append(ch)\n        return \"\".join(stack)\n",
+      "cpp": "class Solution {\npublic:\n    string removeDuplicates(string s) {\n        string stack;\n        for (char ch : s) {\n            if (!stack.empty() && stack.back() == ch) stack.pop_back();\n            else stack.push_back(ch);\n        }\n        return stack;\n    }\n};\n",
+      "javascript": "var removeDuplicates = function(s) {\n    const stack = [];\n    for (const ch of s) {\n        if (stack.length && stack[stack.length - 1] === ch) stack.pop();\n        else stack.push(ch);\n    }\n    return stack.join(\"\");\n};\n"
+    }
+  },
+  {
+    "id": "682",
+    "title": "Baseball Game",
+    "shortTitle": "Baseball Game",
+    "difficulty": "Easy",
+    "concept": "Stack operations",
+    "url": "https://leetcode.com/problems/baseball-game/",
+    "summary": "Apply baseball scoring operations to a record and return the sum of the remaining scores.",
+    "approach": "Keep scores on a stack. An integer pushes a score, C pops, D pushes twice the top, and + pushes the sum of the last two scores. Sum the stack at the end.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "operations = [\"5\",\"2\",\"C\",\"D\",\"+\"]",
+        "output": "30"
+      },
+      {
+        "label": "Example 2",
+        "input": "operations = [\"5\",\"-2\",\"4\",\"C\",\"D\",\"9\",\"+\",\"+\"]",
+        "output": "27"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def calPoints(self, operations: list[str]) -> int:\n        stack = []\n        for op in operations:\n            if op == \"C\":\n                stack.pop()\n            elif op == \"D\":\n                stack.append(2 * stack[-1])\n            elif op == \"+\":\n                stack.append(stack[-1] + stack[-2])\n            else:\n                stack.append(int(op))\n        return sum(stack)\n",
+      "cpp": "class Solution {\npublic:\n    int calPoints(vector<string>& operations) {\n        vector<int> stack;\n        for (const string& op : operations) {\n            if (op == \"C\") {\n                stack.pop_back();\n            } else if (op == \"D\") {\n                stack.push_back(2 * stack.back());\n            } else if (op == \"+\") {\n                stack.push_back(stack.back() + stack[stack.size() - 2]);\n            } else {\n                stack.push_back(stoi(op));\n            }\n        }\n        return accumulate(stack.begin(), stack.end(), 0);\n    }\n};\n",
+      "javascript": "var calPoints = function(operations) {\n    const stack = [];\n    for (const op of operations) {\n        if (op === \"C\") {\n            stack.pop();\n        } else if (op === \"D\") {\n            stack.push(2 * stack[stack.length - 1]);\n        } else if (op === \"+\") {\n            stack.push(stack[stack.length - 1] + stack[stack.length - 2]);\n        } else {\n            stack.push(Number(op));\n        }\n    }\n    return stack.reduce((sum, value) => sum + value, 0);\n};\n"
+    }
+  },
+  {
+    "id": "232",
+    "title": "Implement Queue using Stacks",
+    "shortTitle": "Queue using Stacks",
+    "difficulty": "Easy",
+    "concept": "Stack implementation",
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "summary": "Implement a FIFO queue using only stack operations.",
+    "approach": "Push onto an input stack. When a pop or peek is needed and the output stack is empty, pour the input stack into the output stack so the oldest value is on top. Each value moves at most twice, so operations are amortized O(1).",
+    "complexity": "Time amortized O(1) per operation · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyQueue\",\"push\",\"push\",\"peek\",\"pop\",\"empty\"], [[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,1,1,false]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class MyQueue:\n    def __init__(self):\n        self.in_stack = []\n        self.out_stack = []\n\n    def push(self, x: int) -> None:\n        self.in_stack.append(x)\n\n    def _move(self) -> None:\n        if not self.out_stack:\n            while self.in_stack:\n                self.out_stack.append(self.in_stack.pop())\n\n    def pop(self) -> int:\n        self._move()\n        return self.out_stack.pop()\n\n    def peek(self) -> int:\n        self._move()\n        return self.out_stack[-1]\n\n    def empty(self) -> bool:\n        return not self.in_stack and not self.out_stack\n",
+      "cpp": "class MyQueue {\npublic:\n    MyQueue() {}\n\n    void push(int x) {\n        inStack.push(x);\n    }\n\n    int pop() {\n        move();\n        int value = outStack.top();\n        outStack.pop();\n        return value;\n    }\n\n    int peek() {\n        move();\n        return outStack.top();\n    }\n\n    bool empty() {\n        return inStack.empty() && outStack.empty();\n    }\n\nprivate:\n    stack<int> inStack;\n    stack<int> outStack;\n\n    void move() {\n        if (outStack.empty()) {\n            while (!inStack.empty()) {\n                outStack.push(inStack.top());\n                inStack.pop();\n            }\n        }\n    }\n};\n",
+      "javascript": "var MyQueue = function() {\n    this.inStack = [];\n    this.outStack = [];\n};\n\nMyQueue.prototype.push = function(x) {\n    this.inStack.push(x);\n};\n\nMyQueue.prototype._move = function() {\n    if (this.outStack.length === 0) {\n        while (this.inStack.length) {\n            this.outStack.push(this.inStack.pop());\n        }\n    }\n};\n\nMyQueue.prototype.pop = function() {\n    this._move();\n    return this.outStack.pop();\n};\n\nMyQueue.prototype.peek = function() {\n    this._move();\n    return this.outStack[this.outStack.length - 1];\n};\n\nMyQueue.prototype.empty = function() {\n    return this.inStack.length === 0 && this.outStack.length === 0;\n};\n"
+    }
+  },
+  {
+    "id": "225",
+    "title": "Implement Stack using Queues",
+    "shortTitle": "Stack using Queues",
+    "difficulty": "Easy",
+    "concept": "Stack implementation",
+    "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+    "summary": "Implement a LIFO stack using only queue operations.",
+    "approach": "Keep one queue. After pushing a value, rotate the previous values behind it so the newest value sits at the front. Pop and top then read from the front.",
+    "complexity": "Time O(n) push, O(1) pop/top/empty · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyStack\",\"push\",\"push\",\"top\",\"pop\",\"empty\"], [[],[1],[2],[],[],[]]",
+        "output": "[null,null,null,2,2,false]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import deque\n\nclass MyStack:\n    def __init__(self):\n        self.q = deque()\n\n    def push(self, x: int) -> None:\n        self.q.append(x)\n        for _ in range(len(self.q) - 1):\n            self.q.append(self.q.popleft())\n\n    def pop(self) -> int:\n        return self.q.popleft()\n\n    def top(self) -> int:\n        return self.q[0]\n\n    def empty(self) -> bool:\n        return not self.q\n",
+      "cpp": "class MyStack {\npublic:\n    MyStack() {}\n\n    void push(int x) {\n        q.push(x);\n        for (int i = 0; i < (int)q.size() - 1; ++i) {\n            q.push(q.front());\n            q.pop();\n        }\n    }\n\n    int pop() {\n        int value = q.front();\n        q.pop();\n        return value;\n    }\n\n    int top() {\n        return q.front();\n    }\n\n    bool empty() {\n        return q.empty();\n    }\n\nprivate:\n    queue<int> q;\n};\n",
+      "javascript": "var MyStack = function() {\n    this.q = [];\n};\n\nMyStack.prototype.push = function(x) {\n    this.q.push(x);\n    for (let i = 0; i < this.q.length - 1; i++) {\n        this.q.push(this.q.shift());\n    }\n};\n\nMyStack.prototype.pop = function() {\n    return this.q.shift();\n};\n\nMyStack.prototype.top = function() {\n    return this.q[0];\n};\n\nMyStack.prototype.empty = function() {\n    return this.q.length === 0;\n};\n"
+    }
+  },
+  {
+    "id": "155",
+    "title": "Min Stack",
+    "shortTitle": "Min Stack",
+    "difficulty": "Medium",
+    "concept": "Auxiliary stack",
+    "url": "https://leetcode.com/problems/min-stack/",
+    "summary": "Design a stack that supports push, pop, top, and retrieving the minimum in constant time.",
+    "approach": "Keep the values on one stack and the current minimum after each push on a second stack. Pushing records min(value, previous min); popping removes both tops. getMin reads the min-stack top.",
+    "complexity": "Time O(1) per operation · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MinStack\",\"push\",\"push\",\"push\",\"getMin\",\"pop\",\"top\",\"getMin\"], [[],[-2],[0],[-3],[],[],[],[]]",
+        "output": "[null,null,null,null,-3,null,0,-2]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class MinStack:\n    def __init__(self):\n        self.stack = []\n        self.mins = []\n\n    def push(self, value: int) -> None:\n        self.stack.append(value)\n        current_min = value if not self.mins else min(value, self.mins[-1])\n        self.mins.append(current_min)\n\n    def pop(self) -> None:\n        self.stack.pop()\n        self.mins.pop()\n\n    def top(self) -> int:\n        return self.stack[-1]\n\n    def getMin(self) -> int:\n        return self.mins[-1]\n",
+      "cpp": "class MinStack {\npublic:\n    MinStack() {}\n\n    void push(int value) {\n        values.push(value);\n        int currentMin = mins.empty() ? value : min(value, mins.top());\n        mins.push(currentMin);\n    }\n\n    void pop() {\n        values.pop();\n        mins.pop();\n    }\n\n    int top() {\n        return values.top();\n    }\n\n    int getMin() {\n        return mins.top();\n    }\n\nprivate:\n    stack<int> values;\n    stack<int> mins;\n};\n",
+      "javascript": "var MinStack = function() {\n    this.stack = [];\n    this.mins = [];\n};\n\nMinStack.prototype.push = function(value) {\n    this.stack.push(value);\n    const currentMin = this.mins.length ? Math.min(value, this.mins[this.mins.length - 1]) : value;\n    this.mins.push(currentMin);\n};\n\nMinStack.prototype.pop = function() {\n    this.stack.pop();\n    this.mins.pop();\n};\n\nMinStack.prototype.top = function() {\n    return this.stack[this.stack.length - 1];\n};\n\nMinStack.prototype.getMin = function() {\n    return this.mins[this.mins.length - 1];\n};\n"
+    }
+  },
+  {
+    "id": "150",
+    "title": "Evaluate Reverse Polish Notation",
+    "shortTitle": "Evaluate RPN",
+    "difficulty": "Medium",
+    "concept": "Expression evaluation",
+    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "summary": "Evaluate an arithmetic expression written in reverse Polish notation.",
+    "approach": "Scan tokens left to right. Push numbers. For an operator, pop the right operand, then the left operand, apply the operator, and push the result. Division truncates toward zero.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "tokens = [\"2\",\"1\",\"+\",\"3\",\"*\"]",
+        "output": "9",
+        "notes": "((2 + 1) * 3) = 9"
+      },
+      {
+        "label": "Example 2",
+        "input": "tokens = [\"4\",\"13\",\"5\",\"/\",\"+\"]",
+        "output": "6",
+        "notes": "(4 + (13 / 5)) = 6"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def evalRPN(self, tokens: list[str]) -> int:\n        stack = []\n        for token in tokens:\n            if token not in {\"+\", \"-\", \"*\", \"/\"}:\n                stack.append(int(token))\n                continue\n            right = stack.pop()\n            left = stack.pop()\n            if token == \"+\":\n                stack.append(left + right)\n            elif token == \"-\":\n                stack.append(left - right)\n            elif token == \"*\":\n                stack.append(left * right)\n            else:\n                stack.append(int(left / right))\n        return stack[-1]\n",
+      "cpp": "class Solution {\npublic:\n    int evalRPN(vector<string>& tokens) {\n        stack<long long> st;\n        for (const string& token : tokens) {\n            if (token == \"+\" || token == \"-\" || token == \"*\" || token == \"/\") {\n                long long right = st.top(); st.pop();\n                long long left = st.top(); st.pop();\n                if (token == \"+\") st.push(left + right);\n                else if (token == \"-\") st.push(left - right);\n                else if (token == \"*\") st.push(left * right);\n                else st.push(left / right);\n            } else {\n                st.push(stoll(token));\n            }\n        }\n        return (int)st.top();\n    }\n};\n",
+      "javascript": "var evalRPN = function(tokens) {\n    const stack = [];\n    for (const token of tokens) {\n        if (token === \"+\" || token === \"-\" || token === \"*\" || token === \"/\") {\n            const right = stack.pop();\n            const left = stack.pop();\n            if (token === \"+\") stack.push(left + right);\n            else if (token === \"-\") stack.push(left - right);\n            else if (token === \"*\") stack.push(left * right);\n            else stack.push(Math.trunc(left / right));\n        } else {\n            stack.push(Number(token));\n        }\n    }\n    return stack[0];\n};\n"
+    }
+  },
+  {
+    "id": "71",
+    "title": "Simplify Path",
+    "shortTitle": "Simplify Path",
+    "difficulty": "Medium",
+    "concept": "Stack manipulation",
+    "url": "https://leetcode.com/problems/simplify-path/",
+    "summary": "Convert a Unix absolute path into its simplified canonical form.",
+    "approach": "Split on slashes and walk the parts. Skip empty parts and '.'. For '..', pop a directory if one exists. Any other part is a real name and is pushed. Join the stack with single slashes.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "path = \"/home/\"",
+        "output": "\"/home\""
+      },
+      {
+        "label": "Example 2",
+        "input": "path = \"/home/user/Documents/../Pictures\"",
+        "output": "\"/home/user/Pictures\""
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def simplifyPath(self, path: str) -> str:\n        stack = []\n        for part in path.split(\"/\"):\n            if part == \"\" or part == \".\":\n                continue\n            if part == \"..\":\n                if stack:\n                    stack.pop()\n            else:\n                stack.append(part)\n        return \"/\" + \"/\".join(stack)\n",
+      "cpp": "class Solution {\npublic:\n    string simplifyPath(string path) {\n        vector<string> stack;\n        string part;\n        stringstream ss(path);\n        while (getline(ss, part, '/')) {\n            if (part.empty() || part == \".\") continue;\n            if (part == \"..\") {\n                if (!stack.empty()) stack.pop_back();\n            } else {\n                stack.push_back(part);\n            }\n        }\n        string result;\n        for (const string& dir : stack) result += \"/\" + dir;\n        return result.empty() ? \"/\" : result;\n    }\n};\n",
+      "javascript": "var simplifyPath = function(path) {\n    const stack = [];\n    for (const part of path.split(\"/\")) {\n        if (part === \"\" || part === \".\") continue;\n        if (part === \"..\") {\n            if (stack.length) stack.pop();\n        } else {\n            stack.push(part);\n        }\n    }\n    return \"/\" + stack.join(\"/\");\n};\n"
+    }
+  },
+  {
+    "id": "394",
+    "title": "Decode String",
+    "shortTitle": "Decode String",
+    "difficulty": "Medium",
+    "concept": "Nested stacks",
+    "url": "https://leetcode.com/problems/decode-string/",
+    "summary": "Decode a string encoded as k[encoded_string], including nested encodings.",
+    "approach": "Scan the string while tracking the current decoded piece and the current repeat count. On '[', save the current piece and count, then reset. On ']', pop the saved piece and count, and append the current piece repeated that many times.",
+    "complexity": "Time O(n + output length) · Space O(n + output length)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"3[a]2[bc]\"",
+        "output": "\"aaabcbc\""
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"3[a2[c]]\"",
+        "output": "\"accaccacc\""
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def decodeString(self, s: str) -> str:\n        stack = []\n        current = \"\"\n        count = 0\n        for ch in s:\n            if ch.isdigit():\n                count = count * 10 + int(ch)\n            elif ch == \"[\":\n                stack.append((current, count))\n                current = \"\"\n                count = 0\n            elif ch == \"]\":\n                prev, repeat = stack.pop()\n                current = prev + current * repeat\n            else:\n                current += ch\n        return current\n",
+      "cpp": "class Solution {\npublic:\n    string decodeString(string s) {\n        stack<pair<string, int>> st;\n        string current;\n        int count = 0;\n        for (char ch : s) {\n            if (isdigit(ch)) {\n                count = count * 10 + (ch - '0');\n            } else if (ch == '[') {\n                st.push({current, count});\n                current.clear();\n                count = 0;\n            } else if (ch == ']') {\n                auto [prev, repeat] = st.top();\n                st.pop();\n                string decoded = prev;\n                while (repeat--) decoded += current;\n                current = decoded;\n            } else {\n                current.push_back(ch);\n            }\n        }\n        return current;\n    }\n};\n",
+      "javascript": "var decodeString = function(s) {\n    const stack = [];\n    let current = \"\";\n    let count = 0;\n    for (const ch of s) {\n        if (ch >= \"0\" && ch <= \"9\") {\n            count = count * 10 + Number(ch);\n        } else if (ch === \"[\") {\n            stack.push([current, count]);\n            current = \"\";\n            count = 0;\n        } else if (ch === \"]\") {\n            const [prev, repeat] = stack.pop();\n            current = prev + current.repeat(repeat);\n        } else {\n            current += ch;\n        }\n    }\n    return current;\n};\n"
+    }
+  },
+  {
+    "id": "735",
+    "title": "Asteroid Collision",
+    "shortTitle": "Asteroid Collision",
+    "difficulty": "Medium",
+    "concept": "Stack simulation",
+    "url": "https://leetcode.com/problems/asteroid-collision/",
+    "summary": "Simulate asteroids moving left or right and return the survivors after all collisions.",
+    "approach": "Keep surviving asteroids on a stack. A new left-moving asteroid collides while the top is moving right. Destroy the smaller asteroid; equal sizes destroy both. Push the new asteroid if it survives.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "asteroids = [5,10,-5]",
+        "output": "[5,10]"
+      },
+      {
+        "label": "Example 2",
+        "input": "asteroids = [8,-8]",
+        "output": "[]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def asteroidCollision(self, asteroids: list[int]) -> list[int]:\n        stack = []\n        for asteroid in asteroids:\n            alive = True\n            while alive and asteroid < 0 and stack and stack[-1] > 0:\n                if stack[-1] < -asteroid:\n                    stack.pop()\n                    continue\n                if stack[-1] == -asteroid:\n                    stack.pop()\n                alive = False\n            if alive:\n                stack.append(asteroid)\n        return stack\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> asteroidCollision(vector<int>& asteroids) {\n        vector<int> stack;\n        for (int asteroid : asteroids) {\n            bool alive = true;\n            while (alive && asteroid < 0 && !stack.empty() && stack.back() > 0) {\n                if (stack.back() < -asteroid) {\n                    stack.pop_back();\n                    continue;\n                }\n                if (stack.back() == -asteroid) stack.pop_back();\n                alive = false;\n            }\n            if (alive) stack.push_back(asteroid);\n        }\n        return stack;\n    }\n};\n",
+      "javascript": "var asteroidCollision = function(asteroids) {\n    const stack = [];\n    for (const asteroid of asteroids) {\n        let alive = true;\n        while (alive && asteroid < 0 && stack.length && stack[stack.length - 1] > 0) {\n            const top = stack[stack.length - 1];\n            if (top < -asteroid) {\n                stack.pop();\n                continue;\n            }\n            if (top === -asteroid) stack.pop();\n            alive = false;\n        }\n        if (alive) stack.push(asteroid);\n    }\n    return stack;\n};\n"
+    }
+  },
+  {
+    "id": "739",
+    "title": "Daily Temperatures",
+    "shortTitle": "Daily Temperatures",
+    "difficulty": "Medium",
+    "concept": "Monotonic stack",
+    "url": "https://leetcode.com/problems/daily-temperatures/",
+    "summary": "For each day, return how many days you must wait for a warmer temperature, or 0 if none exists.",
+    "approach": "Keep a decreasing stack of indices. When a warmer day appears, pop colder days and record the index difference. Remaining indices stay 0.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "temperatures = [73,74,75,71,69,72,76,73]",
+        "output": "[1,1,4,2,1,1,0,0]"
+      },
+      {
+        "label": "Example 2",
+        "input": "temperatures = [30,40,50,60]",
+        "output": "[1,1,1,0]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:\n        n = len(temperatures)\n        answer = [0] * n\n        stack = []\n        for i, temp in enumerate(temperatures):\n            while stack and temperatures[stack[-1]] < temp:\n                prev = stack.pop()\n                answer[prev] = i - prev\n            stack.append(i)\n        return answer\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> dailyTemperatures(vector<int>& temperatures) {\n        int n = temperatures.size();\n        vector<int> answer(n, 0);\n        stack<int> st;\n        for (int i = 0; i < n; ++i) {\n            while (!st.empty() && temperatures[st.top()] < temperatures[i]) {\n                int prev = st.top();\n                st.pop();\n                answer[prev] = i - prev;\n            }\n            st.push(i);\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var dailyTemperatures = function(temperatures) {\n    const answer = new Array(temperatures.length).fill(0);\n    const stack = [];\n    for (let i = 0; i < temperatures.length; i++) {\n        while (stack.length && temperatures[stack[stack.length - 1]] < temperatures[i]) {\n            const prev = stack.pop();\n            answer[prev] = i - prev;\n        }\n        stack.push(i);\n    }\n    return answer;\n};\n"
+    }
+  },
+  {
+    "id": "901",
+    "title": "Online Stock Span",
+    "shortTitle": "Online Stock Span",
+    "difficulty": "Medium",
+    "concept": "Monotonic stack",
+    "url": "https://leetcode.com/problems/online-stock-span/",
+    "summary": "Return the span of each daily stock price: consecutive previous days with price less than or equal to today.",
+    "approach": "Keep a decreasing stack of (price, span) pairs. On a new price, pop spans whose prices are less than or equal to today and add those spans. Push today's price with the accumulated span.",
+    "complexity": "Time amortized O(1) per next call · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"StockSpanner\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\",\"next\"], [[],[100],[80],[60],[70],[60],[75],[85]]",
+        "output": "[null,1,1,1,2,1,4,6]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class StockSpanner:\n    def __init__(self):\n        self.stack = []\n\n    def next(self, price: int) -> int:\n        span = 1\n        while self.stack and self.stack[-1][0] <= price:\n            span += self.stack.pop()[1]\n        self.stack.append((price, span))\n        return span\n",
+      "cpp": "class StockSpanner {\npublic:\n    StockSpanner() {}\n\n    int next(int price) {\n        int span = 1;\n        while (!st.empty() && st.top().first <= price) {\n            span += st.top().second;\n            st.pop();\n        }\n        st.push({price, span});\n        return span;\n    }\n\nprivate:\n    stack<pair<int, int>> st;\n};\n",
+      "javascript": "var StockSpanner = function() {\n    this.stack = [];\n};\n\nStockSpanner.prototype.next = function(price) {\n    let span = 1;\n    while (this.stack.length && this.stack[this.stack.length - 1][0] <= price) {\n        span += this.stack.pop()[1];\n    }\n    this.stack.push([price, span]);\n    return span;\n};\n"
+    }
+  },
+  {
+    "id": "496",
+    "title": "Next Greater Element I",
+    "shortTitle": "Next Greater Element I",
+    "difficulty": "Easy",
+    "concept": "Monotonic stack",
+    "url": "https://leetcode.com/problems/next-greater-element-i/",
+    "summary": "For each value in nums1, find the next greater value to its right in nums2, or -1.",
+    "approach": "Scan nums2 with a decreasing stack. When a larger value appears, it is the next greater element for popped values. Store those answers in a map, then look up each nums1 value.",
+    "complexity": "Time O(n + m) · Space O(m)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums1 = [4,1,2], nums2 = [1,3,4,2]",
+        "output": "[-1,3,-1]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums1 = [2,4], nums2 = [1,2,3,4]",
+        "output": "[3,-1]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def nextGreaterElement(self, nums1: list[int], nums2: list[int]) -> list[int]:\n        next_greater = {}\n        stack = []\n        for value in nums2:\n            while stack and stack[-1] < value:\n                next_greater[stack.pop()] = value\n            stack.append(value)\n        return [next_greater.get(value, -1) for value in nums1]\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {\n        unordered_map<int, int> nextGreater;\n        stack<int> st;\n        for (int value : nums2) {\n            while (!st.empty() && st.top() < value) {\n                nextGreater[st.top()] = value;\n                st.pop();\n            }\n            st.push(value);\n        }\n        vector<int> answer;\n        for (int value : nums1) {\n            answer.push_back(nextGreater.count(value) ? nextGreater[value] : -1);\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var nextGreaterElement = function(nums1, nums2) {\n    const nextGreater = new Map();\n    const stack = [];\n    for (const value of nums2) {\n        while (stack.length && stack[stack.length - 1] < value) {\n            nextGreater.set(stack.pop(), value);\n        }\n        stack.push(value);\n    }\n    return nums1.map((value) => nextGreater.has(value) ? nextGreater.get(value) : -1);\n};\n"
+    }
+  },
+  {
+    "id": "503",
+    "title": "Next Greater Element II",
+    "shortTitle": "Next Greater Element II",
+    "difficulty": "Medium",
+    "concept": "Circular monotonic stack",
+    "url": "https://leetcode.com/problems/next-greater-element-ii/",
+    "summary": "For each value in a circular array, find the next greater value, or -1 if none exists.",
+    "approach": "Scan the array twice with a decreasing stack of indices so wrap-around neighbors are considered. When a larger value appears, it answers every smaller index still on the stack. Only push indices during the first pass.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [1,2,1]",
+        "output": "[2,-1,2]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [1,2,3,4,3]",
+        "output": "[2,3,4,-1,4]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def nextGreaterElements(self, nums: list[int]) -> list[int]:\n        n = len(nums)\n        answer = [-1] * n\n        stack = []\n        for i in range(2 * n):\n            value = nums[i % n]\n            while stack and nums[stack[-1]] < value:\n                answer[stack.pop()] = value\n            if i < n:\n                stack.append(i)\n        return answer\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> nextGreaterElements(vector<int>& nums) {\n        int n = nums.size();\n        vector<int> answer(n, -1);\n        stack<int> st;\n        for (int i = 0; i < 2 * n; ++i) {\n            int value = nums[i % n];\n            while (!st.empty() && nums[st.top()] < value) {\n                answer[st.top()] = value;\n                st.pop();\n            }\n            if (i < n) st.push(i);\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var nextGreaterElements = function(nums) {\n    const n = nums.length;\n    const answer = new Array(n).fill(-1);\n    const stack = [];\n    for (let i = 0; i < 2 * n; i++) {\n        const value = nums[i % n];\n        while (stack.length && nums[stack[stack.length - 1]] < value) {\n            answer[stack.pop()] = value;\n        }\n        if (i < n) stack.push(i);\n    }\n    return answer;\n};\n"
+    }
+  },
+  {
+    "id": "84",
+    "title": "Largest Rectangle in Histogram",
+    "shortTitle": "Largest Rectangle",
+    "difficulty": "Hard",
+    "concept": "Monotonic stack",
+    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "summary": "Return the area of the largest rectangle that can be formed in a histogram of bar heights.",
+    "approach": "Keep an increasing stack of bar indices, with a sentinel start. When a shorter bar appears, pop taller bars and compute the rectangle whose height is the popped bar and whose width extends to the current index. A trailing zero flushes the stack.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "heights = [2,1,5,6,2,3]",
+        "output": "10"
+      },
+      {
+        "label": "Example 2",
+        "input": "heights = [2,4]",
+        "output": "4"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def largestRectangleArea(self, heights: list[int]) -> int:\n        stack = [-1]\n        best = 0\n        bars = heights + [0]\n        for i, height in enumerate(bars):\n            while stack[-1] != -1 and bars[stack[-1]] > height:\n                h = bars[stack.pop()]\n                width = i - stack[-1] - 1\n                best = max(best, h * width)\n            stack.append(i)\n        return best\n",
+      "cpp": "class Solution {\npublic:\n    int largestRectangleArea(vector<int>& heights) {\n        heights.push_back(0);\n        stack<int> st;\n        st.push(-1);\n        int best = 0;\n        for (int i = 0; i < (int)heights.size(); ++i) {\n            while (st.top() != -1 && heights[st.top()] > heights[i]) {\n                int h = heights[st.top()];\n                st.pop();\n                int width = i - st.top() - 1;\n                best = max(best, h * width);\n            }\n            st.push(i);\n        }\n        heights.pop_back();\n        return best;\n    }\n};\n",
+      "javascript": "var largestRectangleArea = function(heights) {\n    const bars = heights.concat([0]);\n    const stack = [-1];\n    let best = 0;\n    for (let i = 0; i < bars.length; i++) {\n        while (stack[stack.length - 1] !== -1 && bars[stack[stack.length - 1]] > bars[i]) {\n            const h = bars[stack.pop()];\n            const width = i - stack[stack.length - 1] - 1;\n            best = Math.max(best, h * width);\n        }\n        stack.push(i);\n    }\n    return best;\n};\n"
+    }
+  },
+  {
+    "id": "224",
+    "title": "Basic Calculator",
+    "shortTitle": "Basic Calculator",
+    "difficulty": "Hard",
+    "concept": "Expression evaluation",
+    "url": "https://leetcode.com/problems/basic-calculator/",
+    "summary": "Evaluate an expression with integers, +, -, parentheses, and spaces.",
+    "approach": "Scan left to right while tracking the running result and the current sign. Digits build a number that is added with that sign. On '(', push the result and sign, then start a fresh sub-expression. On ')', multiply by the saved sign and add the saved result.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"1 + 1\"",
+        "output": "2"
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+        "output": "23"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        result = 0\n        sign = 1\n        i = 0\n        n = len(s)\n        while i < n:\n            ch = s[i]\n            if ch.isdigit():\n                num = 0\n                while i < n and s[i].isdigit():\n                    num = num * 10 + int(s[i])\n                    i += 1\n                result += sign * num\n                continue\n            if ch == \"+\":\n                sign = 1\n            elif ch == \"-\":\n                sign = -1\n            elif ch == \"(\":\n                stack.append(result)\n                stack.append(sign)\n                result = 0\n                sign = 1\n            elif ch == \")\":\n                result *= stack.pop()\n                result += stack.pop()\n            i += 1\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    int calculate(string s) {\n        stack<int> st;\n        long long result = 0;\n        int sign = 1;\n        int n = s.size();\n        for (int i = 0; i < n; ++i) {\n            char ch = s[i];\n            if (isdigit(ch)) {\n                long long num = 0;\n                while (i < n && isdigit(s[i])) {\n                    num = num * 10 + (s[i] - '0');\n                    ++i;\n                }\n                result += sign * num;\n                --i;\n            } else if (ch == '+') {\n                sign = 1;\n            } else if (ch == '-') {\n                sign = -1;\n            } else if (ch == '(') {\n                st.push(result);\n                st.push(sign);\n                result = 0;\n                sign = 1;\n            } else if (ch == ')') {\n                result *= st.top();\n                st.pop();\n                result += st.top();\n                st.pop();\n            }\n        }\n        return (int)result;\n    }\n};\n",
+      "javascript": "var calculate = function(s) {\n    const stack = [];\n    let result = 0;\n    let sign = 1;\n    for (let i = 0; i < s.length; i++) {\n        const ch = s[i];\n        if (ch >= \"0\" && ch <= \"9\") {\n            let num = 0;\n            while (i < s.length && s[i] >= \"0\" && s[i] <= \"9\") {\n                num = num * 10 + Number(s[i]);\n                i++;\n            }\n            result += sign * num;\n            i--;\n        } else if (ch === \"+\") {\n            sign = 1;\n        } else if (ch === \"-\") {\n            sign = -1;\n        } else if (ch === \"(\") {\n            stack.push(result);\n            stack.push(sign);\n            result = 0;\n            sign = 1;\n        } else if (ch === \")\") {\n            result *= stack.pop();\n            result += stack.pop();\n        }\n    }\n    return result;\n};\n"
+    }
+  },
+  {
+    "id": "933",
+    "title": "Number of Recent Calls",
+    "shortTitle": "Recent Calls",
+    "difficulty": "Easy",
+    "concept": "Queue operations",
+    "url": "https://leetcode.com/problems/number-of-recent-calls/",
+    "summary": "Count how many requests happened in the inclusive 3000 ms window ending at each ping.",
+    "approach": "Store ping times in a queue. On each ping, enqueue t and dequeue times older than t - 3000. The queue length is the number of recent calls.",
+    "complexity": "Time amortized O(1) per ping · Space O(w), where w is the number of pings in the window",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"RecentCounter\",\"ping\",\"ping\",\"ping\",\"ping\"], [[],[1],[100],[3001],[3002]]",
+        "output": "[null,1,2,3,3]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import deque\n\nclass RecentCounter:\n    def __init__(self):\n        self.q = deque()\n\n    def ping(self, t: int) -> int:\n        self.q.append(t)\n        while self.q[0] < t - 3000:\n            self.q.popleft()\n        return len(self.q)\n",
+      "cpp": "class RecentCounter {\npublic:\n    RecentCounter() {}\n\n    int ping(int t) {\n        q.push(t);\n        while (q.front() < t - 3000) q.pop();\n        return q.size();\n    }\n\nprivate:\n    queue<int> q;\n};\n",
+      "javascript": "var RecentCounter = function() {\n    this.q = [];\n    this.head = 0;\n};\n\nRecentCounter.prototype.ping = function(t) {\n    this.q.push(t);\n    while (this.q[this.head] < t - 3000) this.head++;\n    return this.q.length - this.head;\n};\n"
+    }
+  },
+  {
+    "id": "2073",
+    "title": "Time Needed to Buy Tickets",
+    "shortTitle": "Buy Tickets",
+    "difficulty": "Easy",
+    "concept": "Queue simulation",
+    "url": "https://leetcode.com/problems/time-needed-to-buy-tickets/",
+    "summary": "People buy one ticket per turn and rejoin the line. Return the time until person k finishes.",
+    "approach": "Person k needs tickets[k] turns. Everyone in front buys min(tickets[i], tickets[k]) tickets before k finishes. Everyone behind buys min(tickets[i], tickets[k] - 1). Sum those contributions.",
+    "complexity": "Time O(n) · Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "tickets = [2,3,2], k = 2",
+        "output": "6"
+      },
+      {
+        "label": "Example 2",
+        "input": "tickets = [5,1,1,1], k = 0",
+        "output": "8"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def timeRequiredToBuy(self, tickets: list[int], k: int) -> int:\n        time = 0\n        for i, need in enumerate(tickets):\n            if i <= k:\n                time += min(need, tickets[k])\n            else:\n                time += min(need, tickets[k] - 1)\n        return time\n",
+      "cpp": "class Solution {\npublic:\n    int timeRequiredToBuy(vector<int>& tickets, int k) {\n        int time = 0;\n        for (int i = 0; i < (int)tickets.size(); ++i) {\n            if (i <= k) time += min(tickets[i], tickets[k]);\n            else time += min(tickets[i], tickets[k] - 1);\n        }\n        return time;\n    }\n};\n",
+      "javascript": "var timeRequiredToBuy = function(tickets, k) {\n    let time = 0;\n    for (let i = 0; i < tickets.length; i++) {\n        if (i <= k) time += Math.min(tickets[i], tickets[k]);\n        else time += Math.min(tickets[i], tickets[k] - 1);\n    }\n    return time;\n};\n"
+    }
+  },
+  {
+    "id": "1700",
+    "title": "Number of Students Unable to Eat Lunch",
+    "shortTitle": "Unable to Eat Lunch",
+    "difficulty": "Easy",
+    "concept": "Queue simulation",
+    "url": "https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/",
+    "summary": "Students queue for sandwiches and rotate if they dislike the top sandwich. Return how many cannot eat.",
+    "approach": "Count how many students want each sandwich type. Walk the sandwich stack: if nobody left wants the top sandwich, the remaining students are stuck. Otherwise one matching student eats and the count drops.",
+    "complexity": "Time O(n) · Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "students = [1,1,0,0], sandwiches = [0,1,0,1]",
+        "output": "0"
+      },
+      {
+        "label": "Example 2",
+        "input": "students = [1,1,1,0,0,1], sandwiches = [1,0,0,0,1,1]",
+        "output": "3"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def countStudents(self, students: list[int], sandwiches: list[int]) -> int:\n        counts = [0, 0]\n        for pref in students:\n            counts[pref] += 1\n        for sandwich in sandwiches:\n            if counts[sandwich] == 0:\n                break\n            counts[sandwich] -= 1\n        return counts[0] + counts[1]\n",
+      "cpp": "class Solution {\npublic:\n    int countStudents(vector<int>& students, vector<int>& sandwiches) {\n        int counts[2] = {0, 0};\n        for (int pref : students) counts[pref]++;\n        for (int sandwich : sandwiches) {\n            if (counts[sandwich] == 0) break;\n            counts[sandwich]--;\n        }\n        return counts[0] + counts[1];\n    }\n};\n",
+      "javascript": "var countStudents = function(students, sandwiches) {\n    const counts = [0, 0];\n    for (const pref of students) counts[pref]++;\n    for (const sandwich of sandwiches) {\n        if (counts[sandwich] === 0) break;\n        counts[sandwich]--;\n    }\n    return counts[0] + counts[1];\n};\n"
+    }
+  },
+  {
+    "id": "622",
+    "title": "Design Circular Queue",
+    "shortTitle": "Circular Queue",
+    "difficulty": "Medium",
+    "concept": "Circular queue",
+    "url": "https://leetcode.com/problems/design-circular-queue/",
+    "summary": "Implement a fixed-size circular queue without using a built-in queue.",
+    "approach": "Store values in an array of size k with a head index and a count. Enqueue writes at (head + count) % k. Dequeue advances head. Front and rear read the live ends, returning -1 when empty.",
+    "complexity": "Time O(1) per operation · Space O(k)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyCircularQueue\",\"enQueue\",\"enQueue\",\"enQueue\",\"enQueue\",\"Rear\",\"isFull\",\"deQueue\",\"enQueue\",\"Rear\"], [[3],[1],[2],[3],[4],[],[],[],[4],[]]",
+        "output": "[null,true,true,true,false,3,true,true,true,4]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class MyCircularQueue:\n    def __init__(self, k: int):\n        self.data = [0] * k\n        self.capacity = k\n        self.head = 0\n        self.count = 0\n\n    def enQueue(self, value: int) -> bool:\n        if self.isFull():\n            return False\n        self.data[(self.head + self.count) % self.capacity] = value\n        self.count += 1\n        return True\n\n    def deQueue(self) -> bool:\n        if self.isEmpty():\n            return False\n        self.head = (self.head + 1) % self.capacity\n        self.count -= 1\n        return True\n\n    def Front(self) -> int:\n        return -1 if self.isEmpty() else self.data[self.head]\n\n    def Rear(self) -> int:\n        if self.isEmpty():\n            return -1\n        return self.data[(self.head + self.count - 1) % self.capacity]\n\n    def isEmpty(self) -> bool:\n        return self.count == 0\n\n    def isFull(self) -> bool:\n        return self.count == self.capacity\n",
+      "cpp": "class MyCircularQueue {\npublic:\n    MyCircularQueue(int k) : data(k), capacity(k), head(0), count(0) {}\n\n    bool enQueue(int value) {\n        if (isFull()) return false;\n        data[(head + count) % capacity] = value;\n        count++;\n        return true;\n    }\n\n    bool deQueue() {\n        if (isEmpty()) return false;\n        head = (head + 1) % capacity;\n        count--;\n        return true;\n    }\n\n    int Front() {\n        return isEmpty() ? -1 : data[head];\n    }\n\n    int Rear() {\n        if (isEmpty()) return -1;\n        return data[(head + count - 1) % capacity];\n    }\n\n    bool isEmpty() {\n        return count == 0;\n    }\n\n    bool isFull() {\n        return count == capacity;\n    }\n\nprivate:\n    vector<int> data;\n    int capacity;\n    int head;\n    int count;\n};\n",
+      "javascript": "var MyCircularQueue = function(k) {\n    this.data = new Array(k);\n    this.capacity = k;\n    this.head = 0;\n    this.count = 0;\n};\n\nMyCircularQueue.prototype.enQueue = function(value) {\n    if (this.isFull()) return false;\n    this.data[(this.head + this.count) % this.capacity] = value;\n    this.count++;\n    return true;\n};\n\nMyCircularQueue.prototype.deQueue = function() {\n    if (this.isEmpty()) return false;\n    this.head = (this.head + 1) % this.capacity;\n    this.count--;\n    return true;\n};\n\nMyCircularQueue.prototype.Front = function() {\n    return this.isEmpty() ? -1 : this.data[this.head];\n};\n\nMyCircularQueue.prototype.Rear = function() {\n    if (this.isEmpty()) return -1;\n    return this.data[(this.head + this.count - 1) % this.capacity];\n};\n\nMyCircularQueue.prototype.isEmpty = function() {\n    return this.count === 0;\n};\n\nMyCircularQueue.prototype.isFull = function() {\n    return this.count === this.capacity;\n};\n"
+    }
+  },
+  {
+    "id": "649",
+    "title": "Dota2 Senate",
+    "shortTitle": "Dota2 Senate",
+    "difficulty": "Medium",
+    "concept": "Queue simulation",
+    "url": "https://leetcode.com/problems/dota2-senate/",
+    "summary": "Predict whether Radiant or Dire wins a round-robin senate vote where each senator bans the next opponent.",
+    "approach": "Put Radiant and Dire indices into two queues. Each round, the senator with the smaller index bans the other and rejoins at index + n for the next round. The party that still has senators wins.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "senate = \"RD\"",
+        "output": "\"Radiant\""
+      },
+      {
+        "label": "Example 2",
+        "input": "senate = \"RDD\"",
+        "output": "\"Dire\""
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import deque\n\nclass Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        n = len(senate)\n        radiant = deque()\n        dire = deque()\n        for i, party in enumerate(senate):\n            if party == \"R\":\n                radiant.append(i)\n            else:\n                dire.append(i)\n        while radiant and dire:\n            r = radiant.popleft()\n            d = dire.popleft()\n            if r < d:\n                radiant.append(r + n)\n            else:\n                dire.append(d + n)\n        return \"Radiant\" if radiant else \"Dire\"\n",
+      "cpp": "class Solution {\npublic:\n    string predictPartyVictory(string senate) {\n        int n = senate.size();\n        queue<int> radiant, dire;\n        for (int i = 0; i < n; ++i) {\n            if (senate[i] == 'R') radiant.push(i);\n            else dire.push(i);\n        }\n        while (!radiant.empty() && !dire.empty()) {\n            int r = radiant.front(); radiant.pop();\n            int d = dire.front(); dire.pop();\n            if (r < d) radiant.push(r + n);\n            else dire.push(d + n);\n        }\n        return radiant.empty() ? \"Dire\" : \"Radiant\";\n    }\n};\n",
+      "javascript": "var predictPartyVictory = function(senate) {\n    const n = senate.length;\n    const radiant = [];\n    const dire = [];\n    for (let i = 0; i < n; i++) {\n        if (senate[i] === \"R\") radiant.push(i);\n        else dire.push(i);\n    }\n    let rHead = 0;\n    let dHead = 0;\n    while (rHead < radiant.length && dHead < dire.length) {\n        const r = radiant[rHead++];\n        const d = dire[dHead++];\n        if (r < d) radiant.push(r + n);\n        else dire.push(d + n);\n    }\n    return rHead < radiant.length ? \"Radiant\" : \"Dire\";\n};\n"
+    }
+  },
+  {
+    "id": "994",
+    "title": "Rotting Oranges",
+    "shortTitle": "Rotting Oranges",
+    "difficulty": "Medium",
+    "concept": "Multi-source BFS",
+    "url": "https://leetcode.com/problems/rotting-oranges/",
+    "summary": "Return the minutes until every fresh orange is rotten, or -1 if some fresh orange can never rot.",
+    "approach": "Enqueue every rotten orange and count fresh ones. BFS minute by minute, rotting adjacent fresh oranges. If fresh oranges remain after the search, return -1; otherwise return the elapsed minutes.",
+    "complexity": "Time O(m n) · Space O(m n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "grid = [[2,1,1],[1,1,0],[0,1,1]]",
+        "output": "4"
+      },
+      {
+        "label": "Example 2",
+        "input": "grid = [[2,1,1],[0,1,1],[1,0,1]]",
+        "output": "-1",
+        "notes": "The bottom-left orange is isolated."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import deque\n\nclass Solution:\n    def orangesRotting(self, grid: list[list[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        queue = deque()\n        fresh = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] == 2:\n                    queue.append((r, c))\n                elif grid[r][c] == 1:\n                    fresh += 1\n\n        minutes = 0\n        directions = ((1, 0), (-1, 0), (0, 1), (0, -1))\n        while queue and fresh:\n            for _ in range(len(queue)):\n                r, c = queue.popleft()\n                for dr, dc in directions:\n                    nr, nc = r + dr, c + dc\n                    if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:\n                        grid[nr][nc] = 2\n                        fresh -= 1\n                        queue.append((nr, nc))\n            minutes += 1\n        return minutes if fresh == 0 else -1\n",
+      "cpp": "class Solution {\npublic:\n    int orangesRotting(vector<vector<int>>& grid) {\n        int rows = grid.size(), cols = grid[0].size();\n        queue<pair<int, int>> q;\n        int fresh = 0;\n        for (int r = 0; r < rows; ++r) {\n            for (int c = 0; c < cols; ++c) {\n                if (grid[r][c] == 2) q.push({r, c});\n                else if (grid[r][c] == 1) fresh++;\n            }\n        }\n\n        int minutes = 0;\n        int dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        while (!q.empty() && fresh) {\n            int size = q.size();\n            while (size--) {\n                auto [r, c] = q.front();\n                q.pop();\n                for (auto& dir : dirs) {\n                    int nr = r + dir[0], nc = c + dir[1];\n                    if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == 1) {\n                        grid[nr][nc] = 2;\n                        fresh--;\n                        q.push({nr, nc});\n                    }\n                }\n            }\n            minutes++;\n        }\n        return fresh == 0 ? minutes : -1;\n    }\n};\n",
+      "javascript": "var orangesRotting = function(grid) {\n    const rows = grid.length;\n    const cols = grid[0].length;\n    const queue = [];\n    let fresh = 0;\n    for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n            if (grid[r][c] === 2) queue.push([r, c]);\n            else if (grid[r][c] === 1) fresh++;\n        }\n    }\n\n    let minutes = 0;\n    let head = 0;\n    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];\n    while (head < queue.length && fresh) {\n        const size = queue.length - head;\n        for (let i = 0; i < size; i++) {\n            const [r, c] = queue[head++];\n            for (const [dr, dc] of dirs) {\n                const nr = r + dr;\n                const nc = c + dc;\n                if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] === 1) {\n                    grid[nr][nc] = 2;\n                    fresh--;\n                    queue.push([nr, nc]);\n                }\n            }\n        }\n        minutes++;\n    }\n    return fresh === 0 ? minutes : -1;\n};\n"
+    }
+  },
+  {
+    "id": "239",
+    "title": "Sliding Window Maximum",
+    "shortTitle": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "concept": "Monotonic deque",
+    "url": "https://leetcode.com/problems/sliding-window-maximum/",
+    "summary": "Return the maximum value in every contiguous window of size k.",
+    "approach": "Keep a deque of indices whose values are decreasing. Drop indices that leave the window from the front, and drop smaller values from the back before appending the new index. The front is the window maximum.",
+    "complexity": "Time O(n) · Space O(k)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+        "output": "[3,3,5,5,6,7]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [1], k = 1",
+        "output": "[1]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import deque\n\nclass Solution:\n    def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:\n        window = deque()\n        answer = []\n        for i, value in enumerate(nums):\n            while window and window[0] <= i - k:\n                window.popleft()\n            while window and nums[window[-1]] <= value:\n                window.pop()\n            window.append(i)\n            if i >= k - 1:\n                answer.append(nums[window[0]])\n        return answer\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> maxSlidingWindow(vector<int>& nums, int k) {\n        deque<int> window;\n        vector<int> answer;\n        for (int i = 0; i < (int)nums.size(); ++i) {\n            while (!window.empty() && window.front() <= i - k) window.pop_front();\n            while (!window.empty() && nums[window.back()] <= nums[i]) window.pop_back();\n            window.push_back(i);\n            if (i >= k - 1) answer.push_back(nums[window.front()]);\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var maxSlidingWindow = function(nums, k) {\n    const window = [];\n    let head = 0;\n    const answer = [];\n    for (let i = 0; i < nums.length; i++) {\n        while (head < window.length && window[head] <= i - k) head++;\n        while (window.length > head && nums[window[window.length - 1]] <= nums[i]) window.pop();\n        window.push(i);\n        if (i >= k - 1) answer.push(nums[window[head]]);\n    }\n    return answer;\n};\n"
+    }
+  },
+  {
+    "id": "1",
+    "title": "Two Sum",
+    "shortTitle": "Two Sum",
+    "difficulty": "Easy",
+    "concept": "Key-value lookup",
+    "url": "https://leetcode.com/problems/two-sum/",
+    "summary": "Return the indices of the two numbers that add up to the target.",
+    "approach": "Scan the array once. For each value, look up target - value in a hash map of previously seen numbers. If the complement exists, return the two indices; otherwise store the current value and index.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [2,7,11,15], target = 9",
+        "output": "[0,1]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [3,2,4], target = 6",
+        "output": "[1,2]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        seen = {}\n        for i, value in enumerate(nums):\n            need = target - value\n            if need in seen:\n                return [seen[need], i]\n            seen[value] = i\n        return []\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int, int> seen;\n        for (int i = 0; i < (int)nums.size(); ++i) {\n            int need = target - nums[i];\n            if (seen.count(need)) return {seen[need], i};\n            seen[nums[i]] = i;\n        }\n        return {};\n    }\n};\n",
+      "javascript": "var twoSum = function(nums, target) {\n    const seen = new Map();\n    for (let i = 0; i < nums.length; i++) {\n        const need = target - nums[i];\n        if (seen.has(need)) return [seen.get(need), i];\n        seen.set(nums[i], i);\n    }\n    return [];\n};\n"
+    }
+  },
+  {
+    "id": "217",
+    "title": "Contains Duplicate",
+    "shortTitle": "Contains Duplicate",
+    "difficulty": "Easy",
+    "concept": "Hash set",
+    "url": "https://leetcode.com/problems/contains-duplicate/",
+    "summary": "Return true if any value appears at least twice.",
+    "approach": "Insert values into a hash set. If a value is already present, a duplicate exists. If the scan finishes, every value is unique.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [1,2,3,1]",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [1,2,3,4]",
+        "output": "false"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def containsDuplicate(self, nums: list[int]) -> bool:\n        seen = set()\n        for value in nums:\n            if value in seen:\n                return True\n            seen.add(value)\n        return False\n",
+      "cpp": "class Solution {\npublic:\n    bool containsDuplicate(vector<int>& nums) {\n        unordered_set<int> seen;\n        for (int value : nums) {\n            if (!seen.insert(value).second) return true;\n        }\n        return false;\n    }\n};\n",
+      "javascript": "var containsDuplicate = function(nums) {\n    const seen = new Set();\n    for (const value of nums) {\n        if (seen.has(value)) return true;\n        seen.add(value);\n    }\n    return false;\n};\n"
+    }
+  },
+  {
+    "id": "242",
+    "title": "Valid Anagram",
+    "shortTitle": "Valid Anagram",
+    "difficulty": "Easy",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "summary": "Return true if t is an anagram of s.",
+    "approach": "If the lengths differ, they cannot be anagrams. Count letters in s, then subtract letters from t. The strings are anagrams only if every count returns to zero.",
+    "complexity": "Time O(n) · Space O(1) for a fixed alphabet",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"anagram\", t = \"nagaram\"",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"rat\", t = \"car\"",
+        "output": "false"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n        counts = [0] * 26\n        for a, b in zip(s, t):\n            counts[ord(a) - 97] += 1\n            counts[ord(b) - 97] -= 1\n        return all(count == 0 for count in counts)\n",
+      "cpp": "class Solution {\npublic:\n    bool isAnagram(string s, string t) {\n        if (s.size() != t.size()) return false;\n        int counts[26] = {};\n        for (int i = 0; i < (int)s.size(); ++i) {\n            counts[s[i] - 'a']++;\n            counts[t[i] - 'a']--;\n        }\n        for (int count : counts) {\n            if (count != 0) return false;\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var isAnagram = function(s, t) {\n    if (s.length !== t.length) return false;\n    const counts = new Array(26).fill(0);\n    for (let i = 0; i < s.length; i++) {\n        counts[s.charCodeAt(i) - 97]++;\n        counts[t.charCodeAt(i) - 97]--;\n    }\n    return counts.every((count) => count === 0);\n};\n"
+    }
+  },
+  {
+    "id": "383",
+    "title": "Ransom Note",
+    "shortTitle": "Ransom Note",
+    "difficulty": "Easy",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/ransom-note/",
+    "summary": "Return true if ransomNote can be built from the letters in magazine, using each magazine letter once.",
+    "approach": "Count magazine letters. Then consume those counts for each ransom-note letter. If any needed letter is missing, construction fails.",
+    "complexity": "Time O(n + m) · Space O(1) for a fixed alphabet",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "ransomNote = \"a\", magazine = \"b\"",
+        "output": "false"
+      },
+      {
+        "label": "Example 2",
+        "input": "ransomNote = \"aa\", magazine = \"aab\"",
+        "output": "true"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        counts = [0] * 26\n        for ch in magazine:\n            counts[ord(ch) - 97] += 1\n        for ch in ransomNote:\n            idx = ord(ch) - 97\n            if counts[idx] == 0:\n                return False\n            counts[idx] -= 1\n        return True\n",
+      "cpp": "class Solution {\npublic:\n    bool canConstruct(string ransomNote, string magazine) {\n        int counts[26] = {};\n        for (char ch : magazine) counts[ch - 'a']++;\n        for (char ch : ransomNote) {\n            if (counts[ch - 'a'] == 0) return false;\n            counts[ch - 'a']--;\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var canConstruct = function(ransomNote, magazine) {\n    const counts = new Array(26).fill(0);\n    for (const ch of magazine) counts[ch.charCodeAt(0) - 97]++;\n    for (const ch of ransomNote) {\n        const idx = ch.charCodeAt(0) - 97;\n        if (counts[idx] === 0) return false;\n        counts[idx]--;\n    }\n    return true;\n};\n"
+    }
+  },
+  {
+    "id": "387",
+    "title": "First Unique Character in a String",
+    "shortTitle": "First Unique Character",
+    "difficulty": "Easy",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/first-unique-character-in-a-string/",
+    "summary": "Return the index of the first non-repeating character, or -1 if none exists.",
+    "approach": "Count every character, then scan the string again and return the first index whose character count is 1.",
+    "complexity": "Time O(n) · Space O(1) for a fixed alphabet",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"leetcode\"",
+        "output": "0"
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"loveleetcode\"",
+        "output": "2"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def firstUniqChar(self, s: str) -> int:\n        counts = [0] * 26\n        for ch in s:\n            counts[ord(ch) - 97] += 1\n        for i, ch in enumerate(s):\n            if counts[ord(ch) - 97] == 1:\n                return i\n        return -1\n",
+      "cpp": "class Solution {\npublic:\n    int firstUniqChar(string s) {\n        int counts[26] = {};\n        for (char ch : s) counts[ch - 'a']++;\n        for (int i = 0; i < (int)s.size(); ++i) {\n            if (counts[s[i] - 'a'] == 1) return i;\n        }\n        return -1;\n    }\n};\n",
+      "javascript": "var firstUniqChar = function(s) {\n    const counts = new Array(26).fill(0);\n    for (const ch of s) counts[ch.charCodeAt(0) - 97]++;\n    for (let i = 0; i < s.length; i++) {\n        if (counts[s.charCodeAt(i) - 97] === 1) return i;\n    }\n    return -1;\n};\n"
+    }
+  },
+  {
+    "id": "349",
+    "title": "Intersection of Two Arrays",
+    "shortTitle": "Array Intersection",
+    "difficulty": "Easy",
+    "concept": "Hash set",
+    "url": "https://leetcode.com/problems/intersection-of-two-arrays/",
+    "summary": "Return the unique values that appear in both arrays, in any order.",
+    "approach": "Put nums1 into a hash set. Scan nums2 and collect values that are still in the set, then remove them so each intersection value is reported once.",
+    "complexity": "Time O(n + m) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums1 = [1,2,2,1], nums2 = [2,2]",
+        "output": "[2]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums1 = [4,9,5], nums2 = [9,4,9,8,4]",
+        "output": "[9,4]",
+        "notes": "Any order is accepted."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def intersection(self, nums1: list[int], nums2: list[int]) -> list[int]:\n        seen = set(nums1)\n        result = []\n        for value in nums2:\n            if value in seen:\n                result.append(value)\n                seen.remove(value)\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {\n        unordered_set<int> seen(nums1.begin(), nums1.end());\n        vector<int> result;\n        for (int value : nums2) {\n            if (seen.erase(value)) result.push_back(value);\n        }\n        return result;\n    }\n};\n",
+      "javascript": "var intersection = function(nums1, nums2) {\n    const seen = new Set(nums1);\n    const result = [];\n    for (const value of nums2) {\n        if (seen.has(value)) {\n            result.push(value);\n            seen.delete(value);\n        }\n    }\n    return result;\n};\n"
+    }
+  },
+  {
+    "id": "350",
+    "title": "Intersection of Two Arrays II",
+    "shortTitle": "Array Intersection II",
+    "difficulty": "Easy",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/intersection-of-two-arrays-ii/",
+    "summary": "Return the intersection of two arrays, keeping each value as many times as it appears in both.",
+    "approach": "Count frequencies in the smaller array. Scan the other array and emit a value whenever its remaining count is positive, then decrement that count.",
+    "complexity": "Time O(n + m) · Space O(min(n, m))",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums1 = [1,2,2,1], nums2 = [2,2]",
+        "output": "[2,2]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums1 = [4,9,5], nums2 = [9,4,9,8,4]",
+        "output": "[4,9]",
+        "notes": "Any order is accepted."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import Counter\n\nclass Solution:\n    def intersect(self, nums1: list[int], nums2: list[int]) -> list[int]:\n        if len(nums1) > len(nums2):\n            nums1, nums2 = nums2, nums1\n        counts = Counter(nums1)\n        result = []\n        for value in nums2:\n            if counts[value] > 0:\n                result.append(value)\n                counts[value] -= 1\n        return result\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> intersect(vector<int>& nums1, vector<int>& nums2) {\n        if (nums1.size() > nums2.size()) swap(nums1, nums2);\n        unordered_map<int, int> counts;\n        for (int value : nums1) counts[value]++;\n        vector<int> result;\n        for (int value : nums2) {\n            if (counts[value] > 0) {\n                result.push_back(value);\n                counts[value]--;\n            }\n        }\n        return result;\n    }\n};\n",
+      "javascript": "var intersect = function(nums1, nums2) {\n    if (nums1.length > nums2.length) [nums1, nums2] = [nums2, nums1];\n    const counts = new Map();\n    for (const value of nums1) counts.set(value, (counts.get(value) || 0) + 1);\n    const result = [];\n    for (const value of nums2) {\n        const left = counts.get(value) || 0;\n        if (left > 0) {\n            result.push(value);\n            counts.set(value, left - 1);\n        }\n    }\n    return result;\n};\n"
+    }
+  },
+  {
+    "id": "169",
+    "title": "Majority Element",
+    "shortTitle": "Majority Element",
+    "difficulty": "Easy",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/majority-element/",
+    "summary": "Return the element that appears more than n/2 times. A majority element always exists.",
+    "approach": "Count each value in a hash map. The first value whose count exceeds n/2 is the majority element.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [3,2,3]",
+        "output": "3"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [2,2,1,1,1,2,2]",
+        "output": "2"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def majorityElement(self, nums: list[int]) -> int:\n        counts = {}\n        majority = len(nums) // 2\n        for value in nums:\n            counts[value] = counts.get(value, 0) + 1\n            if counts[value] > majority:\n                return value\n        return -1\n",
+      "cpp": "class Solution {\npublic:\n    int majorityElement(vector<int>& nums) {\n        unordered_map<int, int> counts;\n        int majority = nums.size() / 2;\n        for (int value : nums) {\n            if (++counts[value] > majority) return value;\n        }\n        return -1;\n    }\n};\n",
+      "javascript": "var majorityElement = function(nums) {\n    const counts = new Map();\n    const majority = Math.floor(nums.length / 2);\n    for (const value of nums) {\n        const next = (counts.get(value) || 0) + 1;\n        if (next > majority) return value;\n        counts.set(value, next);\n    }\n    return -1;\n};\n"
+    }
+  },
+  {
+    "id": "205",
+    "title": "Isomorphic Strings",
+    "shortTitle": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "concept": "Character mapping",
+    "url": "https://leetcode.com/problems/isomorphic-strings/",
+    "summary": "Return true if characters in s can be replaced to get t with a one-to-one mapping.",
+    "approach": "Walk both strings together and keep two maps: s to t and t to s. A mismatch with an existing mapping means the strings are not isomorphic.",
+    "complexity": "Time O(n) · Space O(1) for ASCII",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"egg\", t = \"add\"",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"foo\", t = \"bar\"",
+        "output": "false"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def isIsomorphic(self, s: str, t: str) -> bool:\n        st, ts = {}, {}\n        for a, b in zip(s, t):\n            if st.get(a, b) != b or ts.get(b, a) != a:\n                return False\n            st[a] = b\n            ts[b] = a\n        return True\n",
+      "cpp": "class Solution {\npublic:\n    bool isIsomorphic(string s, string t) {\n        int st[256], ts[256];\n        fill(begin(st), end(st), -1);\n        fill(begin(ts), end(ts), -1);\n        for (int i = 0; i < (int)s.size(); ++i) {\n            unsigned char a = s[i], b = t[i];\n            if ((st[a] != -1 && st[a] != b) || (ts[b] != -1 && ts[b] != a)) return false;\n            st[a] = b;\n            ts[b] = a;\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var isIsomorphic = function(s, t) {\n    const st = new Map();\n    const ts = new Map();\n    for (let i = 0; i < s.length; i++) {\n        const a = s[i];\n        const b = t[i];\n        if ((st.has(a) && st.get(a) !== b) || (ts.has(b) && ts.get(b) !== a)) return false;\n        st.set(a, b);\n        ts.set(b, a);\n    }\n    return true;\n};\n"
+    }
+  },
+  {
+    "id": "290",
+    "title": "Word Pattern",
+    "shortTitle": "Word Pattern",
+    "difficulty": "Easy",
+    "concept": "Mapping",
+    "url": "https://leetcode.com/problems/word-pattern/",
+    "summary": "Return true if the words in s follow the same bijection as the letters in pattern.",
+    "approach": "Split s into words. If the word count differs from the pattern length, fail. Keep maps from letter to word and word to letter, and reject any conflict.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "pattern = \"abba\", s = \"dog cat cat dog\"",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "pattern = \"abba\", s = \"dog cat cat fish\"",
+        "output": "false"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def wordPattern(self, pattern: str, s: str) -> bool:\n        words = s.split()\n        if len(words) != len(pattern):\n            return False\n        letter_to_word = {}\n        word_to_letter = {}\n        for letter, word in zip(pattern, words):\n            if letter_to_word.get(letter, word) != word:\n                return False\n            if word_to_letter.get(word, letter) != letter:\n                return False\n            letter_to_word[letter] = word\n            word_to_letter[word] = letter\n        return True\n",
+      "cpp": "class Solution {\npublic:\n    bool wordPattern(string pattern, string s) {\n        vector<string> words;\n        stringstream ss(s);\n        string word;\n        while (ss >> word) words.push_back(word);\n        if (words.size() != pattern.size()) return false;\n\n        unordered_map<char, string> letterToWord;\n        unordered_map<string, char> wordToLetter;\n        for (int i = 0; i < (int)pattern.size(); ++i) {\n            char letter = pattern[i];\n            const string& current = words[i];\n            if (letterToWord.count(letter) && letterToWord[letter] != current) return false;\n            if (wordToLetter.count(current) && wordToLetter[current] != letter) return false;\n            letterToWord[letter] = current;\n            wordToLetter[current] = letter;\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var wordPattern = function(pattern, s) {\n    const words = s.split(\" \");\n    if (words.length !== pattern.length) return false;\n    const letterToWord = new Map();\n    const wordToLetter = new Map();\n    for (let i = 0; i < pattern.length; i++) {\n        const letter = pattern[i];\n        const word = words[i];\n        if (letterToWord.has(letter) && letterToWord.get(letter) !== word) return false;\n        if (wordToLetter.has(word) && wordToLetter.get(word) !== letter) return false;\n        letterToWord.set(letter, word);\n        wordToLetter.set(word, letter);\n    }\n    return true;\n};\n"
+    }
+  },
+  {
+    "id": "202",
+    "title": "Happy Number",
+    "shortTitle": "Happy Number",
+    "difficulty": "Easy",
+    "concept": "Cycle detection",
+    "url": "https://leetcode.com/problems/happy-number/",
+    "summary": "Return true if repeatedly replacing n by the sum of the squares of its digits eventually reaches 1.",
+    "approach": "Compute the next sum of squared digits. Store seen values in a hash set. If 1 appears, n is happy. If a value repeats, the process is in a cycle and n is not happy.",
+    "complexity": "Time O(log n) per step until a cycle or 1 · Space O(log n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "n = 19",
+        "output": "true",
+        "notes": "19 → 82 → 68 → 100 → 1"
+      },
+      {
+        "label": "Example 2",
+        "input": "n = 2",
+        "output": "false"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        def next_value(x):\n            total = 0\n            while x:\n                x, digit = divmod(x, 10)\n                total += digit * digit\n            return total\n\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = next_value(n)\n        return n == 1\n",
+      "cpp": "class Solution {\npublic:\n    bool isHappy(int n) {\n        unordered_set<int> seen;\n        while (n != 1 && !seen.count(n)) {\n            seen.insert(n);\n            n = nextValue(n);\n        }\n        return n == 1;\n    }\n\nprivate:\n    int nextValue(int x) {\n        int total = 0;\n        while (x) {\n            int digit = x % 10;\n            total += digit * digit;\n            x /= 10;\n        }\n        return total;\n    }\n};\n",
+      "javascript": "var isHappy = function(n) {\n    const nextValue = (x) => {\n        let total = 0;\n        while (x > 0) {\n            const digit = x % 10;\n            total += digit * digit;\n            x = Math.floor(x / 10);\n        }\n        return total;\n    };\n\n    const seen = new Set();\n    while (n !== 1 && !seen.has(n)) {\n        seen.add(n);\n        n = nextValue(n);\n    }\n    return n === 1;\n};\n"
+    }
+  },
+  {
+    "id": "705",
+    "title": "Design HashSet",
+    "shortTitle": "Design HashSet",
+    "difficulty": "Easy",
+    "concept": "Hashing implementation",
+    "url": "https://leetcode.com/problems/design-hashset/",
+    "summary": "Implement a hash set with add, remove, and contains, without using a built-in hash table.",
+    "approach": "Use an array of buckets and chaining. Hash a key with modulo, then search, insert, or erase inside that bucket list.",
+    "complexity": "Time average O(1) per operation · Space O(n + bucket count)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyHashSet\",\"add\",\"add\",\"contains\",\"contains\",\"add\",\"contains\",\"remove\",\"contains\"], [[],[1],[2],[1],[3],[2],[2],[2],[2]]",
+        "output": "[null,null,null,true,false,null,true,null,false]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class MyHashSet:\n    def __init__(self):\n        self.size = 1009\n        self.buckets = [[] for _ in range(self.size)]\n\n    def _bucket(self, key: int) -> list[int]:\n        return self.buckets[key % self.size]\n\n    def add(self, key: int) -> None:\n        bucket = self._bucket(key)\n        if key not in bucket:\n            bucket.append(key)\n\n    def remove(self, key: int) -> None:\n        bucket = self._bucket(key)\n        if key in bucket:\n            bucket.remove(key)\n\n    def contains(self, key: int) -> bool:\n        return key in self._bucket(key)\n",
+      "cpp": "class MyHashSet {\npublic:\n    MyHashSet() : buckets(SIZE) {}\n\n    void add(int key) {\n        auto& bucket = buckets[key % SIZE];\n        if (find(bucket.begin(), bucket.end(), key) == bucket.end()) {\n            bucket.push_back(key);\n        }\n    }\n\n    void remove(int key) {\n        auto& bucket = buckets[key % SIZE];\n        auto it = find(bucket.begin(), bucket.end(), key);\n        if (it != bucket.end()) bucket.erase(it);\n    }\n\n    bool contains(int key) {\n        auto& bucket = buckets[key % SIZE];\n        return find(bucket.begin(), bucket.end(), key) != bucket.end();\n    }\n\nprivate:\n    static const int SIZE = 1009;\n    vector<list<int>> buckets;\n};\n",
+      "javascript": "var MyHashSet = function() {\n    this.size = 1009;\n    this.buckets = Array.from({ length: this.size }, () => []);\n};\n\nMyHashSet.prototype._bucket = function(key) {\n    return this.buckets[key % this.size];\n};\n\nMyHashSet.prototype.add = function(key) {\n    const bucket = this._bucket(key);\n    if (!bucket.includes(key)) bucket.push(key);\n};\n\nMyHashSet.prototype.remove = function(key) {\n    const bucket = this._bucket(key);\n    const index = bucket.indexOf(key);\n    if (index !== -1) bucket.splice(index, 1);\n};\n\nMyHashSet.prototype.contains = function(key) {\n    return this._bucket(key).includes(key);\n};\n"
+    }
+  },
+  {
+    "id": "706",
+    "title": "Design HashMap",
+    "shortTitle": "Design HashMap",
+    "difficulty": "Easy",
+    "concept": "Hashing implementation",
+    "url": "https://leetcode.com/problems/design-hashmap/",
+    "summary": "Implement a hash map with put, get, and remove, without using a built-in hash table.",
+    "approach": "Use an array of buckets and chaining of key-value pairs. Hash a key with modulo, then update, search, or erase inside that bucket.",
+    "complexity": "Time average O(1) per operation · Space O(n + bucket count)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyHashMap\",\"put\",\"put\",\"get\",\"get\",\"put\",\"get\",\"remove\",\"get\"], [[],[1,1],[2,2],[1],[3],[2,1],[2],[2],[2]]",
+        "output": "[null,null,null,1,-1,null,1,null,-1]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class MyHashMap:\n    def __init__(self):\n        self.size = 1009\n        self.buckets = [[] for _ in range(self.size)]\n\n    def _bucket(self, key: int) -> list:\n        return self.buckets[key % self.size]\n\n    def put(self, key: int, value: int) -> None:\n        bucket = self._bucket(key)\n        for i, (stored_key, _) in enumerate(bucket):\n            if stored_key == key:\n                bucket[i] = (key, value)\n                return\n        bucket.append((key, value))\n\n    def get(self, key: int) -> int:\n        for stored_key, value in self._bucket(key):\n            if stored_key == key:\n                return value\n        return -1\n\n    def remove(self, key: int) -> None:\n        bucket = self._bucket(key)\n        for i, (stored_key, _) in enumerate(bucket):\n            if stored_key == key:\n                bucket.pop(i)\n                return\n",
+      "cpp": "class MyHashMap {\npublic:\n    MyHashMap() : buckets(SIZE) {}\n\n    void put(int key, int value) {\n        auto& bucket = buckets[key % SIZE];\n        for (auto& entry : bucket) {\n            if (entry.first == key) {\n                entry.second = value;\n                return;\n            }\n        }\n        bucket.push_back({key, value});\n    }\n\n    int get(int key) {\n        for (auto& entry : buckets[key % SIZE]) {\n            if (entry.first == key) return entry.second;\n        }\n        return -1;\n    }\n\n    void remove(int key) {\n        auto& bucket = buckets[key % SIZE];\n        for (auto it = bucket.begin(); it != bucket.end(); ++it) {\n            if (it->first == key) {\n                bucket.erase(it);\n                return;\n            }\n        }\n    }\n\nprivate:\n    static const int SIZE = 1009;\n    vector<list<pair<int, int>>> buckets;\n};\n",
+      "javascript": "var MyHashMap = function() {\n    this.size = 1009;\n    this.buckets = Array.from({ length: this.size }, () => []);\n};\n\nMyHashMap.prototype._bucket = function(key) {\n    return this.buckets[key % this.size];\n};\n\nMyHashMap.prototype.put = function(key, value) {\n    const bucket = this._bucket(key);\n    for (const entry of bucket) {\n        if (entry[0] === key) {\n            entry[1] = value;\n            return;\n        }\n    }\n    bucket.push([key, value]);\n};\n\nMyHashMap.prototype.get = function(key) {\n    for (const entry of this._bucket(key)) {\n        if (entry[0] === key) return entry[1];\n    }\n    return -1;\n};\n\nMyHashMap.prototype.remove = function(key) {\n    const bucket = this._bucket(key);\n    for (let i = 0; i < bucket.length; i++) {\n        if (bucket[i][0] === key) {\n            bucket.splice(i, 1);\n            return;\n        }\n    }\n};\n"
+    }
+  },
+  {
+    "id": "49",
+    "title": "Group Anagrams",
+    "shortTitle": "Group Anagrams",
+    "difficulty": "Medium",
+    "concept": "Hash map",
+    "url": "https://leetcode.com/problems/group-anagrams/",
+    "summary": "Group strings that are anagrams of each other. Groups may be returned in any order.",
+    "approach": "Use the sorted letters of each string as a hash-map key. Append the original string to the list stored at that key, then return the map values.",
+    "complexity": "Time O(n k log k) · Space O(n k), where k is the maximum string length",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+        "output": "[[\"bat\"],[\"nat\",\"tan\"],[\"ate\",\"eat\",\"tea\"]]",
+        "notes": "Any order of groups and members is accepted."
+      },
+      {
+        "label": "Example 2",
+        "input": "strs = [\"\"]",
+        "output": "[[\"\"]]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import defaultdict\n\nclass Solution:\n    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            groups[\"\".join(sorted(word))].append(word)\n        return list(groups.values())\n",
+      "cpp": "class Solution {\npublic:\n    vector<vector<string>> groupAnagrams(vector<string>& strs) {\n        unordered_map<string, vector<string>> groups;\n        for (const string& word : strs) {\n            string key = word;\n            sort(key.begin(), key.end());\n            groups[key].push_back(word);\n        }\n        vector<vector<string>> answer;\n        for (auto& entry : groups) answer.push_back(entry.second);\n        return answer;\n    }\n};\n",
+      "javascript": "var groupAnagrams = function(strs) {\n    const groups = new Map();\n    for (const word of strs) {\n        const key = word.split(\"\").sort().join(\"\");\n        if (!groups.has(key)) groups.set(key, []);\n        groups.get(key).push(word);\n    }\n    return Array.from(groups.values());\n};\n"
+    }
+  },
+  {
+    "id": "128",
+    "title": "Longest Consecutive Sequence",
+    "shortTitle": "Longest Consecutive",
+    "difficulty": "Medium",
+    "concept": "Hash set",
+    "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "summary": "Return the length of the longest consecutive integer sequence. The algorithm must run in O(n) time.",
+    "approach": "Put every number in a hash set. Start a streak only at values whose predecessor is missing, then walk forward while the next integer exists. Track the longest streak.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [100,4,200,1,3,2]",
+        "output": "4",
+        "notes": "The sequence is [1, 2, 3, 4]."
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [0,3,7,2,5,8,4,6,0,1]",
+        "output": "9"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def longestConsecutive(self, nums: list[int]) -> int:\n        values = set(nums)\n        best = 0\n        for value in values:\n            if value - 1 in values:\n                continue\n            length = 1\n            while value + length in values:\n                length += 1\n            best = max(best, length)\n        return best\n",
+      "cpp": "class Solution {\npublic:\n    int longestConsecutive(vector<int>& nums) {\n        unordered_set<int> values(nums.begin(), nums.end());\n        int best = 0;\n        for (int value : values) {\n            if (values.count(value - 1)) continue;\n            int length = 1;\n            while (values.count(value + length)) length++;\n            best = max(best, length);\n        }\n        return best;\n    }\n};\n",
+      "javascript": "var longestConsecutive = function(nums) {\n    const values = new Set(nums);\n    let best = 0;\n    for (const value of values) {\n        if (values.has(value - 1)) continue;\n        let length = 1;\n        while (values.has(value + length)) length++;\n        best = Math.max(best, length);\n    }\n    return best;\n};\n"
+    }
+  },
+  {
+    "id": "560",
+    "title": "Subarray Sum Equals K",
+    "shortTitle": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "concept": "Prefix sum, hash map",
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "summary": "Return the number of contiguous subarrays whose sum equals k.",
+    "approach": "Keep a running prefix sum and a map of how often each prefix has appeared. A subarray ending here sums to k when prefix - k has been seen. Seed the map with prefix 0 once.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [1,1,1], k = 2",
+        "output": "2"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [1,2,3], k = 3",
+        "output": "2"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def subarraySum(self, nums: list[int], k: int) -> int:\n        counts = {0: 1}\n        prefix = 0\n        answer = 0\n        for value in nums:\n            prefix += value\n            answer += counts.get(prefix - k, 0)\n            counts[prefix] = counts.get(prefix, 0) + 1\n        return answer\n",
+      "cpp": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        unordered_map<int, int> counts;\n        counts[0] = 1;\n        int prefix = 0, answer = 0;\n        for (int value : nums) {\n            prefix += value;\n            answer += counts[prefix - k];\n            counts[prefix]++;\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var subarraySum = function(nums, k) {\n    const counts = new Map([[0, 1]]);\n    let prefix = 0;\n    let answer = 0;\n    for (const value of nums) {\n        prefix += value;\n        answer += counts.get(prefix - k) || 0;\n        counts.set(prefix, (counts.get(prefix) || 0) + 1);\n    }\n    return answer;\n};\n"
+    }
+  },
+  {
+    "id": "347",
+    "title": "Top K Frequent Elements",
+    "shortTitle": "Top K Frequent",
+    "difficulty": "Medium",
+    "concept": "Frequency counting",
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "summary": "Return the k most frequent values. The answer may be in any order.",
+    "approach": "Count frequencies in a hash map. Place each value into a bucket indexed by its frequency, then collect values from the highest buckets until k values are gathered.",
+    "complexity": "Time O(n) · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "nums = [1,1,1,2,2,3], k = 2",
+        "output": "[1,2]"
+      },
+      {
+        "label": "Example 2",
+        "input": "nums = [1], k = 1",
+        "output": "[1]"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: list[int], k: int) -> list[int]:\n        counts = Counter(nums)\n        buckets = [[] for _ in range(len(nums) + 1)]\n        for value, freq in counts.items():\n            buckets[freq].append(value)\n        answer = []\n        for freq in range(len(buckets) - 1, 0, -1):\n            for value in buckets[freq]:\n                answer.append(value)\n                if len(answer) == k:\n                    return answer\n        return answer\n",
+      "cpp": "class Solution {\npublic:\n    vector<int> topKFrequent(vector<int>& nums, int k) {\n        unordered_map<int, int> counts;\n        for (int value : nums) counts[value]++;\n        vector<vector<int>> buckets(nums.size() + 1);\n        for (auto& entry : counts) buckets[entry.second].push_back(entry.first);\n\n        vector<int> answer;\n        for (int freq = buckets.size() - 1; freq > 0; --freq) {\n            for (int value : buckets[freq]) {\n                answer.push_back(value);\n                if ((int)answer.size() == k) return answer;\n            }\n        }\n        return answer;\n    }\n};\n",
+      "javascript": "var topKFrequent = function(nums, k) {\n    const counts = new Map();\n    for (const value of nums) counts.set(value, (counts.get(value) || 0) + 1);\n    const buckets = Array.from({ length: nums.length + 1 }, () => []);\n    for (const [value, freq] of counts) buckets[freq].push(value);\n\n    const answer = [];\n    for (let freq = buckets.length - 1; freq > 0; freq--) {\n        for (const value of buckets[freq]) {\n            answer.push(value);\n            if (answer.length === k) return answer;\n        }\n    }\n    return answer;\n};\n"
+    }
+  },
+  {
+    "id": "36",
+    "title": "Valid Sudoku",
+    "shortTitle": "Valid Sudoku",
+    "difficulty": "Medium",
+    "concept": "Hash sets",
+    "url": "https://leetcode.com/problems/valid-sudoku/",
+    "summary": "Return true if a partially filled 9x9 Sudoku board has no repeated digits in any row, column, or 3x3 box.",
+    "approach": "Keep a hash set for each row, column, and box. Scan filled cells and reject a digit that is already present in its row, column, or box. Empty cells are ignored.",
+    "complexity": "Time O(1) because the board is 9x9 · Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+        "output": "true"
+      },
+      {
+        "label": "Example 2",
+        "input": "board = [[\"8\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+        "output": "false",
+        "notes": "Two 8s appear in the top-left 3x3 box."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def isValidSudoku(self, board: list[list[str]]) -> bool:\n        rows = [set() for _ in range(9)]\n        cols = [set() for _ in range(9)]\n        boxes = [set() for _ in range(9)]\n        for r in range(9):\n            for c in range(9):\n                value = board[r][c]\n                if value == \".\":\n                    continue\n                box = (r // 3) * 3 + (c // 3)\n                if value in rows[r] or value in cols[c] or value in boxes[box]:\n                    return False\n                rows[r].add(value)\n                cols[c].add(value)\n                boxes[box].add(value)\n        return True\n",
+      "cpp": "class Solution {\npublic:\n    bool isValidSudoku(vector<vector<char>>& board) {\n        unordered_set<char> rows[9], cols[9], boxes[9];\n        for (int r = 0; r < 9; ++r) {\n            for (int c = 0; c < 9; ++c) {\n                char value = board[r][c];\n                if (value == '.') continue;\n                int box = (r / 3) * 3 + (c / 3);\n                if (rows[r].count(value) || cols[c].count(value) || boxes[box].count(value)) {\n                    return false;\n                }\n                rows[r].insert(value);\n                cols[c].insert(value);\n                boxes[box].insert(value);\n            }\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var isValidSudoku = function(board) {\n    const rows = Array.from({ length: 9 }, () => new Set());\n    const cols = Array.from({ length: 9 }, () => new Set());\n    const boxes = Array.from({ length: 9 }, () => new Set());\n    for (let r = 0; r < 9; r++) {\n        for (let c = 0; c < 9; c++) {\n            const value = board[r][c];\n            if (value === \".\") continue;\n            const box = Math.floor(r / 3) * 3 + Math.floor(c / 3);\n            if (rows[r].has(value) || cols[c].has(value) || boxes[box].has(value)) return false;\n            rows[r].add(value);\n            cols[c].add(value);\n            boxes[box].add(value);\n        }\n    }\n    return true;\n};\n"
+    }
+  },
+  {
+    "id": "3",
+    "title": "Longest Substring Without Repeating Characters",
+    "shortTitle": "Longest Unique Substring",
+    "difficulty": "Medium",
+    "concept": "Sliding window",
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "summary": "Return the length of the longest substring that contains no repeated characters.",
+    "approach": "Keep a sliding window and a map of each character's last index. When a repeat appears inside the window, move the left edge just past the previous occurrence. Track the longest window.",
+    "complexity": "Time O(n) · Space O(min(n, alphabet))",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"abcabcbb\"",
+        "output": "3",
+        "notes": "The substring \"abc\" has length 3."
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"bbbbb\"",
+        "output": "1"
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        last = {}\n        left = 0\n        best = 0\n        for right, ch in enumerate(s):\n            if ch in last and last[ch] >= left:\n                left = last[ch] + 1\n            last[ch] = right\n            best = max(best, right - left + 1)\n        return best\n",
+      "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        unordered_map<char, int> last;\n        int left = 0, best = 0;\n        for (int right = 0; right < (int)s.size(); ++right) {\n            char ch = s[right];\n            if (last.count(ch) && last[ch] >= left) left = last[ch] + 1;\n            last[ch] = right;\n            best = max(best, right - left + 1);\n        }\n        return best;\n    }\n};\n",
+      "javascript": "var lengthOfLongestSubstring = function(s) {\n    const last = new Map();\n    let left = 0;\n    let best = 0;\n    for (let right = 0; right < s.length; right++) {\n        const ch = s[right];\n        if (last.has(ch) && last.get(ch) >= left) left = last.get(ch) + 1;\n        last.set(ch, right);\n        best = Math.max(best, right - left + 1);\n    }\n    return best;\n};\n"
+    }
+  },
+  {
+    "id": "380",
+    "title": "Insert Delete GetRandom O(1)",
+    "shortTitle": "Randomized Set",
+    "difficulty": "Medium",
+    "concept": "Hash map and array",
+    "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+    "summary": "Design a set that supports insert, remove, and getRandom in average O(1) time.",
+    "approach": "Store values in an array and map each value to its index. Insert appends. Remove swaps the target with the last value, then pops. getRandom picks a uniform random array index.",
+    "complexity": "Time average O(1) per operation · Space O(n)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"RandomizedSet\",\"insert\",\"remove\",\"insert\",\"getRandom\",\"remove\",\"insert\",\"getRandom\"], [[],[1],[2],[2],[],[1],[2],[]]",
+        "output": "[null,true,false,true,2,true,false,2]",
+        "notes": "The first getRandom may return 1 or 2."
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.values = []\n        self.index = {}\n\n    def insert(self, val: int) -> bool:\n        if val in self.index:\n            return False\n        self.index[val] = len(self.values)\n        self.values.append(val)\n        return True\n\n    def remove(self, val: int) -> bool:\n        if val not in self.index:\n            return False\n        i = self.index[val]\n        last = self.values[-1]\n        self.values[i] = last\n        self.index[last] = i\n        self.values.pop()\n        del self.index[val]\n        return True\n\n    def getRandom(self) -> int:\n        return random.choice(self.values)\n",
+      "cpp": "class RandomizedSet {\npublic:\n    RandomizedSet() {}\n\n    bool insert(int val) {\n        if (index.count(val)) return false;\n        index[val] = values.size();\n        values.push_back(val);\n        return true;\n    }\n\n    bool remove(int val) {\n        if (!index.count(val)) return false;\n        int i = index[val];\n        int last = values.back();\n        values[i] = last;\n        index[last] = i;\n        values.pop_back();\n        index.erase(val);\n        return true;\n    }\n\n    int getRandom() {\n        return values[rand() % values.size()];\n    }\n\nprivate:\n    vector<int> values;\n    unordered_map<int, int> index;\n};\n",
+      "javascript": "var RandomizedSet = function() {\n    this.values = [];\n    this.index = new Map();\n};\n\nRandomizedSet.prototype.insert = function(val) {\n    if (this.index.has(val)) return false;\n    this.index.set(val, this.values.length);\n    this.values.push(val);\n    return true;\n};\n\nRandomizedSet.prototype.remove = function(val) {\n    if (!this.index.has(val)) return false;\n    const i = this.index.get(val);\n    const last = this.values[this.values.length - 1];\n    this.values[i] = last;\n    this.index.set(last, i);\n    this.values.pop();\n    this.index.delete(val);\n    return true;\n};\n\nRandomizedSet.prototype.getRandom = function() {\n    const i = Math.floor(Math.random() * this.values.length);\n    return this.values[i];\n};\n"
+    }
+  },
+  {
+    "id": "76",
+    "title": "Minimum Window Substring",
+    "shortTitle": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "concept": "Sliding window, hash map",
+    "url": "https://leetcode.com/problems/minimum-window-substring/",
+    "summary": "Return the shortest substring of s that covers every character of t, including duplicates, or empty string if none exists.",
+    "approach": "Count the needed characters from t. Expand a window until every needed character is covered, then shrink from the left while the window stays valid. Record the shortest valid window.",
+    "complexity": "Time O(m + n) · Space O(alphabet)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+        "output": "\"BANC\""
+      },
+      {
+        "label": "Example 2",
+        "input": "s = \"a\", t = \"aa\"",
+        "output": "\"\""
+      }
+    ],
+    "defs": {
+      "python": "# No extra type definitions are required.",
+      "cpp": "// No extra type definitions are required.",
+      "javascript": "// No extra type definitions are required."
+    },
+    "solutions": {
+      "python": "from collections import Counter\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)\n        missing = len(t)\n        left = 0\n        best_len = float(\"inf\")\n        best_start = 0\n        for right, ch in enumerate(s):\n            if need[ch] > 0:\n                missing -= 1\n            need[ch] -= 1\n            while missing == 0:\n                if right - left + 1 < best_len:\n                    best_len = right - left + 1\n                    best_start = left\n                need[s[left]] += 1\n                if need[s[left]] > 0:\n                    missing += 1\n                left += 1\n        if best_len == float(\"inf\"):\n            return \"\"\n        return s[best_start:best_start + best_len]\n",
+      "cpp": "class Solution {\npublic:\n    string minWindow(string s, string t) {\n        unordered_map<char, int> need;\n        for (char ch : t) need[ch]++;\n        int missing = t.size();\n        int left = 0, bestLen = INT_MAX, bestStart = 0;\n        for (int right = 0; right < (int)s.size(); ++right) {\n            if (need[s[right]] > 0) missing--;\n            need[s[right]]--;\n            while (missing == 0) {\n                if (right - left + 1 < bestLen) {\n                    bestLen = right - left + 1;\n                    bestStart = left;\n                }\n                need[s[left]]++;\n                if (need[s[left]] > 0) missing++;\n                left++;\n            }\n        }\n        return bestLen == INT_MAX ? \"\" : s.substr(bestStart, bestLen);\n    }\n};\n",
+      "javascript": "var minWindow = function(s, t) {\n    const need = new Map();\n    for (const ch of t) need.set(ch, (need.get(ch) || 0) + 1);\n    let missing = t.length;\n    let left = 0;\n    let bestLen = Infinity;\n    let bestStart = 0;\n    for (let right = 0; right < s.length; right++) {\n        const ch = s[right];\n        const current = need.get(ch) || 0;\n        if (current > 0) missing--;\n        need.set(ch, current - 1);\n        while (missing === 0) {\n            if (right - left + 1 < bestLen) {\n                bestLen = right - left + 1;\n                bestStart = left;\n            }\n            const leftChar = s[left];\n            const restored = (need.get(leftChar) || 0) + 1;\n            need.set(leftChar, restored);\n            if (restored > 0) missing++;\n            left++;\n        }\n    }\n    return bestLen === Infinity ? \"\" : s.slice(bestStart, bestStart + bestLen);\n};\n"
+    }
+  }
+]

@@ -18,19 +18,21 @@ function exampleLines(examples) {
     const label = clip(example && example.label, 80) || 'Example';
     const output = clip(example && example.output, 200);
     const notes = clip(example && example.notes, 400);
-    const trees = Array.isArray(example && example.trees)
-      ? example.trees
-          .slice(0, 4)
-          .map((tree) => {
-            const name = clip(tree && tree.name, 40) || 'tree';
-            const values = Array.isArray(tree && tree.values)
-              ? tree.values.map((value) => (value == null ? 'null' : value)).join(', ')
-              : '';
-            return `${name} = [${values}]`;
-          })
-          .join('; ')
-      : '';
-    lines.push(`- ${label}: ${trees || '(no tree)'} → ${output || '(no output)'}`);
+    const visuals = []
+      .concat(Array.isArray(example && example.trees) ? example.trees : [])
+      .concat(Array.isArray(example && example.lists) ? example.lists : [])
+      .concat(Array.isArray(example && example.arrays) ? example.arrays : [])
+      .slice(0, 4)
+      .map((item) => {
+        const name = clip(item && item.name, 40) || 'input';
+        const values = Array.isArray(item && item.values)
+          ? item.values.map((value) => (value == null ? 'null' : value)).join(', ')
+          : '';
+        return `${name} = [${values}]`;
+      })
+      .join('; ');
+    const input = clip(example && example.input, 300);
+    lines.push(`- ${label}: ${input || visuals || '(no input)'} → ${output || '(no output)'}`);
     if (notes) lines.push(`  Notes: ${notes}`);
   });
   return lines;

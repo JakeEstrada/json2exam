@@ -1,0 +1,1515 @@
+[
+  {
+    "id": "206",
+    "title": "Reverse Linked List",
+    "shortTitle": "Reverse List",
+    "difficulty": "Easy",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "summary": "Reverse a singly linked list and return the new head.",
+    "approach": "Walk the list while keeping the previous node. At each step, save next, point the current node backward, then advance previous and current. When current becomes null, previous is the new head.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5]",
+        "output": "[5,4,3,2,1]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2]",
+        "output": "[2,1]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def reverseList(self, head):\n        prev = None\n        curr = head\n        while curr:\n            nxt = curr.next\n            curr.next = prev\n            prev = curr\n            curr = nxt\n        return prev\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* reverseList(ListNode* head) {\n        ListNode* prev = nullptr;\n        ListNode* curr = head;\n        while (curr) {\n            ListNode* nxt = curr->next;\n            curr->next = prev;\n            prev = curr;\n            curr = nxt;\n        }\n        return prev;\n    }\n};\n",
+      "javascript": "var reverseList = function(head) {\n    let prev = null;\n    let curr = head;\n    while (curr) {\n        const nxt = curr.next;\n        curr.next = prev;\n        prev = curr;\n        curr = nxt;\n    }\n    return prev;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "21",
+    "title": "Merge Two Sorted Lists",
+    "shortTitle": "Merge Two Lists",
+    "difficulty": "Easy",
+    "concept": "Dummy node",
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "summary": "Merge two sorted linked lists into one sorted list and return its head.",
+    "approach": "Use a dummy head so the first attachment is ordinary. Repeatedly attach the smaller current node from either list, then attach whatever remains. Return dummy.next.",
+    "complexity": "Time O(n + m) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "list1 = [1,2,4], list2 = [1,3,4]",
+        "output": "[1,1,2,3,4,4]",
+        "lists": [
+          {
+            "name": "list1",
+            "values": [
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "name": "list2",
+            "values": [
+              1,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "list1 = [], list2 = []",
+        "output": "[]",
+        "lists": [
+          {
+            "name": "list1",
+            "values": []
+          },
+          {
+            "name": "list2",
+            "values": []
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def mergeTwoLists(self, list1, list2):\n        dummy = ListNode()\n        tail = dummy\n        while list1 and list2:\n            if list1.val <= list2.val:\n                tail.next = list1\n                list1 = list1.next\n            else:\n                tail.next = list2\n                list2 = list2.next\n            tail = tail.next\n        tail.next = list1 if list1 else list2\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {\n        ListNode dummy;\n        ListNode* tail = &dummy;\n        while (list1 && list2) {\n            if (list1->val <= list2->val) {\n                tail->next = list1;\n                list1 = list1->next;\n            } else {\n                tail->next = list2;\n                list2 = list2->next;\n            }\n            tail = tail->next;\n        }\n        tail->next = list1 ? list1 : list2;\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var mergeTwoLists = function(list1, list2) {\n    const dummy = new ListNode();\n    let tail = dummy;\n    while (list1 && list2) {\n        if (list1.val <= list2.val) {\n            tail.next = list1;\n            list1 = list1.next;\n        } else {\n            tail.next = list2;\n            list2 = list2.next;\n        }\n        tail = tail.next;\n    }\n    tail.next = list1 || list2;\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "83",
+    "title": "Remove Duplicates from Sorted List",
+    "shortTitle": "Remove Duplicates",
+    "difficulty": "Easy",
+    "concept": "Node deletion",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+    "summary": "Delete extra copies of duplicate values from a sorted linked list so each value appears once.",
+    "approach": "Because the list is sorted, duplicates sit next to each other. Walk with one pointer and skip the next node whenever it has the same value. Keep the first occurrence of each value.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,1,2]",
+        "output": "[1,2]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,1,2,3,3]",
+        "output": "[1,2,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def deleteDuplicates(self, head):\n        curr = head\n        while curr and curr.next:\n            if curr.val == curr.next.val:\n                curr.next = curr.next.next\n            else:\n                curr = curr.next\n        return head\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        ListNode* curr = head;\n        while (curr && curr->next) {\n            if (curr->val == curr->next->val) {\n                curr->next = curr->next->next;\n            } else {\n                curr = curr->next;\n            }\n        }\n        return head;\n    }\n};\n",
+      "javascript": "var deleteDuplicates = function(head) {\n    let curr = head;\n    while (curr && curr.next) {\n        if (curr.val === curr.next.val) {\n            curr.next = curr.next.next;\n        } else {\n            curr = curr.next;\n        }\n    }\n    return head;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "203",
+    "title": "Remove Linked List Elements",
+    "shortTitle": "Remove Elements",
+    "difficulty": "Easy",
+    "concept": "Node deletion",
+    "url": "https://leetcode.com/problems/remove-linked-list-elements/",
+    "summary": "Remove every node whose value equals val and return the new head.",
+    "approach": "A dummy node in front of head handles deletions at the start. Walk with a pointer and unlink the next node whenever it matches val. Otherwise advance.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,6,3,4,5,6], val = 6",
+        "output": "[1,2,3,4,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              6,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [], val = 1",
+        "output": "[]",
+        "lists": [
+          {
+            "name": "head",
+            "values": []
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def removeElements(self, head, val):\n        dummy = ListNode(0, head)\n        curr = dummy\n        while curr.next:\n            if curr.next.val == val:\n                curr.next = curr.next.next\n            else:\n                curr = curr.next\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* removeElements(ListNode* head, int val) {\n        ListNode dummy(0, head);\n        ListNode* curr = &dummy;\n        while (curr->next) {\n            if (curr->next->val == val) {\n                curr->next = curr->next->next;\n            } else {\n                curr = curr->next;\n            }\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var removeElements = function(head, val) {\n    const dummy = new ListNode(0, head);\n    let curr = dummy;\n    while (curr.next) {\n        if (curr.next.val === val) {\n            curr.next = curr.next.next;\n        } else {\n            curr = curr.next;\n        }\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "876",
+    "title": "Middle of the Linked List",
+    "shortTitle": "Middle Node",
+    "difficulty": "Easy",
+    "concept": "Slow and fast pointers",
+    "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+    "summary": "Return the middle node of a linked list. If there are two middles, return the second one.",
+    "approach": "Move slow one step and fast two steps. When fast reaches the end, slow is at the middle. For an even length, this lands on the second middle.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5]",
+        "output": "[3,4,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2,3,4,5,6]",
+        "output": "[4,5,6]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "notes": "There are two middle nodes, so return the second one."
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def middleNode(self, head):\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        return slow\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* middleNode(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n        return slow;\n    }\n};\n",
+      "javascript": "var middleNode = function(head) {\n    let slow = head;\n    let fast = head;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n    return slow;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "141",
+    "title": "Linked List Cycle",
+    "shortTitle": "Has Cycle",
+    "difficulty": "Easy",
+    "concept": "Slow and fast pointers",
+    "url": "https://leetcode.com/problems/linked-list-cycle/",
+    "summary": "Return true if the linked list contains a cycle.",
+    "approach": "Floyd's cycle detection: slow moves one step, fast moves two. If there is a cycle, fast eventually laps slow and they meet. If fast reaches null, the list is acyclic.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "true",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              3,
+              2,
+              0,
+              -4
+            ]
+          }
+        ],
+        "notes": "pos = 1, so the tail connects to the node at index 1."
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2], pos = 0",
+        "output": "true",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "notes": "pos = 0, so the tail connects to the head."
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def hasCycle(self, head):\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False\n",
+      "cpp": "class Solution {\npublic:\n    bool hasCycle(ListNode *head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n            if (slow == fast) return true;\n        }\n        return false;\n    }\n};\n",
+      "javascript": "var hasCycle = function(head) {\n    let slow = head;\n    let fast = head;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n        if (slow === fast) return true;\n    }\n    return false;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "160",
+    "title": "Intersection of Two Linked Lists",
+    "shortTitle": "Intersection",
+    "difficulty": "Easy",
+    "concept": "Two pointers",
+    "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "summary": "Return the node where two singly linked lists first intersect, or null if they do not.",
+    "approach": "Start one pointer on each head. When a pointer reaches the end, redirect it to the other list's head. After at most two passes they have walked equal lengths, so they meet at the intersection or both become null.",
+    "complexity": "Time O(n + m) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3",
+        "output": "Intersected at '8'",
+        "lists": [
+          {
+            "name": "listA",
+            "values": [
+              4,
+              1,
+              8,
+              4,
+              5
+            ]
+          },
+          {
+            "name": "listB",
+            "values": [
+              5,
+              6,
+              1,
+              8,
+              4,
+              5
+            ]
+          }
+        ],
+        "notes": "The lists share the suffix starting at value 8."
+      },
+      {
+        "label": "Example 2",
+        "input": "intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2",
+        "output": "No intersection",
+        "lists": [
+          {
+            "name": "listA",
+            "values": [
+              2,
+              6,
+              4
+            ]
+          },
+          {
+            "name": "listB",
+            "values": [
+              1,
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def getIntersectionNode(self, headA, headB):\n        a, b = headA, headB\n        while a is not b:\n            a = a.next if a else headB\n            b = b.next if b else headA\n        return a\n",
+      "cpp": "class Solution {\npublic:\n    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {\n        ListNode* a = headA;\n        ListNode* b = headB;\n        while (a != b) {\n            a = a ? a->next : headB;\n            b = b ? b->next : headA;\n        }\n        return a;\n    }\n};\n",
+      "javascript": "var getIntersectionNode = function(headA, headB) {\n    let a = headA;\n    let b = headB;\n    while (a !== b) {\n        a = a ? a.next : headB;\n        b = b ? b.next : headA;\n    }\n    return a;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "234",
+    "title": "Palindrome Linked List",
+    "shortTitle": "Palindrome List",
+    "difficulty": "Easy",
+    "concept": "Reversal",
+    "url": "https://leetcode.com/problems/palindrome-linked-list/",
+    "summary": "Return true if the linked list reads the same forward and backward.",
+    "approach": "Find the middle with slow and fast pointers, reverse the second half, then compare values from the head and from the reversed half. Matching values through the reversed half means the list is a palindrome.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,2,1]",
+        "output": "true",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2]",
+        "output": "false",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def isPalindrome(self, head):\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n\n        prev = None\n        while slow:\n            nxt = slow.next\n            slow.next = prev\n            prev = slow\n            slow = nxt\n\n        left, right = head, prev\n        while right:\n            if left.val != right.val:\n                return False\n            left = left.next\n            right = right.next\n        return True\n",
+      "cpp": "class Solution {\npublic:\n    bool isPalindrome(ListNode* head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        ListNode* prev = nullptr;\n        while (slow) {\n            ListNode* nxt = slow->next;\n            slow->next = prev;\n            prev = slow;\n            slow = nxt;\n        }\n\n        ListNode* left = head;\n        ListNode* right = prev;\n        while (right) {\n            if (left->val != right->val) return false;\n            left = left->next;\n            right = right->next;\n        }\n        return true;\n    }\n};\n",
+      "javascript": "var isPalindrome = function(head) {\n    let slow = head;\n    let fast = head;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n\n    let prev = null;\n    while (slow) {\n        const nxt = slow.next;\n        slow.next = prev;\n        prev = slow;\n        slow = nxt;\n    }\n\n    let left = head;\n    let right = prev;\n    while (right) {\n        if (left.val !== right.val) return false;\n        left = left.next;\n        right = right.next;\n    }\n    return true;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "1290",
+    "title": "Convert Binary Number in a Linked List to Integer",
+    "shortTitle": "Binary to Integer",
+    "difficulty": "Easy",
+    "concept": "Traversal",
+    "url": "https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/",
+    "summary": "The linked list stores a binary number with the most significant bit first. Return its decimal value.",
+    "approach": "Start from 0. For each node, double the running value and add the current bit. That is the same as shifting left and reading the next bit.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,0,1]",
+        "output": "5",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              0,
+              1
+            ]
+          }
+        ],
+        "notes": "101 in binary is 5."
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [0]",
+        "output": "0",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def getDecimalValue(self, head):\n        value = 0\n        while head:\n            value = value * 2 + head.val\n            head = head.next\n        return value\n",
+      "cpp": "class Solution {\npublic:\n    int getDecimalValue(ListNode* head) {\n        int value = 0;\n        while (head) {\n            value = value * 2 + head->val;\n            head = head->next;\n        }\n        return value;\n    }\n};\n",
+      "javascript": "var getDecimalValue = function(head) {\n    let value = 0;\n    while (head) {\n        value = value * 2 + head.val;\n        head = head.next;\n    }\n    return value;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "19",
+    "title": "Remove Nth Node From End of List",
+    "shortTitle": "Remove Nth From End",
+    "difficulty": "Medium",
+    "concept": "Two pointers",
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "summary": "Remove the nth node from the end of the list and return the head.",
+    "approach": "Put a dummy before head and start two pointers there. Advance the fast pointer n + 1 steps, then move both until fast is null. Slow is then just before the node to delete, so unlink slow.next.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5], n = 2",
+        "output": "[1,2,3,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1], n = 1",
+        "output": "[]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def removeNthFromEnd(self, head, n):\n        dummy = ListNode(0, head)\n        fast = slow = dummy\n        for _ in range(n + 1):\n            fast = fast.next\n        while fast:\n            fast = fast.next\n            slow = slow.next\n        slow.next = slow.next.next\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* removeNthFromEnd(ListNode* head, int n) {\n        ListNode dummy(0, head);\n        ListNode* fast = &dummy;\n        ListNode* slow = &dummy;\n        for (int i = 0; i < n + 1; ++i) {\n            fast = fast->next;\n        }\n        while (fast) {\n            fast = fast->next;\n            slow = slow->next;\n        }\n        slow->next = slow->next->next;\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var removeNthFromEnd = function(head, n) {\n    const dummy = new ListNode(0, head);\n    let fast = dummy;\n    let slow = dummy;\n    for (let i = 0; i < n + 1; i++) {\n        fast = fast.next;\n    }\n    while (fast) {\n        fast = fast.next;\n        slow = slow.next;\n    }\n    slow.next = slow.next.next;\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "24",
+    "title": "Swap Nodes in Pairs",
+    "shortTitle": "Swap Pairs",
+    "difficulty": "Medium",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+    "summary": "Swap every two adjacent nodes and return the new head. Do not change node values.",
+    "approach": "Use a dummy so the first pair is easy to rewire. For each pair, point the previous node at the second node, then link the second to the first and the first to the rest. Advance previous to the first node of the swapped pair.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4]",
+        "output": "[2,1,4,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = []",
+        "output": "[]",
+        "lists": [
+          {
+            "name": "head",
+            "values": []
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def swapPairs(self, head):\n        dummy = ListNode(0, head)\n        prev = dummy\n        while prev.next and prev.next.next:\n            first = prev.next\n            second = first.next\n            prev.next = second\n            first.next = second.next\n            second.next = first\n            prev = first\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* swapPairs(ListNode* head) {\n        ListNode dummy(0, head);\n        ListNode* prev = &dummy;\n        while (prev->next && prev->next->next) {\n            ListNode* first = prev->next;\n            ListNode* second = first->next;\n            prev->next = second;\n            first->next = second->next;\n            second->next = first;\n            prev = first;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var swapPairs = function(head) {\n    const dummy = new ListNode(0, head);\n    let prev = dummy;\n    while (prev.next && prev.next.next) {\n        const first = prev.next;\n        const second = first.next;\n        prev.next = second;\n        first.next = second.next;\n        second.next = first;\n        prev = first;\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "92",
+    "title": "Reverse Linked List II",
+    "shortTitle": "Reverse Between",
+    "difficulty": "Medium",
+    "concept": "Partial reversal",
+    "url": "https://leetcode.com/problems/reverse-linked-list-ii/",
+    "summary": "Reverse the nodes from position left to position right and return the head.",
+    "approach": "Use a dummy and walk to the node just before left. Then repeatedly take the node after current and insert it at the front of the reversed segment. After right - left insertions, the sublist is reversed.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5], left = 2, right = 4",
+        "output": "[1,4,3,2,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [5], left = 1, right = 1",
+        "output": "[5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def reverseBetween(self, head, left, right):\n        dummy = ListNode(0, head)\n        prev = dummy\n        for _ in range(left - 1):\n            prev = prev.next\n        curr = prev.next\n        for _ in range(right - left):\n            nxt = curr.next\n            curr.next = nxt.next\n            nxt.next = prev.next\n            prev.next = nxt\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* reverseBetween(ListNode* head, int left, int right) {\n        ListNode dummy(0, head);\n        ListNode* prev = &dummy;\n        for (int i = 0; i < left - 1; ++i) {\n            prev = prev->next;\n        }\n        ListNode* curr = prev->next;\n        for (int i = 0; i < right - left; ++i) {\n            ListNode* nxt = curr->next;\n            curr->next = nxt->next;\n            nxt->next = prev->next;\n            prev->next = nxt;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var reverseBetween = function(head, left, right) {\n    const dummy = new ListNode(0, head);\n    let prev = dummy;\n    for (let i = 0; i < left - 1; i++) {\n        prev = prev.next;\n    }\n    const curr = prev.next;\n    for (let i = 0; i < right - left; i++) {\n        const nxt = curr.next;\n        curr.next = nxt.next;\n        nxt.next = prev.next;\n        prev.next = nxt;\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "86",
+    "title": "Partition List",
+    "shortTitle": "Partition List",
+    "difficulty": "Medium",
+    "concept": "Dummy nodes",
+    "url": "https://leetcode.com/problems/partition-list/",
+    "summary": "Rearrange the list so nodes less than x come before nodes greater than or equal to x, preserving relative order in each part.",
+    "approach": "Build two lists with dummy heads: one for values less than x and one for the rest. Walk the original list and append each node to the matching list. Terminate the greater-or-equal list, then join the two lists.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,4,3,2,5,2], x = 3",
+        "output": "[1,2,2,4,3,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              4,
+              3,
+              2,
+              5,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [2,1], x = 2",
+        "output": "[1,2]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def partition(self, head, x):\n        before = ListNode()\n        after = ListNode()\n        b, a = before, after\n        while head:\n            if head.val < x:\n                b.next = head\n                b = b.next\n            else:\n                a.next = head\n                a = a.next\n            head = head.next\n        a.next = None\n        b.next = after.next\n        return before.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* partition(ListNode* head, int x) {\n        ListNode before, after;\n        ListNode* b = &before;\n        ListNode* a = &after;\n        while (head) {\n            if (head->val < x) {\n                b->next = head;\n                b = b->next;\n            } else {\n                a->next = head;\n                a = a->next;\n            }\n            head = head->next;\n        }\n        a->next = nullptr;\n        b->next = after.next;\n        return before.next;\n    }\n};\n",
+      "javascript": "var partition = function(head, x) {\n    const before = new ListNode();\n    const after = new ListNode();\n    let b = before;\n    let a = after;\n    while (head) {\n        if (head.val < x) {\n            b.next = head;\n            b = b.next;\n        } else {\n            a.next = head;\n            a = a.next;\n        }\n        head = head.next;\n    }\n    a.next = null;\n    b.next = after.next;\n    return before.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "2",
+    "title": "Add Two Numbers",
+    "shortTitle": "Add Two Numbers",
+    "difficulty": "Medium",
+    "concept": "Traversal, arithmetic",
+    "url": "https://leetcode.com/problems/add-two-numbers/",
+    "summary": "Two linked lists store non-negative integers in reverse digit order. Return their sum as a linked list in the same form.",
+    "approach": "Walk both lists together, adding corresponding digits plus carry. Write the ones digit of the sum into a new node and keep the tens digit as carry. Continue until both lists and the carry are exhausted.",
+    "complexity": "Time O(max(n, m)) \u00b7 Space O(max(n, m))",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "l1 = [2,4,3], l2 = [5,6,4]",
+        "output": "[7,0,8]",
+        "lists": [
+          {
+            "name": "l1",
+            "values": [
+              2,
+              4,
+              3
+            ]
+          },
+          {
+            "name": "l2",
+            "values": [
+              5,
+              6,
+              4
+            ]
+          }
+        ],
+        "notes": "342 + 465 = 807."
+      },
+      {
+        "label": "Example 2",
+        "input": "l1 = [0], l2 = [0]",
+        "output": "[0]",
+        "lists": [
+          {
+            "name": "l1",
+            "values": [
+              0
+            ]
+          },
+          {
+            "name": "l2",
+            "values": [
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def addTwoNumbers(self, l1, l2):\n        dummy = ListNode()\n        curr = dummy\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            curr.next = ListNode(digit)\n            curr = curr.next\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {\n        ListNode dummy;\n        ListNode* curr = &dummy;\n        int carry = 0;\n        while (l1 || l2 || carry) {\n            int total = carry;\n            if (l1) {\n                total += l1->val;\n                l1 = l1->next;\n            }\n            if (l2) {\n                total += l2->val;\n                l2 = l2->next;\n            }\n            carry = total / 10;\n            curr->next = new ListNode(total % 10);\n            curr = curr->next;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var addTwoNumbers = function(l1, l2) {\n    const dummy = new ListNode();\n    let curr = dummy;\n    let carry = 0;\n    while (l1 || l2 || carry) {\n        let total = carry;\n        if (l1) {\n            total += l1.val;\n            l1 = l1.next;\n        }\n        if (l2) {\n            total += l2.val;\n            l2 = l2.next;\n        }\n        carry = Math.floor(total / 10);\n        curr.next = new ListNode(total % 10);\n        curr = curr.next;\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "142",
+    "title": "Linked List Cycle II",
+    "shortTitle": "Cycle Start",
+    "difficulty": "Medium",
+    "concept": "Floyd's algorithm",
+    "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+    "summary": "Return the node where a cycle begins, or null if the list has no cycle.",
+    "approach": "Use Floyd's slow and fast pointers to detect a meeting point inside the cycle. Then move one pointer back to the head and advance both one step at a time. They meet at the cycle entrance.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [3,2,0,-4], pos = 1",
+        "output": "tail connects to node index 1",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              3,
+              2,
+              0,
+              -4
+            ]
+          }
+        ],
+        "notes": "pos = 1, so the cycle starts at the node with value 2."
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2], pos = 0",
+        "output": "tail connects to node index 0",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2
+            ]
+          }
+        ],
+        "notes": "pos = 0, so the cycle starts at the head."
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def detectCycle(self, head):\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                ptr = head\n                while ptr is not slow:\n                    ptr = ptr.next\n                    slow = slow.next\n                return ptr\n        return None\n",
+      "cpp": "class Solution {\npublic:\n    ListNode *detectCycle(ListNode *head) {\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n            if (slow == fast) {\n                ListNode* ptr = head;\n                while (ptr != slow) {\n                    ptr = ptr->next;\n                    slow = slow->next;\n                }\n                return ptr;\n            }\n        }\n        return nullptr;\n    }\n};\n",
+      "javascript": "var detectCycle = function(head) {\n    let slow = head;\n    let fast = head;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n        if (slow === fast) {\n            let ptr = head;\n            while (ptr !== slow) {\n                ptr = ptr.next;\n                slow = slow.next;\n            }\n            return ptr;\n        }\n    }\n    return null;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "143",
+    "title": "Reorder List",
+    "shortTitle": "Reorder List",
+    "difficulty": "Medium",
+    "concept": "Reversal, merging",
+    "url": "https://leetcode.com/problems/reorder-list/",
+    "summary": "Reorder L0 \u2192 L1 \u2192 \u2026 \u2192 Ln into L0 \u2192 Ln \u2192 L1 \u2192 Ln-1 \u2192 \u2026 in place.",
+    "approach": "Find the middle, reverse the second half, then merge the two halves by alternating nodes. Cut the first half at the middle so the merge does not form a cycle.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4]",
+        "output": "[1,4,2,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1,5,2,4,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def reorderList(self, head):\n        if not head or not head.next:\n            return\n\n        slow = fast = head\n        while fast.next and fast.next.next:\n            slow = slow.next\n            fast = fast.next.next\n\n        second = slow.next\n        slow.next = None\n        prev = None\n        while second:\n            nxt = second.next\n            second.next = prev\n            prev = second\n            second = nxt\n\n        first, second = head, prev\n        while second:\n            n1, n2 = first.next, second.next\n            first.next = second\n            second.next = n1\n            first, second = n1, n2\n",
+      "cpp": "class Solution {\npublic:\n    void reorderList(ListNode* head) {\n        if (!head || !head->next) return;\n\n        ListNode* slow = head;\n        ListNode* fast = head;\n        while (fast->next && fast->next->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n\n        ListNode* second = slow->next;\n        slow->next = nullptr;\n        ListNode* prev = nullptr;\n        while (second) {\n            ListNode* nxt = second->next;\n            second->next = prev;\n            prev = second;\n            second = nxt;\n        }\n\n        ListNode* first = head;\n        second = prev;\n        while (second) {\n            ListNode* n1 = first->next;\n            ListNode* n2 = second->next;\n            first->next = second;\n            second->next = n1;\n            first = n1;\n            second = n2;\n        }\n    }\n};\n",
+      "javascript": "var reorderList = function(head) {\n    if (!head || !head.next) return;\n\n    let slow = head;\n    let fast = head;\n    while (fast.next && fast.next.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n\n    let second = slow.next;\n    slow.next = null;\n    let prev = null;\n    while (second) {\n        const nxt = second.next;\n        second.next = prev;\n        prev = second;\n        second = nxt;\n    }\n\n    let first = head;\n    second = prev;\n    while (second) {\n        const n1 = first.next;\n        const n2 = second.next;\n        first.next = second;\n        second.next = n1;\n        first = n1;\n        second = n2;\n    }\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "61",
+    "title": "Rotate List",
+    "shortTitle": "Rotate List",
+    "difficulty": "Medium",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/rotate-list/",
+    "summary": "Rotate the list to the right by k places.",
+    "approach": "Count the length and connect the tail to the head to form a ring. Reduce k modulo the length. Walk to the new tail, which is length - k steps from the old head, then break the ring there.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5], k = 2",
+        "output": "[4,5,1,2,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [0,1,2], k = 4",
+        "output": "[2,0,1]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              0,
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def rotateRight(self, head, k):\n        if not head or not head.next or k == 0:\n            return head\n        length = 1\n        tail = head\n        while tail.next:\n            tail = tail.next\n            length += 1\n        k %= length\n        if k == 0:\n            return head\n        tail.next = head\n        new_tail = head\n        for _ in range(length - k - 1):\n            new_tail = new_tail.next\n        new_head = new_tail.next\n        new_tail.next = None\n        return new_head\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* rotateRight(ListNode* head, int k) {\n        if (!head || !head->next || k == 0) return head;\n        int length = 1;\n        ListNode* tail = head;\n        while (tail->next) {\n            tail = tail->next;\n            length++;\n        }\n        k %= length;\n        if (k == 0) return head;\n        tail->next = head;\n        ListNode* newTail = head;\n        for (int i = 0; i < length - k - 1; ++i) {\n            newTail = newTail->next;\n        }\n        ListNode* newHead = newTail->next;\n        newTail->next = nullptr;\n        return newHead;\n    }\n};\n",
+      "javascript": "var rotateRight = function(head, k) {\n    if (!head || !head.next || k === 0) return head;\n    let length = 1;\n    let tail = head;\n    while (tail.next) {\n        tail = tail.next;\n        length++;\n    }\n    k %= length;\n    if (k === 0) return head;\n    tail.next = head;\n    let newTail = head;\n    for (let i = 0; i < length - k - 1; i++) {\n        newTail = newTail.next;\n    }\n    const newHead = newTail.next;\n    newTail.next = null;\n    return newHead;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "82",
+    "title": "Remove Duplicates from Sorted List II",
+    "shortTitle": "Remove All Duplicates",
+    "difficulty": "Medium",
+    "concept": "Node deletion",
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+    "summary": "Delete every node that has a duplicate value, leaving only distinct numbers from the original sorted list.",
+    "approach": "Use a dummy and a predecessor pointer. When the current run has duplicates, skip the whole run and link predecessor to the first node after it. Otherwise advance predecessor.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,3,4,4,5]",
+        "output": "[1,2,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              3,
+              4,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,1,1,2,3]",
+        "output": "[2,3]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              1,
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def deleteDuplicates(self, head):\n        dummy = ListNode(0, head)\n        prev = dummy\n        while head:\n            if head.next and head.val == head.next.val:\n                while head.next and head.val == head.next.val:\n                    head = head.next\n                prev.next = head.next\n            else:\n                prev = prev.next\n            head = head.next\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* deleteDuplicates(ListNode* head) {\n        ListNode dummy(0, head);\n        ListNode* prev = &dummy;\n        while (head) {\n            if (head->next && head->val == head->next->val) {\n                while (head->next && head->val == head->next->val) {\n                    head = head->next;\n                }\n                prev->next = head->next;\n            } else {\n                prev = prev->next;\n            }\n            head = head->next;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var deleteDuplicates = function(head) {\n    const dummy = new ListNode(0, head);\n    let prev = dummy;\n    while (head) {\n        if (head.next && head.val === head.next.val) {\n            while (head.next && head.val === head.next.val) {\n                head = head.next;\n            }\n            prev.next = head.next;\n        } else {\n            prev = prev.next;\n        }\n        head = head.next;\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "328",
+    "title": "Odd Even Linked List",
+    "shortTitle": "Odd Even List",
+    "difficulty": "Medium",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/odd-even-linked-list/",
+    "summary": "Group nodes at odd indices together, then nodes at even indices, keeping relative order.",
+    "approach": "Keep an odd pointer and an even pointer, plus the head of the even list. Rewire odd.next to the next odd node and even.next to the next even node. Finally attach the even list after the last odd node.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5]",
+        "output": "[1,3,5,2,4]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [2,1,3,5,6,4,7]",
+        "output": "[2,3,6,7,1,5,4]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              2,
+              1,
+              3,
+              5,
+              6,
+              4,
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def oddEvenList(self, head):\n        if not head:\n            return None\n        odd = head\n        even = head.next\n        even_head = even\n        while even and even.next:\n            odd.next = even.next\n            odd = odd.next\n            even.next = odd.next\n            even = even.next\n        odd.next = even_head\n        return head\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* oddEvenList(ListNode* head) {\n        if (!head) return nullptr;\n        ListNode* odd = head;\n        ListNode* even = head->next;\n        ListNode* evenHead = even;\n        while (even && even->next) {\n            odd->next = even->next;\n            odd = odd->next;\n            even->next = odd->next;\n            even = even->next;\n        }\n        odd->next = evenHead;\n        return head;\n    }\n};\n",
+      "javascript": "var oddEvenList = function(head) {\n    if (!head) return null;\n    let odd = head;\n    let even = head.next;\n    const evenHead = even;\n    while (even && even.next) {\n        odd.next = even.next;\n        odd = odd.next;\n        even.next = odd.next;\n        even = even.next;\n    }\n    odd.next = evenHead;\n    return head;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "138",
+    "title": "Copy List with Random Pointer",
+    "shortTitle": "Copy Random List",
+    "difficulty": "Medium",
+    "concept": "Hash map",
+    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "summary": "Deep-copy a linked list whose nodes also have a random pointer to any node or null.",
+    "approach": "First pass: create a copy of every node and store original-to-copy in a hash map. Second pass: set each copy's next and random from the map. Mapping null to null keeps the pointer wiring uniform.",
+    "complexity": "Time O(n) \u00b7 Space O(n)",
+    "defs": {
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n",
+      "cpp": "/*\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    Node* next;\n    Node* random;\n    \n    Node(int _val) {\n        val = _val;\n        next = NULL;\n        random = NULL;\n    }\n};\n*/\n",
+      "javascript": "/**\n * // Definition for a Node.\n * function Node(val, next, random) {\n *    this.val = val;\n *    this.next = next;\n *    this.random = random;\n * };\n */\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+        "notes": "Each pair is [node value, random index]."
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [[1,1],[2,1]]",
+        "output": "[[1,1],[2,1]]"
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def copyRandomList(self, head):\n        if not head:\n            return None\n        copies = {None: None}\n        curr = head\n        while curr:\n            copies[curr] = Node(curr.val)\n            curr = curr.next\n        curr = head\n        while curr:\n            copies[curr].next = copies[curr.next]\n            copies[curr].random = copies[curr.random]\n            curr = curr.next\n        return copies[head]\n",
+      "cpp": "class Solution {\npublic:\n    Node* copyRandomList(Node* head) {\n        if (!head) return nullptr;\n        unordered_map<Node*, Node*> copies;\n        copies[nullptr] = nullptr;\n        Node* curr = head;\n        while (curr) {\n            copies[curr] = new Node(curr->val);\n            curr = curr->next;\n        }\n        curr = head;\n        while (curr) {\n            copies[curr]->next = copies[curr->next];\n            copies[curr]->random = copies[curr->random];\n            curr = curr->next;\n        }\n        return copies[head];\n    }\n};\n",
+      "javascript": "var copyRandomList = function(head) {\n    if (!head) return null;\n    const copies = new Map();\n    copies.set(null, null);\n    let curr = head;\n    while (curr) {\n        copies.set(curr, new Node(curr.val));\n        curr = curr.next;\n    }\n    curr = head;\n    while (curr) {\n        copies.get(curr).next = copies.get(curr.next);\n        copies.get(curr).random = copies.get(curr.random);\n        curr = curr.next;\n    }\n    return copies.get(head);\n};\n"
+    }
+  },
+  {
+    "id": "148",
+    "title": "Sort List",
+    "shortTitle": "Sort List",
+    "difficulty": "Medium",
+    "concept": "Merge sort",
+    "url": "https://leetcode.com/problems/sort-list/",
+    "summary": "Sort a linked list in ascending order and return the new head.",
+    "approach": "Merge sort fits linked lists because merging is just pointer rewiring. Split at the middle with slow and fast pointers, recursively sort each half, then merge the two sorted lists.",
+    "complexity": "Time O(n log n) \u00b7 Space O(log n) recursion",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [4,2,1,3]",
+        "output": "[1,2,3,4]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              4,
+              2,
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [-1,5,3,4,0]",
+        "output": "[-1,0,3,4,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              -1,
+              5,
+              3,
+              4,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def sortList(self, head):\n        if not head or not head.next:\n            return head\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        mid = slow.next\n        slow.next = None\n        left = self.sortList(head)\n        right = self.sortList(mid)\n        return self.merge(left, right)\n\n    def merge(self, a, b):\n        dummy = ListNode()\n        tail = dummy\n        while a and b:\n            if a.val <= b.val:\n                tail.next = a\n                a = a.next\n            else:\n                tail.next = b\n                b = b.next\n            tail = tail.next\n        tail.next = a if a else b\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* sortList(ListNode* head) {\n        if (!head || !head->next) return head;\n        ListNode* slow = head;\n        ListNode* fast = head->next;\n        while (fast && fast->next) {\n            slow = slow->next;\n            fast = fast->next->next;\n        }\n        ListNode* mid = slow->next;\n        slow->next = nullptr;\n        ListNode* left = sortList(head);\n        ListNode* right = sortList(mid);\n        return merge(left, right);\n    }\n\nprivate:\n    ListNode* merge(ListNode* a, ListNode* b) {\n        ListNode dummy;\n        ListNode* tail = &dummy;\n        while (a && b) {\n            if (a->val <= b->val) {\n                tail->next = a;\n                a = a->next;\n            } else {\n                tail->next = b;\n                b = b->next;\n            }\n            tail = tail->next;\n        }\n        tail->next = a ? a : b;\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var sortList = function(head) {\n    if (!head || !head.next) return head;\n    let slow = head;\n    let fast = head.next;\n    while (fast && fast.next) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n    const mid = slow.next;\n    slow.next = null;\n    const left = sortList(head);\n    const right = sortList(mid);\n    return merge(left, right);\n};\n\nfunction merge(a, b) {\n    const dummy = new ListNode();\n    let tail = dummy;\n    while (a && b) {\n        if (a.val <= b.val) {\n            tail.next = a;\n            a = a.next;\n        } else {\n            tail.next = b;\n            b = b.next;\n        }\n        tail = tail.next;\n    }\n    tail.next = a || b;\n    return dummy.next;\n}\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "23",
+    "title": "Merge k Sorted Lists",
+    "shortTitle": "Merge k Lists",
+    "difficulty": "Hard",
+    "concept": "Heap, merge sort",
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "summary": "Merge k sorted linked lists into one sorted list.",
+    "approach": "Put the head of each non-empty list into a min-heap keyed by node value. Repeatedly pop the smallest node, append it to the result, and push that node's successor if it exists. The heap always yields the next global minimum.",
+    "complexity": "Time O(N log k) \u00b7 Space O(k), where N is the total number of nodes",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "lists = [[1,4,5],[1,3,4],[2,6]]",
+        "output": "[1,1,2,3,4,4,5,6]",
+        "lists": [
+          {
+            "name": "lists[0]",
+            "values": [
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "name": "lists[1]",
+            "values": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "lists[2]",
+            "values": [
+              2,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "lists = []",
+        "output": "[]"
+      }
+    ],
+    "solutions": {
+      "python": "import heapq\n\nclass Solution:\n    def mergeKLists(self, lists):\n        heap = []\n        for i, node in enumerate(lists):\n            if node:\n                heapq.heappush(heap, (node.val, i, node))\n        dummy = ListNode()\n        tail = dummy\n        while heap:\n            _, i, node = heapq.heappop(heap)\n            tail.next = node\n            tail = tail.next\n            if node.next:\n                heapq.heappush(heap, (node.next.val, i, node.next))\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* mergeKLists(vector<ListNode*>& lists) {\n        auto cmp = [](ListNode* a, ListNode* b) { return a->val > b->val; };\n        priority_queue<ListNode*, vector<ListNode*>, decltype(cmp)> pq(cmp);\n        for (ListNode* node : lists) {\n            if (node) pq.push(node);\n        }\n        ListNode dummy;\n        ListNode* tail = &dummy;\n        while (!pq.empty()) {\n            ListNode* node = pq.top();\n            pq.pop();\n            tail->next = node;\n            tail = tail->next;\n            if (node->next) pq.push(node->next);\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var mergeKLists = function(lists) {\n    const heap = [];\n    const less = (i, j) => heap[i].val < heap[j].val;\n    const swap = (i, j) => {\n        const tmp = heap[i];\n        heap[i] = heap[j];\n        heap[j] = tmp;\n    };\n    const siftUp = (i) => {\n        while (i > 0) {\n            const parent = Math.floor((i - 1) / 2);\n            if (!less(i, parent)) break;\n            swap(i, parent);\n            i = parent;\n        }\n    };\n    const siftDown = (i) => {\n        const n = heap.length;\n        while (true) {\n            let smallest = i;\n            const left = 2 * i + 1;\n            const right = 2 * i + 2;\n            if (left < n && less(left, smallest)) smallest = left;\n            if (right < n && less(right, smallest)) smallest = right;\n            if (smallest === i) break;\n            swap(i, smallest);\n            i = smallest;\n        }\n    };\n    const push = (node) => {\n        heap.push(node);\n        siftUp(heap.length - 1);\n    };\n    const pop = () => {\n        const top = heap[0];\n        const last = heap.pop();\n        if (heap.length) {\n            heap[0] = last;\n            siftDown(0);\n        }\n        return top;\n    };\n\n    for (const node of lists) {\n        if (node) push(node);\n    }\n    const dummy = new ListNode();\n    let tail = dummy;\n    while (heap.length) {\n        const node = pop();\n        tail.next = node;\n        tail = tail.next;\n        if (node.next) push(node.next);\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "25",
+    "title": "Reverse Nodes in k-Group",
+    "shortTitle": "Reverse k-Group",
+    "difficulty": "Hard",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "summary": "Reverse the nodes of the list k at a time. Leftover nodes shorter than k stay in original order.",
+    "approach": "Use a dummy and repeatedly find the kth node of the next group. If fewer than k nodes remain, stop. Reverse that group in place, reconnect it to the previous tail, and continue from the group's new tail.",
+    "complexity": "Time O(n) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5], k = 2",
+        "output": "[2,1,4,3,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2,3,4,5], k = 3",
+        "output": "[3,2,1,4,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def reverseKGroup(self, head, k):\n        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:\n            kth = group_prev\n            for _ in range(k):\n                kth = kth.next\n                if not kth:\n                    return dummy.next\n            group_next = kth.next\n            prev, curr = group_next, group_prev.next\n            while curr is not group_next:\n                nxt = curr.next\n                curr.next = prev\n                prev = curr\n                curr = nxt\n            new_group_prev = group_prev.next\n            group_prev.next = kth\n            group_prev = new_group_prev\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* reverseKGroup(ListNode* head, int k) {\n        ListNode dummy(0, head);\n        ListNode* groupPrev = &dummy;\n        while (true) {\n            ListNode* kth = groupPrev;\n            for (int i = 0; i < k; ++i) {\n                kth = kth->next;\n                if (!kth) return dummy.next;\n            }\n            ListNode* groupNext = kth->next;\n            ListNode* prev = groupNext;\n            ListNode* curr = groupPrev->next;\n            while (curr != groupNext) {\n                ListNode* nxt = curr->next;\n                curr->next = prev;\n                prev = curr;\n                curr = nxt;\n            }\n            ListNode* newGroupPrev = groupPrev->next;\n            groupPrev->next = kth;\n            groupPrev = newGroupPrev;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var reverseKGroup = function(head, k) {\n    const dummy = new ListNode(0, head);\n    let groupPrev = dummy;\n    while (true) {\n        let kth = groupPrev;\n        for (let i = 0; i < k; i++) {\n            kth = kth.next;\n            if (!kth) return dummy.next;\n        }\n        const groupNext = kth.next;\n        let prev = groupNext;\n        let curr = groupPrev.next;\n        while (curr !== groupNext) {\n            const nxt = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = nxt;\n        }\n        const newGroupPrev = groupPrev.next;\n        groupPrev.next = kth;\n        groupPrev = newGroupPrev;\n    }\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  },
+  {
+    "id": "707",
+    "title": "Design Linked List",
+    "shortTitle": "Design Linked List",
+    "difficulty": "Medium",
+    "concept": "Implement a linked list",
+    "url": "https://leetcode.com/problems/design-linked-list/",
+    "summary": "Implement a linked list with get, add-at-head, add-at-tail, add-at-index, and delete-at-index.",
+    "approach": "Use a doubly linked list with dummy head and tail sentinels and a size counter. Dummy nodes make insert and delete at either end the same as an interior splice. Walk from the nearer end to reach an index.",
+    "complexity": "Time O(n) per index operation, O(1) at head or tail \u00b7 Space O(n)",
+    "defs": {
+      "python": "# The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "cpp": "// The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "javascript": "// The constructor and prototype methods below are the solution.\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyLinkedList\",\"addAtHead\",\"addAtTail\",\"addAtIndex\",\"get\",\"deleteAtIndex\",\"get\"]\n[[],[1],[3],[1,2],[1],[1],[1]]",
+        "output": "[null,null,null,null,2,null,3]"
+      }
+    ],
+    "solutions": {
+      "python": "class Node:\n    def __init__(self, val=0):\n        self.val = val\n        self.prev = None\n        self.next = None\n\nclass MyLinkedList:\n    def __init__(self):\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n        self.size = 0\n\n    def _node_at(self, index):\n        if index < self.size // 2:\n            curr = self.head.next\n            for _ in range(index):\n                curr = curr.next\n        else:\n            curr = self.tail.prev\n            for _ in range(self.size - 1 - index):\n                curr = curr.prev\n        return curr\n\n    def _insert_after(self, pred, node):\n        node.prev = pred\n        node.next = pred.next\n        pred.next.prev = node\n        pred.next = node\n        self.size += 1\n\n    def get(self, index):\n        if index < 0 or index >= self.size:\n            return -1\n        return self._node_at(index).val\n\n    def addAtHead(self, val):\n        self._insert_after(self.head, Node(val))\n\n    def addAtTail(self, val):\n        self._insert_after(self.tail.prev, Node(val))\n\n    def addAtIndex(self, index, val):\n        if index > self.size:\n            return\n        if index < 0:\n            index = 0\n        pred = self.head if index == 0 else self._node_at(index - 1)\n        self._insert_after(pred, Node(val))\n\n    def deleteAtIndex(self, index):\n        if index < 0 or index >= self.size:\n            return\n        node = self._node_at(index)\n        node.prev.next = node.next\n        node.next.prev = node.prev\n        self.size -= 1\n",
+      "cpp": "class MyLinkedList {\n    struct Node {\n        int val;\n        Node* prev;\n        Node* next;\n        Node(int v = 0) : val(v), prev(nullptr), next(nullptr) {}\n    };\n    Node* head;\n    Node* tail;\n    int size;\n\n    Node* nodeAt(int index) {\n        Node* curr;\n        if (index < size / 2) {\n            curr = head->next;\n            for (int i = 0; i < index; ++i) curr = curr->next;\n        } else {\n            curr = tail->prev;\n            for (int i = size - 1; i > index; --i) curr = curr->prev;\n        }\n        return curr;\n    }\n\n    void insertAfter(Node* pred, Node* node) {\n        node->prev = pred;\n        node->next = pred->next;\n        pred->next->prev = node;\n        pred->next = node;\n        size++;\n    }\n\npublic:\n    MyLinkedList() {\n        head = new Node();\n        tail = new Node();\n        head->next = tail;\n        tail->prev = head;\n        size = 0;\n    }\n\n    int get(int index) {\n        if (index < 0 || index >= size) return -1;\n        return nodeAt(index)->val;\n    }\n\n    void addAtHead(int val) {\n        insertAfter(head, new Node(val));\n    }\n\n    void addAtTail(int val) {\n        insertAfter(tail->prev, new Node(val));\n    }\n\n    void addAtIndex(int index, int val) {\n        if (index > size) return;\n        if (index < 0) index = 0;\n        Node* pred = index == 0 ? head : nodeAt(index - 1);\n        insertAfter(pred, new Node(val));\n    }\n\n    void deleteAtIndex(int index) {\n        if (index < 0 || index >= size) return;\n        Node* node = nodeAt(index);\n        node->prev->next = node->next;\n        node->next->prev = node->prev;\n        delete node;\n        size--;\n    }\n};\n",
+      "javascript": "function Node(val) {\n    this.val = val === undefined ? 0 : val;\n    this.prev = null;\n    this.next = null;\n}\n\nvar MyLinkedList = function() {\n    this.head = new Node();\n    this.tail = new Node();\n    this.head.next = this.tail;\n    this.tail.prev = this.head;\n    this.size = 0;\n};\n\nMyLinkedList.prototype._nodeAt = function(index) {\n    let curr;\n    if (index < Math.floor(this.size / 2)) {\n        curr = this.head.next;\n        for (let i = 0; i < index; i++) curr = curr.next;\n    } else {\n        curr = this.tail.prev;\n        for (let i = this.size - 1; i > index; i--) curr = curr.prev;\n    }\n    return curr;\n};\n\nMyLinkedList.prototype._insertAfter = function(pred, node) {\n    node.prev = pred;\n    node.next = pred.next;\n    pred.next.prev = node;\n    pred.next = node;\n    this.size++;\n};\n\nMyLinkedList.prototype.get = function(index) {\n    if (index < 0 || index >= this.size) return -1;\n    return this._nodeAt(index).val;\n};\n\nMyLinkedList.prototype.addAtHead = function(val) {\n    this._insertAfter(this.head, new Node(val));\n};\n\nMyLinkedList.prototype.addAtTail = function(val) {\n    this._insertAfter(this.tail.prev, new Node(val));\n};\n\nMyLinkedList.prototype.addAtIndex = function(index, val) {\n    if (index > this.size) return;\n    if (index < 0) index = 0;\n    const pred = index === 0 ? this.head : this._nodeAt(index - 1);\n    this._insertAfter(pred, new Node(val));\n};\n\nMyLinkedList.prototype.deleteAtIndex = function(index) {\n    if (index < 0 || index >= this.size) return;\n    const node = this._nodeAt(index);\n    node.prev.next = node.next;\n    node.next.prev = node.prev;\n    this.size--;\n};\n"
+    }
+  },
+  {
+    "id": "430",
+    "title": "Flatten a Multilevel Doubly Linked List",
+    "shortTitle": "Flatten Multilevel",
+    "difficulty": "Medium",
+    "concept": "Pointer manipulation",
+    "url": "https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/",
+    "summary": "Flatten a multilevel doubly linked list so child lists appear in depth-first order.",
+    "approach": "Walk the list. When a node has a child, splice the child list between the node and its original next, then continue. Recursion or a stack both work; the iterative version saves the next pointer, links the child, then walks to the child tail and reconnects the saved next.",
+    "complexity": "Time O(n) \u00b7 Space O(1) iterative, or O(d) recursion depth",
+    "defs": {
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val, prev, next, child):\n        self.val = val\n        self.prev = prev\n        self.next = next\n        self.child = child\n\"\"\"\n",
+      "cpp": "/*\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    Node* prev;\n    Node* next;\n    Node* child;\n};\n*/\n",
+      "javascript": "/**\n * // Definition for a Node.\n * function Node(val,prev,next,child) {\n *    this.val = val;\n *    this.prev = prev;\n *    this.next = next;\n *    this.child = child;\n * };\n */\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [1,2,3,4,5,6,null,null,null,7,8,9,10,null,null,11,12]",
+        "output": "[1,2,3,7,8,11,12,9,10,4,5,6]",
+        "notes": "Node 3 has child 7, and node 8 has child 11."
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [1,2,null,3]",
+        "output": "[1,3,2]",
+        "notes": "Node 1 has child 3."
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def flatten(self, head):\n        curr = head\n        while curr:\n            if curr.child:\n                nxt = curr.next\n                child = curr.child\n                curr.next = child\n                child.prev = curr\n                curr.child = None\n                tail = child\n                while tail.next:\n                    tail = tail.next\n                tail.next = nxt\n                if nxt:\n                    nxt.prev = tail\n            curr = curr.next\n        return head\n",
+      "cpp": "class Solution {\npublic:\n    Node* flatten(Node* head) {\n        Node* curr = head;\n        while (curr) {\n            if (curr->child) {\n                Node* nxt = curr->next;\n                Node* child = curr->child;\n                curr->next = child;\n                child->prev = curr;\n                curr->child = nullptr;\n                Node* tail = child;\n                while (tail->next) tail = tail->next;\n                tail->next = nxt;\n                if (nxt) nxt->prev = tail;\n            }\n            curr = curr->next;\n        }\n        return head;\n    }\n};\n",
+      "javascript": "var flatten = function(head) {\n    let curr = head;\n    while (curr) {\n        if (curr.child) {\n            const nxt = curr.next;\n            const child = curr.child;\n            curr.next = child;\n            child.prev = curr;\n            curr.child = null;\n            let tail = child;\n            while (tail.next) tail = tail.next;\n            tail.next = nxt;\n            if (nxt) nxt.prev = tail;\n        }\n        curr = curr.next;\n    }\n    return head;\n};\n"
+    }
+  },
+  {
+    "id": "1472",
+    "title": "Design Browser History",
+    "shortTitle": "Browser History",
+    "difficulty": "Medium",
+    "concept": "Forward and backward navigation",
+    "url": "https://leetcode.com/problems/design-browser-history/",
+    "summary": "Implement a browser history with visit, back, and forward.",
+    "approach": "Store visited URLs in an array and keep the current index. visit truncates any forward history and appends the new URL. back and forward move the index, clamping at the ends of the array.",
+    "complexity": "Time O(1) amortized per visit, O(1) for back and forward \u00b7 Space O(n)",
+    "defs": {
+      "python": "# The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "cpp": "// The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "javascript": "// The constructor and prototype methods below are the solution.\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"BrowserHistory\",\"visit\",\"visit\",\"visit\",\"back\",\"back\",\"forward\",\"visit\",\"forward\",\"back\",\"back\"]\n[[\"leetcode.com\"],[\"google.com\"],[\"facebook.com\"],[\"youtube.com\"],[1],[1],[1],[\"linkedin.com\"],[2],[2],[7]]",
+        "output": "[null,null,null,null,\"facebook.com\",\"google.com\",\"facebook.com\",null,\"linkedin.com\",\"google.com\",\"leetcode.com\"]"
+      }
+    ],
+    "solutions": {
+      "python": "class BrowserHistory:\n    def __init__(self, homepage):\n        self.history = [homepage]\n        self.curr = 0\n\n    def visit(self, url):\n        self.curr += 1\n        self.history = self.history[:self.curr]\n        self.history.append(url)\n\n    def back(self, steps):\n        self.curr = max(0, self.curr - steps)\n        return self.history[self.curr]\n\n    def forward(self, steps):\n        self.curr = min(len(self.history) - 1, self.curr + steps)\n        return self.history[self.curr]\n",
+      "cpp": "class BrowserHistory {\n    vector<string> history;\n    int curr;\n\npublic:\n    BrowserHistory(string homepage) {\n        history.push_back(homepage);\n        curr = 0;\n    }\n\n    void visit(string url) {\n        curr++;\n        history.resize(curr);\n        history.push_back(url);\n    }\n\n    string back(int steps) {\n        curr = max(0, curr - steps);\n        return history[curr];\n    }\n\n    string forward(int steps) {\n        curr = min((int)history.size() - 1, curr + steps);\n        return history[curr];\n    }\n};\n",
+      "javascript": "var BrowserHistory = function(homepage) {\n    this.history = [homepage];\n    this.curr = 0;\n};\n\nBrowserHistory.prototype.visit = function(url) {\n    this.curr++;\n    this.history = this.history.slice(0, this.curr);\n    this.history.push(url);\n};\n\nBrowserHistory.prototype.back = function(steps) {\n    this.curr = Math.max(0, this.curr - steps);\n    return this.history[this.curr];\n};\n\nBrowserHistory.prototype.forward = function(steps) {\n    this.curr = Math.min(this.history.length - 1, this.curr + steps);\n    return this.history[this.curr];\n};\n"
+    }
+  },
+  {
+    "id": "641",
+    "title": "Design Circular Deque",
+    "shortTitle": "Circular Deque",
+    "difficulty": "Medium",
+    "concept": "Circular doubly linked list",
+    "url": "https://leetcode.com/problems/design-circular-deque/",
+    "summary": "Implement a circular double-ended queue with a fixed capacity k.",
+    "approach": "Keep a circular doubly linked list with front and rear pointers and a size. Inserting links a new node at the chosen end and updates the ring. Deleting unlinks that end. Reject operations that would overflow or underflow.",
+    "complexity": "Time O(1) per operation \u00b7 Space O(k)",
+    "defs": {
+      "python": "# The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "cpp": "// The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "javascript": "// The constructor and prototype methods below are the solution.\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"MyCircularDeque\",\"insertLast\",\"insertLast\",\"insertFront\",\"insertFront\",\"getRear\",\"isFull\",\"deleteLast\",\"insertFront\",\"getFront\"]\n[[3],[1],[2],[3],[4],[],[],[],[4],[]]",
+        "output": "[null,true,true,true,false,2,true,true,true,4]"
+      }
+    ],
+    "solutions": {
+      "python": "class Node:\n    def __init__(self, val):\n        self.val = val\n        self.prev = None\n        self.next = None\n\nclass MyCircularDeque:\n    def __init__(self, k):\n        self.capacity = k\n        self.size = 0\n        self.front = None\n        self.rear = None\n\n    def insertFront(self, value):\n        if self.isFull():\n            return False\n        node = Node(value)\n        if self.size == 0:\n            node.prev = node.next = node\n            self.front = self.rear = node\n        else:\n            node.next = self.front\n            node.prev = self.rear\n            self.front.prev = node\n            self.rear.next = node\n            self.front = node\n        self.size += 1\n        return True\n\n    def insertLast(self, value):\n        if self.isFull():\n            return False\n        node = Node(value)\n        if self.size == 0:\n            node.prev = node.next = node\n            self.front = self.rear = node\n        else:\n            node.prev = self.rear\n            node.next = self.front\n            self.rear.next = node\n            self.front.prev = node\n            self.rear = node\n        self.size += 1\n        return True\n\n    def deleteFront(self):\n        if self.isEmpty():\n            return False\n        if self.size == 1:\n            self.front = self.rear = None\n        else:\n            self.front = self.front.next\n            self.front.prev = self.rear\n            self.rear.next = self.front\n        self.size -= 1\n        return True\n\n    def deleteLast(self):\n        if self.isEmpty():\n            return False\n        if self.size == 1:\n            self.front = self.rear = None\n        else:\n            self.rear = self.rear.prev\n            self.rear.next = self.front\n            self.front.prev = self.rear\n        self.size -= 1\n        return True\n\n    def getFront(self):\n        return -1 if self.isEmpty() else self.front.val\n\n    def getRear(self):\n        return -1 if self.isEmpty() else self.rear.val\n\n    def isEmpty(self):\n        return self.size == 0\n\n    def isFull(self):\n        return self.size == self.capacity\n",
+      "cpp": "class MyCircularDeque {\n    struct Node {\n        int val;\n        Node* prev;\n        Node* next;\n        Node(int v) : val(v), prev(nullptr), next(nullptr) {}\n    };\n    int capacity;\n    int size;\n    Node* front;\n    Node* rear;\n\npublic:\n    MyCircularDeque(int k) : capacity(k), size(0), front(nullptr), rear(nullptr) {}\n\n    bool insertFront(int value) {\n        if (isFull()) return false;\n        Node* node = new Node(value);\n        if (size == 0) {\n            node->prev = node->next = node;\n            front = rear = node;\n        } else {\n            node->next = front;\n            node->prev = rear;\n            front->prev = node;\n            rear->next = node;\n            front = node;\n        }\n        size++;\n        return true;\n    }\n\n    bool insertLast(int value) {\n        if (isFull()) return false;\n        Node* node = new Node(value);\n        if (size == 0) {\n            node->prev = node->next = node;\n            front = rear = node;\n        } else {\n            node->prev = rear;\n            node->next = front;\n            rear->next = node;\n            front->prev = node;\n            rear = node;\n        }\n        size++;\n        return true;\n    }\n\n    bool deleteFront() {\n        if (isEmpty()) return false;\n        Node* node = front;\n        if (size == 1) {\n            front = rear = nullptr;\n        } else {\n            front = front->next;\n            front->prev = rear;\n            rear->next = front;\n        }\n        delete node;\n        size--;\n        return true;\n    }\n\n    bool deleteLast() {\n        if (isEmpty()) return false;\n        Node* node = rear;\n        if (size == 1) {\n            front = rear = nullptr;\n        } else {\n            rear = rear->prev;\n            rear->next = front;\n            front->prev = rear;\n        }\n        delete node;\n        size--;\n        return true;\n    }\n\n    int getFront() {\n        return isEmpty() ? -1 : front->val;\n    }\n\n    int getRear() {\n        return isEmpty() ? -1 : rear->val;\n    }\n\n    bool isEmpty() {\n        return size == 0;\n    }\n\n    bool isFull() {\n        return size == capacity;\n    }\n};\n",
+      "javascript": "function Node(val) {\n    this.val = val;\n    this.prev = null;\n    this.next = null;\n}\n\nvar MyCircularDeque = function(k) {\n    this.capacity = k;\n    this.size = 0;\n    this.front = null;\n    this.rear = null;\n};\n\nMyCircularDeque.prototype.insertFront = function(value) {\n    if (this.isFull()) return false;\n    const node = new Node(value);\n    if (this.size === 0) {\n        node.prev = node.next = node;\n        this.front = this.rear = node;\n    } else {\n        node.next = this.front;\n        node.prev = this.rear;\n        this.front.prev = node;\n        this.rear.next = node;\n        this.front = node;\n    }\n    this.size++;\n    return true;\n};\n\nMyCircularDeque.prototype.insertLast = function(value) {\n    if (this.isFull()) return false;\n    const node = new Node(value);\n    if (this.size === 0) {\n        node.prev = node.next = node;\n        this.front = this.rear = node;\n    } else {\n        node.prev = this.rear;\n        node.next = this.front;\n        this.rear.next = node;\n        this.front.prev = node;\n        this.rear = node;\n    }\n    this.size++;\n    return true;\n};\n\nMyCircularDeque.prototype.deleteFront = function() {\n    if (this.isEmpty()) return false;\n    if (this.size === 1) {\n        this.front = this.rear = null;\n    } else {\n        this.front = this.front.next;\n        this.front.prev = this.rear;\n        this.rear.next = this.front;\n    }\n    this.size--;\n    return true;\n};\n\nMyCircularDeque.prototype.deleteLast = function() {\n    if (this.isEmpty()) return false;\n    if (this.size === 1) {\n        this.front = this.rear = null;\n    } else {\n        this.rear = this.rear.prev;\n        this.rear.next = this.front;\n        this.front.prev = this.rear;\n    }\n    this.size--;\n    return true;\n};\n\nMyCircularDeque.prototype.getFront = function() {\n    return this.isEmpty() ? -1 : this.front.val;\n};\n\nMyCircularDeque.prototype.getRear = function() {\n    return this.isEmpty() ? -1 : this.rear.val;\n};\n\nMyCircularDeque.prototype.isEmpty = function() {\n    return this.size === 0;\n};\n\nMyCircularDeque.prototype.isFull = function() {\n    return this.size === this.capacity;\n};\n"
+    }
+  },
+  {
+    "id": "146",
+    "title": "LRU Cache",
+    "shortTitle": "LRU Cache",
+    "difficulty": "Medium",
+    "concept": "Hash map and doubly linked list",
+    "url": "https://leetcode.com/problems/lru-cache/",
+    "summary": "Design a cache with get and put in O(1) that evicts the least recently used key when full.",
+    "approach": "Store nodes in a hash map from key to node, and keep the nodes in a doubly linked list ordered by recency. Dummy head and tail make moves constant time. get and put move a node to the front; if put exceeds capacity, remove the node before the tail.",
+    "complexity": "Time O(1) per get and put \u00b7 Space O(capacity)",
+    "defs": {
+      "python": "# The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "cpp": "// The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "javascript": "// The constructor and prototype methods below are the solution.\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"LRUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"put\",\"get\",\"get\",\"get\"]\n[[2],[1,1],[2,2],[1],[3,3],[2],[4,4],[1],[3],[4]]",
+        "output": "[null,null,null,1,null,-1,null,-1,3,4]"
+      }
+    ],
+    "solutions": {
+      "python": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key = key\n        self.val = val\n        self.prev = None\n        self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key):\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._add_front(node)\n        return node.val\n\n    def put(self, key, value):\n        if key in self.cache:\n            node = self.cache[key]\n            node.val = value\n            self._remove(node)\n            self._add_front(node)\n            return\n        if len(self.cache) == self.capacity:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.cache[lru.key]\n        node = Node(key, value)\n        self.cache[key] = node\n        self._add_front(node)\n",
+      "cpp": "class LRUCache {\n    int capacity;\n    list<pair<int, int>> items;\n    unordered_map<int, list<pair<int, int>>::iterator> cache;\n\npublic:\n    LRUCache(int capacity) : capacity(capacity) {}\n\n    int get(int key) {\n        if (!cache.count(key)) return -1;\n        auto it = cache[key];\n        items.splice(items.begin(), items, it);\n        return it->second;\n    }\n\n    void put(int key, int value) {\n        if (cache.count(key)) {\n            auto it = cache[key];\n            it->second = value;\n            items.splice(items.begin(), items, it);\n            return;\n        }\n        if ((int)items.size() == capacity) {\n            cache.erase(items.back().first);\n            items.pop_back();\n        }\n        items.push_front({key, value});\n        cache[key] = items.begin();\n    }\n};\n",
+      "javascript": "function Node(key, val) {\n    this.key = key;\n    this.val = val;\n    this.prev = null;\n    this.next = null;\n}\n\nvar LRUCache = function(capacity) {\n    this.capacity = capacity;\n    this.cache = new Map();\n    this.head = new Node();\n    this.tail = new Node();\n    this.head.next = this.tail;\n    this.tail.prev = this.head;\n};\n\nLRUCache.prototype._remove = function(node) {\n    node.prev.next = node.next;\n    node.next.prev = node.prev;\n};\n\nLRUCache.prototype._addFront = function(node) {\n    node.next = this.head.next;\n    node.prev = this.head;\n    this.head.next.prev = node;\n    this.head.next = node;\n};\n\nLRUCache.prototype.get = function(key) {\n    if (!this.cache.has(key)) return -1;\n    const node = this.cache.get(key);\n    this._remove(node);\n    this._addFront(node);\n    return node.val;\n};\n\nLRUCache.prototype.put = function(key, value) {\n    if (this.cache.has(key)) {\n        const node = this.cache.get(key);\n        node.val = value;\n        this._remove(node);\n        this._addFront(node);\n        return;\n    }\n    if (this.cache.size === this.capacity) {\n        const lru = this.tail.prev;\n        this._remove(lru);\n        this.cache.delete(lru.key);\n    }\n    const node = new Node(key, value);\n    this.cache.set(key, node);\n    this._addFront(node);\n};\n"
+    }
+  },
+  {
+    "id": "460",
+    "title": "LFU Cache",
+    "shortTitle": "LFU Cache",
+    "difficulty": "Hard",
+    "concept": "Frequency tracking",
+    "url": "https://leetcode.com/problems/lfu-cache/",
+    "summary": "Design a cache that evicts the least frequently used key, breaking ties by least recently used.",
+    "approach": "Map each key to a node that stores value and frequency. Keep a doubly linked list per frequency, with newest nodes at the front. Track minFreq. On get or put of an existing key, move the node to the next frequency list. When full, evict the tail of the minFreq list.",
+    "complexity": "Time O(1) per get and put \u00b7 Space O(capacity)",
+    "defs": {
+      "python": "# The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "cpp": "// The class below is the solution. LeetCode constructs it and calls its methods.\n",
+      "javascript": "// The constructor and prototype methods below are the solution.\n"
+    },
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "[\"LFUCache\",\"put\",\"put\",\"get\",\"put\",\"get\",\"get\",\"put\",\"get\",\"get\",\"get\"]\n[[2],[1,1],[2,2],[1],[3,3],[2],[3],[4,4],[1],[3],[4]]",
+        "output": "[null,null,null,1,null,-1,3,null,-1,3,4]"
+      }
+    ],
+    "solutions": {
+      "python": "class Node:\n    def __init__(self, key=0, val=0):\n        self.key = key\n        self.val = val\n        self.freq = 1\n        self.prev = None\n        self.next = None\n\nclass DList:\n    def __init__(self):\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n        self.size = 0\n\n    def add(self, node):\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n        self.size += 1\n\n    def remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n        self.size -= 1\n\n    def pop_tail(self):\n        if self.size == 0:\n            return None\n        node = self.tail.prev\n        self.remove(node)\n        return node\n\nclass LFUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.min_freq = 0\n        self.nodes = {}\n        self.freq_lists = {}\n\n    def _touch(self, node):\n        freq = node.freq\n        self.freq_lists[freq].remove(node)\n        if freq == self.min_freq and self.freq_lists[freq].size == 0:\n            self.min_freq += 1\n        node.freq += 1\n        if node.freq not in self.freq_lists:\n            self.freq_lists[node.freq] = DList()\n        self.freq_lists[node.freq].add(node)\n\n    def get(self, key):\n        if key not in self.nodes:\n            return -1\n        node = self.nodes[key]\n        self._touch(node)\n        return node.val\n\n    def put(self, key, value):\n        if self.capacity == 0:\n            return\n        if key in self.nodes:\n            node = self.nodes[key]\n            node.val = value\n            self._touch(node)\n            return\n        if len(self.nodes) == self.capacity:\n            evicted = self.freq_lists[self.min_freq].pop_tail()\n            del self.nodes[evicted.key]\n        node = Node(key, value)\n        self.nodes[key] = node\n        if 1 not in self.freq_lists:\n            self.freq_lists[1] = DList()\n        self.freq_lists[1].add(node)\n        self.min_freq = 1\n",
+      "cpp": "class LFUCache {\n    struct Node {\n        int key, val, freq;\n        Node *prev, *next;\n        Node(int k = 0, int v = 0) : key(k), val(v), freq(1), prev(nullptr), next(nullptr) {}\n    };\n    struct DList {\n        Node *head, *tail;\n        int size;\n        DList() {\n            head = new Node();\n            tail = new Node();\n            head->next = tail;\n            tail->prev = head;\n            size = 0;\n        }\n        void add(Node* node) {\n            node->prev = head;\n            node->next = head->next;\n            head->next->prev = node;\n            head->next = node;\n            size++;\n        }\n        void remove(Node* node) {\n            node->prev->next = node->next;\n            node->next->prev = node->prev;\n            size--;\n        }\n        Node* popTail() {\n            if (size == 0) return nullptr;\n            Node* node = tail->prev;\n            remove(node);\n            return node;\n        }\n    };\n\n    int capacity;\n    int minFreq;\n    unordered_map<int, Node*> nodes;\n    unordered_map<int, DList*> freqLists;\n\n    void touch(Node* node) {\n        int freq = node->freq;\n        freqLists[freq]->remove(node);\n        if (freq == minFreq && freqLists[freq]->size == 0) minFreq++;\n        node->freq++;\n        if (!freqLists.count(node->freq)) freqLists[node->freq] = new DList();\n        freqLists[node->freq]->add(node);\n    }\n\npublic:\n    LFUCache(int capacity) : capacity(capacity), minFreq(0) {}\n\n    int get(int key) {\n        if (!nodes.count(key)) return -1;\n        Node* node = nodes[key];\n        touch(node);\n        return node->val;\n    }\n\n    void put(int key, int value) {\n        if (capacity == 0) return;\n        if (nodes.count(key)) {\n            Node* node = nodes[key];\n            node->val = value;\n            touch(node);\n            return;\n        }\n        if ((int)nodes.size() == capacity) {\n            Node* evicted = freqLists[minFreq]->popTail();\n            nodes.erase(evicted->key);\n            delete evicted;\n        }\n        Node* node = new Node(key, value);\n        nodes[key] = node;\n        if (!freqLists.count(1)) freqLists[1] = new DList();\n        freqLists[1]->add(node);\n        minFreq = 1;\n    }\n};\n",
+      "javascript": "function Node(key, val) {\n    this.key = key;\n    this.val = val;\n    this.freq = 1;\n    this.prev = null;\n    this.next = null;\n}\n\nfunction DList() {\n    this.head = new Node();\n    this.tail = new Node();\n    this.head.next = this.tail;\n    this.tail.prev = this.head;\n    this.size = 0;\n}\n\nDList.prototype.add = function(node) {\n    node.prev = this.head;\n    node.next = this.head.next;\n    this.head.next.prev = node;\n    this.head.next = node;\n    this.size++;\n};\n\nDList.prototype.remove = function(node) {\n    node.prev.next = node.next;\n    node.next.prev = node.prev;\n    this.size--;\n};\n\nDList.prototype.popTail = function() {\n    if (this.size === 0) return null;\n    const node = this.tail.prev;\n    this.remove(node);\n    return node;\n};\n\nvar LFUCache = function(capacity) {\n    this.capacity = capacity;\n    this.minFreq = 0;\n    this.nodes = new Map();\n    this.freqLists = new Map();\n};\n\nLFUCache.prototype._touch = function(node) {\n    const freq = node.freq;\n    this.freqLists.get(freq).remove(node);\n    if (freq === this.minFreq && this.freqLists.get(freq).size === 0) {\n        this.minFreq++;\n    }\n    node.freq++;\n    if (!this.freqLists.has(node.freq)) {\n        this.freqLists.set(node.freq, new DList());\n    }\n    this.freqLists.get(node.freq).add(node);\n};\n\nLFUCache.prototype.get = function(key) {\n    if (!this.nodes.has(key)) return -1;\n    const node = this.nodes.get(key);\n    this._touch(node);\n    return node.val;\n};\n\nLFUCache.prototype.put = function(key, value) {\n    if (this.capacity === 0) return;\n    if (this.nodes.has(key)) {\n        const node = this.nodes.get(key);\n        node.val = value;\n        this._touch(node);\n        return;\n    }\n    if (this.nodes.size === this.capacity) {\n        const evicted = this.freqLists.get(this.minFreq).popTail();\n        this.nodes.delete(evicted.key);\n    }\n    const node = new Node(key, value);\n    this.nodes.set(key, node);\n    if (!this.freqLists.has(1)) this.freqLists.set(1, new DList());\n    this.freqLists.get(1).add(node);\n    this.minFreq = 1;\n};\n"
+    }
+  },
+  {
+    "id": "147",
+    "title": "Insertion Sort List",
+    "shortTitle": "Insertion Sort List",
+    "difficulty": "Medium",
+    "concept": "Insertion sort",
+    "url": "https://leetcode.com/problems/insertion-sort-list/",
+    "summary": "Sort a linked list using insertion sort and return the new head.",
+    "approach": "Keep a dummy-headed sorted prefix. For each original node, scan the prefix to find the first node greater than it, then splice the current node in front of that node. Advance through the unsorted remainder.",
+    "complexity": "Time O(n^2) \u00b7 Space O(1)",
+    "examples": [
+      {
+        "label": "Example 1",
+        "input": "head = [4,2,1,3]",
+        "output": "[1,2,3,4]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              4,
+              2,
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Example 2",
+        "input": "head = [-1,5,3,4,0]",
+        "output": "[-1,0,3,4,5]",
+        "lists": [
+          {
+            "name": "head",
+            "values": [
+              -1,
+              5,
+              3,
+              4,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "solutions": {
+      "python": "class Solution:\n    def insertionSortList(self, head):\n        dummy = ListNode()\n        curr = head\n        while curr:\n            prev = dummy\n            while prev.next and prev.next.val < curr.val:\n                prev = prev.next\n            nxt = curr.next\n            curr.next = prev.next\n            prev.next = curr\n            curr = nxt\n        return dummy.next\n",
+      "cpp": "class Solution {\npublic:\n    ListNode* insertionSortList(ListNode* head) {\n        ListNode dummy;\n        ListNode* curr = head;\n        while (curr) {\n            ListNode* prev = &dummy;\n            while (prev->next && prev->next->val < curr->val) {\n                prev = prev->next;\n            }\n            ListNode* nxt = curr->next;\n            curr->next = prev->next;\n            prev->next = curr;\n            curr = nxt;\n        }\n        return dummy.next;\n    }\n};\n",
+      "javascript": "var insertionSortList = function(head) {\n    const dummy = new ListNode();\n    let curr = head;\n    while (curr) {\n        let prev = dummy;\n        while (prev.next && prev.next.val < curr.val) {\n            prev = prev.next;\n        }\n        const nxt = curr.next;\n        curr.next = prev.next;\n        prev.next = curr;\n        curr = nxt;\n    }\n    return dummy.next;\n};\n"
+    },
+    "defs": {
+      "python": "# Definition for singly-linked list.\nclass ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n",
+      "cpp": "/**\n * Definition for singly-linked list.\n * struct ListNode {\n *     int val;\n *     ListNode *next;\n *     ListNode() : val(0), next(nullptr) {}\n *     ListNode(int x) : val(x), next(nullptr) {}\n *     ListNode(int x, ListNode *next) : val(x), next(next) {}\n * };\n */\n",
+      "javascript": "/**\n * Definition for singly-linked list.\n * function ListNode(val, next) {\n *     this.val = (val===undefined ? 0 : val)\n *     this.next = (next===undefined ? null : next)\n * }\n */\n"
+    }
+  }
+]
