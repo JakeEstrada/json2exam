@@ -46,6 +46,15 @@ nav {
   text-align: center;
 }
 
+.brand-home {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .brand-logo {
   display: block;
   width: min(228px, 100%);
@@ -863,6 +872,104 @@ main {
   cursor: default;
 }
 
+.askgpt-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 16px 16px;
+}
+
+.askgpt-pin p {
+  margin: 0;
+  color: var(--body);
+}
+
+.askgpt-pin input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.askgpt-pin-error {
+  color: var(--bad);
+}
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.home-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-logo {
+  display: block;
+  width: min(320px, 100%);
+  height: auto;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.home-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-group h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 84px;
+  padding: 16px;
+  border: 1px solid var(--panel-line);
+  border-radius: 10px;
+  background: var(--sidebar);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-card:hover {
+  border-color: var(--link);
+}
+
+.home-card-title {
+  font-weight: 600;
+}
+
+.home-card-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 @media (max-width: 900px) {
   .app {
     display: block;
@@ -999,11 +1106,36 @@ main {
     margin: 0;
   }
 
+  .mobile-bar-copy .brand-home {
+    width: auto;
+  }
+
   .mobile-logo {
     display: block;
     height: 26px;
     width: auto;
     max-width: 100%;
+  }
+
+  .home-logo {
+    width: min(240px, 100%);
+  }
+
+  .home-hero h1 {
+    font-size: 28px;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-card {
+    min-height: 64px;
+  }
+
+  .askgpt-pin input {
+    height: 44px;
+    font-size: 16px;
   }
 
   .nav-close {

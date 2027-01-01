@@ -3,8 +3,14 @@ import { openai } from '@ai-sdk/openai';
 import { ASK_INSTRUCTIONS, buildAskPrompt, historyText } from '../src/lib/askContext.js';
 
 const DEFAULT_MODEL = 'gpt-4o-mini';
+const ASKGPT_PIN = '0980';
 
 export async function runAsk(body) {
+  const pin = String((body && body.pin) || '');
+  if (pin !== ASKGPT_PIN) {
+    return { status: 401, json: { error: 'pin', detail: 'Enter the AskGPT PIN to continue.' } };
+  }
+
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
     return { status: 501, json: { error: 'missing_key', detail: 'Add OPENAI_API_KEY to .env and restart the dev server.' } };

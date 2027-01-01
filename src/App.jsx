@@ -7,6 +7,7 @@ import ArrayView from './components/ArrayView.jsx'
 import CodeBlock from './components/CodeBlock.jsx'
 import ListView from './components/ListView.jsx'
 import TreeView from './components/TreeView.jsx'
+import HomePage from './components/HomePage.jsx'
 import { PracticeTestPage, SortTable, StudyHabitsPage, StudyOrderPage } from './components/InfoPages.jsx'
 import './App.css'
 
@@ -38,11 +39,11 @@ function difficultyMark(difficulty) {
 export default function App() {
   const [selectedId, setSelectedId] = useState('206')
   const [sectionId, setSectionId] = useState('singly-linked-lists')
-  const [view, setView] = useState('problem')
+  const [view, setView] = useState('home')
   const [query, setQuery] = useState('')
   const [language, setLanguage] = useState('python')
   const [copied, setCopied] = useState(false)
-  const [expandedSectionId, setExpandedSectionId] = useState('singly-linked-lists')
+  const [expandedSectionId, setExpandedSectionId] = useState(null)
   const [navOpen, setNavOpen] = useState(false)
   const [checked, setChecked] = useState(() => {
     const current = loadJson('leetcode-done', null)
@@ -97,6 +98,12 @@ export default function App() {
     })
   }
 
+  function goHome() {
+    setView('home')
+    setExpandedSectionId(null)
+    setNavOpen(false)
+  }
+
   function openProblem(id, nextSectionId) {
     setSelectedId(String(id))
     if (nextSectionId) {
@@ -107,7 +114,7 @@ export default function App() {
     setNavOpen(false)
   }
 
-  function openSection(id) {
+  function openSection(id, closeNav = false) {
     const next = SECTIONS.find((item) => item.id === id)
     if (!next) return
     setSectionId(id)
@@ -122,6 +129,7 @@ export default function App() {
       setSelectedId(String(first))
       setView('problem')
     }
+    if (closeNav === true) setNavOpen(false)
   }
 
   useEffect(() => {
@@ -156,13 +164,15 @@ export default function App() {
     })
   }
 
-  const mobileTitle = view === 'practice-test'
-    ? 'Practice Test'
-    : view === 'study-order'
-      ? 'Study Order'
-      : view === 'study-habits'
-        ? 'Study Habits'
-        : `${selected.id}. ${selected.shortTitle || selected.title}`
+  const mobileTitle = view === 'home'
+    ? 'Home'
+    : view === 'practice-test'
+      ? 'Practice Test'
+      : view === 'study-order'
+        ? 'Study Order'
+        : view === 'study-habits'
+          ? 'Study Habits'
+          : `${selected.id}. ${selected.shortTitle || selected.title}`
 
   return (
     <div className={navOpen ? 'app nav-open' : 'app'}>
@@ -178,7 +188,9 @@ export default function App() {
           <span className="sr-only">{navOpen ? 'Close roadmap' : 'Open roadmap'}</span>
         </button>
         <div className="mobile-bar-copy">
-          <img className="mobile-logo" src="/json2exam.png" alt="json2exam" />
+          <button type="button" className="brand-home" onClick={goHome} aria-label="json2exam home">
+            <img className="mobile-logo" src="/json2exam.png" alt="json2exam" />
+          </button>
           <span>{mobileTitle}</span>
         </div>
         <span className="mobile-bar-spacer" aria-hidden="true" />
@@ -197,7 +209,9 @@ export default function App() {
         <div className="brand">
           <div className="brand-row">
             <h1>
-              <img className="brand-logo" src="/json2exam.png" alt="json2exam" />
+              <button type="button" className="brand-home" onClick={goHome} aria-label="json2exam home">
+                <img className="brand-logo" src="/json2exam.png" alt="json2exam" />
+              </button>
             </h1>
             <button type="button" className="nav-close" onClick={() => setNavOpen(false)}>
               Close
@@ -224,7 +238,7 @@ export default function App() {
                 <div key={item.id} className={open && !item.kind ? 'group is-open' : 'group'}>
                   <button
                     type="button"
-                    className={item.id === sectionId ? 'section-toggle active' : 'section-toggle'}
+                    className={view !== 'home' && item.id === sectionId ? 'section-toggle active' : 'section-toggle'}
                     aria-expanded={item.kind ? undefined : open}
                     aria-controls={item.kind ? undefined : panelId}
                     onClick={() => {
@@ -286,6 +300,10 @@ export default function App() {
       </nav>
 
       <main>
+        {view === 'home' ? (
+          <HomePage onOpenSection={(id) => openSection(id, true)} />
+        ) : null}
+
         {view === 'practice-test' ? (
           <PracticeTestPage
             problemsById={PROBLEMS_BY_ID}
@@ -299,7 +317,7 @@ export default function App() {
           />
         ) : null}
 
-        {view === 'study-order' ? <StudyOrderPage onOpenSection={openSection} /> : null}
+        {view === 'study-order' ? <StudyOrderPage onOpenSection={(id) => openSection(id)} /> : null}
         {view === 'study-habits' ? <StudyHabitsPage /> : null}
 
         {view === 'problem' ? (
