@@ -46,6 +46,13 @@ nav {
   text-align: center;
 }
 
+.brand-logo {
+  display: block;
+  width: min(228px, 100%);
+  height: auto;
+  margin: 0 auto;
+}
+
 .progress {
   margin: 0;
   font-size: 14px;
@@ -162,17 +169,11 @@ nav {
 .problem-row {
   display: flex;
   gap: 8px;
-  align-items: baseline;
+  align-items: center;
   width: 100%;
-  padding: 7px 12px;
-  border: 0;
+  padding: 4px 8px 4px 10px;
   border-radius: 6px;
-  background: transparent;
   color: var(--body);
-  font-size: 15px;
-  line-height: 1.45;
-  text-align: left;
-  cursor: pointer;
 }
 
 .problem-row:hover {
@@ -186,6 +187,35 @@ nav {
   font-weight: 500;
 }
 
+.problem-row.checked .problem-title {
+  color: var(--muted);
+}
+
+.problem-check {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--ok);
+  cursor: pointer;
+}
+
+.problem-open {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex: 1;
+  min-width: 0;
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
 .problem-id {
   width: 32px;
   flex-shrink: 0;
@@ -196,6 +226,18 @@ nav {
 
 .problem-row.active .problem-id {
   color: #c5ccd6;
+}
+
+.problem-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.problem-title-row .problem-check {
+  width: 20px;
+  height: 20px;
+  margin-top: 8px;
 }
 
 main {
@@ -887,9 +929,9 @@ main {
     text-align: center;
   }
 
-  .mobile-bar-copy strong {
-    font-size: 15px;
-    line-height: 1.2;
+  .mobile-bar-spacer {
+    width: 44px;
+    height: 44px;
   }
 
   .mobile-bar-copy span {
@@ -942,10 +984,26 @@ main {
 
   .brand-row {
     position: relative;
+    justify-content: flex-start;
   }
 
   .brand h1 {
-    padding: 0 72px;
+    flex: 1;
+    min-width: 0;
+    padding: 0 76px 0 0;
+    text-align: left;
+  }
+
+  .brand-logo {
+    width: min(180px, 100%);
+    margin: 0;
+  }
+
+  .mobile-logo {
+    display: block;
+    height: 26px;
+    width: auto;
+    max-width: 100%;
   }
 
   .nav-close {
@@ -982,6 +1040,11 @@ main {
   .problem-row {
     min-height: 44px;
     align-items: center;
+  }
+
+  .problem-check {
+    width: 20px;
+    height: 20px;
   }
 
   main {

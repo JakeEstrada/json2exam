@@ -44,6 +44,11 @@ export default function App() {
   const [copied, setCopied] = useState(false)
   const [expandedSectionId, setExpandedSectionId] = useState('singly-linked-lists')
   const [navOpen, setNavOpen] = useState(false)
+  const [checked, setChecked] = useState(() => {
+    const current = loadJson('leetcode-done', null)
+    if (current) return current
+    return loadJson('binary-tree-done', {})
+  })
   const [scores, setScores] = useState(() => loadJson('leetcode-practice-scores', {}))
 
   const selectedBase = PROBLEMS_BY_ID[selectedId] ?? PROBLEMS_BY_ID['206'] ?? problems[0]
@@ -83,6 +88,14 @@ export default function App() {
         .filter((item) => item.kind || item.rows.length || !needle),
     })).filter((group) => group.sections.length)
   }, [needle])
+
+  function toggleChecked(id) {
+    setChecked((current) => {
+      const next = { ...current, [id]: !current[id] }
+      localStorage.setItem('leetcode-done', JSON.stringify(next))
+      return next
+    })
+  }
 
   function openProblem(id, nextSectionId) {
     setSelectedId(String(id))
@@ -165,9 +178,10 @@ export default function App() {
           <span className="sr-only">{navOpen ? 'Close roadmap' : 'Open roadmap'}</span>
         </button>
         <div className="mobile-bar-copy">
-          <strong>json2exam</strong>
+          <img className="mobile-logo" src="/json2exam.png" alt="json2exam" />
           <span>{mobileTitle}</span>
         </div>
+        <span className="mobile-bar-spacer" aria-hidden="true" />
       </header>
 
       <button
@@ -182,7 +196,9 @@ export default function App() {
       <nav id="roadmap-nav" aria-label="Roadmap">
         <div className="brand">
           <div className="brand-row">
-            <h1>json2exam</h1>
+            <h1>
+              <img className="brand-logo" src="/json2exam.png" alt="json2exam" />
+            </h1>
             <button type="button" className="nav-close" onClick={() => setNavOpen(false)}>
               Close
             </button>
@@ -230,23 +246,35 @@ export default function App() {
                   {open && !item.kind ? (
                     <div id={panelId} className="section-panel">
                       {item.rows.map((problem) => (
-                        <button
+                        <div
                           key={`${item.id}-${problem.id}`}
-                          type="button"
                           className={[
                             'problem-row',
                             view === 'problem' && problem.id === selected.id && item.id === sectionId ? 'active' : '',
+                            checked[problem.id] ? 'checked' : '',
                           ]
                             .filter(Boolean)
                             .join(' ')}
-                          onClick={() => openProblem(problem.id, item.id)}
                         >
-                          <span className="problem-id">{problem.id}</span>
-                          <span className="problem-title">{problem.shortTitle ?? problem.title}</span>
-                          <span className={`diff ${problem.difficulty.toLowerCase()}`}>
-                            {difficultyMark(problem.difficulty)}
-                          </span>
-                        </button>
+                          <input
+                            type="checkbox"
+                            className="problem-check"
+                            checked={Boolean(checked[problem.id])}
+                            onChange={() => toggleChecked(problem.id)}
+                            aria-label={`Mark ${problem.shortTitle ?? problem.title} done`}
+                          />
+                          <button
+                            type="button"
+                            className="problem-open"
+                            onClick={() => openProblem(problem.id, item.id)}
+                          >
+                            <span className="problem-id">{problem.id}</span>
+                            <span className="problem-title">{problem.shortTitle ?? problem.title}</span>
+                            <span className={`diff ${problem.difficulty.toLowerCase()}`}>
+                              {difficultyMark(problem.difficulty)}
+                            </span>
+                          </button>
+                        </div>
                       ))}
                     </div>
                   ) : null}
@@ -280,9 +308,18 @@ export default function App() {
               <p className="eyebrow">
                 {section.groupTitle} · {section.title} · {selected.difficulty} · {sectionConcept || selected.concept}
               </p>
-              <h1>
-                {selected.id}. {selected.title}
-              </h1>
+              <div className="problem-title-row">
+                <input
+                  type="checkbox"
+                  className="problem-check"
+                  checked={Boolean(checked[selected.id])}
+                  onChange={() => toggleChecked(selected.id)}
+                  aria-label={`Mark ${selected.title} done`}
+                />
+                <h1>
+                  {selected.id}. {selected.title}
+                </h1>
+              </div>
               <p className="summary">{selected.summary}</p>
               {section.note ? <p className="example-notes">{section.note}</p> : null}
               <div className="header-actions">
